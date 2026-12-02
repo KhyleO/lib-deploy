@@ -142,7 +142,7 @@
     <div class="upload-card">
       <h2 class="page-title">Upload Subject List File</h2>
 
-      <form method="post" enctype="multipart/form-data" action="{% url 'acquisition_batch' %}">
+      <form method="post" enctype="multipart/form-data" action="{% url 'acquisition_batch_search' %}">
         {% csrf_token %}
         <div class="file-input-group">
           <label for="subject_list">Select Course/Subject File (.txt, .csv, .xlsx, .xls):</label>

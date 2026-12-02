@@ -13,6 +13,7 @@ from django.contrib.auth.decorators import login_required, user_passes_test
 from django.db.models import Q, Case, When, Value, IntegerField
 from django.forms.models import model_to_dict
 from django.core.paginator import Paginator
+from django.views.decorators.clickjacking import xframe_options_sameorigin
 
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import letter
@@ -107,8 +108,6 @@ def is_librarian(user):
 def is_department(user):
     return user.groups.filter(name="Department").exists()
 
-def is_admin(user):
-    return user.groups.filter(name="Librarian").exists()
 
 def get_auto_departments(user):
     if not user or not user.is_authenticated:
@@ -627,7 +626,6 @@ def invalidate_embedding_cache():
 
 @login_required
 @user_passes_test(is_librarian)
-@user_passes_test(is_admin)
 def encoding_page(request):
     message = None
     is_success = False
@@ -658,8 +656,9 @@ def encoding_page(request):
         },
     )
 
+
 @login_required
-def acquisition_page(request):
+def acquisition_search_page(request):
     query = request.GET.get("q", "").strip()
     selected_years = request.GET.getlist("year")
     selected_recommended_bys = request.GET.getlist("recommended_by")
@@ -714,7 +713,7 @@ def acquisition_page(request):
 
         display_list = [{"entry": e, "jaccard_sbert": 0.0} for e in entries]
 
-    paginator = Paginator(display_list, 10)
+    paginator = Paginator(display_list, 15)
     page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
 
@@ -735,6 +734,7 @@ def acquisition_page(request):
 
 
 @login_required
+@user_passes_test(is_librarian)
 def acquisition_batch_page(request):
     is_librarian = request.user.groups.filter(name="Librarian").exists()
     results = []
@@ -791,7 +791,7 @@ def acquisition_batch_page(request):
                         "course_description": course_info["course_description"],
                         "year_level": course_info["year_level"],
                         "semester": course_info["semester"],
-                        "matches": matches[:30],            # Limit stored matches per course to prevent session bloatedness
+                        "matches": matches[:15], # Limit stored matches per course to prevent session bloatedness
                     })
 
         request.session["batch_results"] = results
@@ -826,11 +826,11 @@ def acquisition_batch_page(request):
 
 
 @login_required
+@user_passes_test(is_librarian)
 def acquisition_import_page(request):
-
     return render(request, "batch-search-upload.html")
 
-@login_required
+
 def full_details_page(request, entry_id):
     entry = get_object_or_404(BibliographyEntry, id=entry_id)
     is_librarian = (
@@ -845,8 +845,7 @@ def full_details_page(request, entry_id):
 
 @login_required
 @user_passes_test(is_librarian)
-@user_passes_test(is_admin)
-def edit_entry(request, entry_id):
+def entry_edit(request, entry_id):
     entry = get_object_or_404(BibliographyEntry, id=entry_id)
     
     if request.method == "POST":
@@ -863,7 +862,7 @@ def edit_entry(request, entry_id):
     is_librarian = request.user.groups.filter(name="Librarian").exists()
     return render(
         request,
-        "encoding-import-page.html",
+        "encoding-indiv-page.html",
         {
             "form": form,
             "entry": entry,
@@ -874,112 +873,56 @@ def edit_entry(request, entry_id):
 
 @login_required
 @user_passes_test(is_librarian)
-@user_passes_test(is_admin)
 def delete_entry(request, entry_id):
     entry = get_object_or_404(BibliographyEntry, id=entry_id)
     if request.method == "POST":
         entry.delete()
         invalidate_embedding_cache()
-        return redirect("acquisition")
-    return render(request, "delete-entry-confirm.html", {"entry": entry})
+        return redirect("acquisition_search")
+    return render(request, "entry-confirm-delete.html", {"entry": entry})
+
+
+# @login_required
+# @user_passes_test(is_librarian)
+# def encoding_import_page(request):
+#     form = UploadFileForm()
+#     return render(request, "encoding-import-page.html", {"form": form})
 
 
 @login_required
 @user_passes_test(is_librarian)
-@user_passes_test(is_admin)
-def import_page(request):
-    form = UploadFileForm()
-    return render(request, "encoding-import-page.html", {"form": form})
-
-
-def _clean_import_str(val):
-    if val is None or pd.isna(val):
-        return ""
-    if isinstance(val, (datetime.datetime, datetime.date, pd.Timestamp)):
-        return val.strftime("%Y-%m-%d")
-    s = str(val).strip()
-    if s.lower() in ("none", "nan", "nat", "null"):
-        return ""
-    return s
-
-
-def _parse_import_year(val):
-    s = _clean_import_str(val)
-    if not s:
-        return None
-    if re.fullmatch(r"\d{4}", s):
-        return int(s)
-    match = re.search(r"\b(1[5-9]\d\d|20\d\d)\b", s)
-    if match:
-        return int(match.group(1))
-    return None
-
-
-def _parse_import_date(val):
-    if val is None or pd.isna(val):
-        return None
-    if isinstance(val, (datetime.datetime, pd.Timestamp)):
-        return val.date()
-    if isinstance(val, datetime.date):
-        return val
-    s = str(val).strip()
-    if not s or s.lower() in ("none", "nan", "nat", "null"):
-        return None
-    parsed = pd.to_datetime(s, errors="coerce")
-    if pd.isna(parsed):
-        return None
-    return parsed.date()
-
-
-@login_required
-@user_passes_test(is_librarian)
-@user_passes_test(is_admin)
-def import_books(request):
-    import_message = None
-
+@xframe_options_sameorigin
+def encoding_import_page(request):
     if request.method == "POST":
         action = request.POST.get("action")
 
         if action == "cancel":
             request.session.pop("import_preview", None)
             request.session.pop("import_filename", None)
-            return redirect("import_page")
+            return redirect("encoding_import_page")
 
         if action == "preview":
             form = UploadFileForm(request.POST, request.FILES)
             if form.is_valid():
                 excel_file = request.FILES["file"]
                 df = pd.read_excel(excel_file, keep_default_na=False)
-                df.columns = [str(c).strip().lower().replace(" ", "_") for c in df.columns]
-
-                seen_accession = set()
+                df = df.where(pd.notnull(df), None)
+                
                 preview_list = []
-
                 for _, row in df.iterrows():
-                    title = _clean_import_str(row.get("title"))
-                    if not title:
-                        continue
-
-                    acc = _clean_import_str(row.get("accession_number"))
-                    if acc and acc in seen_accession:
-                        continue
-                    if acc:
-                        seen_accession.add(acc)
-
-                    parsed_dt = _parse_import_date(row.get("date_received"))
-                    preview_list.append({
-                        "date_received": parsed_dt.strftime("%Y-%m-%d") if parsed_dt else None,
-                        "accession_number": acc,
-                        "call_number": _clean_import_str(row.get("call_number")),
-                        "author": _clean_import_str(row.get("author")),
-                        "title": title,
-                        "edition": _clean_import_str(row.get("edition")),
-                        "volume": _clean_import_str(row.get("volume")),
-                        "publisher": _clean_import_str(row.get("publisher")),
-                        "year": _parse_import_year(row.get("year")),
-                        "isbn": _clean_import_str(row.get("isbn")),
-                        "department": _clean_import_str(row.get("department")),
-                    })
+                    if row.get("title") and row.get("author"):
+                        preview_list.append({
+                            "accession_number": row.get("accession_number", ""),
+                            "call_number": row.get("call_number", ""),
+                            "author": row.get("author", ""),
+                            "title": row.get("title", ""),
+                            "edition": row.get("edition", ""),
+                            "volume": row.get("volume", ""),
+                            "publisher": row.get("publisher", ""),
+                            "year": row.get("year", ""),
+                            "isbn": row.get("isbn", ""),
+                            "department": row.get("department", ""),
+                        })
 
                 request.session["import_preview"] = preview_list
                 request.session["import_filename"] = excel_file.name
@@ -987,65 +930,34 @@ def import_books(request):
                 return render(request, "encoding-import-page.html", {
                     "form": form,
                     "filename": excel_file.name,
-                    "preview": preview_list,
-                    "import_message": f"Loaded {len(preview_list)} rows for preview.",
-                })
-            else:
-                import_message = "Please select a valid file before clicking Upload & Preview."
-                return render(request, "encoding-import-page.html", {
-                    "form": form,
-                    "import_message": import_message,
+                    "preview": preview_list
                 })
 
         elif action == "confirm":
             preview_list = request.session.get("import_preview", [])
-            created_count = 0
-            skipped_existing = 0
-            skipped_empty = 0
-
             for row in preview_list:
-                acc = _clean_import_str(row.get("accession_number"))
-                title = _clean_import_str(row.get("title"))
-                if not title:
-                    skipped_empty += 1
-                    continue
-
-                if acc and BibliographyEntry.objects.filter(accession_number=acc).exists():
-                    skipped_existing += 1
-                    continue
-
-                BibliographyEntry.objects.create(
-                    date_received=_parse_import_date(row.get("date_received")),
-                    accession_number=acc,
-                    call_number=_clean_import_str(row.get("call_number")),
-                    author=_clean_import_str(row.get("author")),
-                    title=title,
-                    edition=_clean_import_str(row.get("edition")),
-                    volume=_clean_import_str(row.get("volume")),
-                    publisher=_clean_import_str(row.get("publisher")),
-                    year=_parse_import_year(row.get("year")),
-                    isbn=_clean_import_str(row.get("isbn")),
-                    department=_clean_import_str(row.get("department")),
-                )
-                created_count += 1
-
-            print(
-                f"Import summary -> preview_rows: {len(preview_list)}, "
-                f"created: {created_count}, skipped_existing: {skipped_existing}, "
-                f"skipped_empty: {skipped_empty}"
-            )
-
-            if created_count > 0:
-                invalidate_embedding_cache()
-
+                if not BibliographyEntry.objects.filter(accession_number=row["accession_number"]).exists():
+                    BibliographyEntry.objects.create(
+                        accession_number=row["accession_number"],
+                        call_number=row["call_number"],
+                        author=row["author"],
+                        title=row["title"],
+                        edition=row["edition"],
+                        volume=row["volume"],
+                        publisher=row["publisher"],
+                        year=row["year"],
+                        isbn=row["isbn"],
+                        department=row["department"],
+                    )
+            
             request.session.pop("import_preview", None)
             request.session.pop("import_filename", None)
-            return redirect("acquisition")
+            return redirect("acquisition_search")
 
     else:
         form = UploadFileForm()
 
-    return render(request, "encoding-import-page.html", {"form": form, "import_message": import_message})
+    return render(request, "encoding-import-page.html", {"form": form})
 
 
 
@@ -1170,7 +1082,6 @@ def summary_page(request):
 
 @login_required
 @user_passes_test(is_librarian)
-@user_passes_test(is_admin)
 def export_file(request):
     if request.method == "POST":
         raw_selected = request.POST.getlist("selected_entries") or request.POST.getlist("ids")

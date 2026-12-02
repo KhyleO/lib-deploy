@@ -286,7 +286,7 @@
   <main>
     <div class="report-controls">
       <div class="top-action-btns">
-          <a href="{% if is_batch_mode %}{% url 'acquisition_batch' %}{% else %}{% url 'acquisition' %}{% if query %}?q={{ query|urlencode }}{% endif %}{% endif %}" class="back-btn">
+          <a href="{% if is_batch_mode %}{% url 'acquisition_batch_search' %}{% else %}{% url 'acquisition_search' %}{% if query %}?q={{ query|urlencode }}{% endif %}{% endif %}" class="back-btn">
             <i class="fas fa-arrow-left"></i>
             <span>Back</span>
           </a>
