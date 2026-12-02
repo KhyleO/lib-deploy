@@ -14,33 +14,33 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    body{
-      font-family:'Poppins', sans-serif;
-      background:#F7F7F7;
-      min-height:100vh;
-      display:flex;
-      flex-direction:column;
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #F7F7F7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     /* HEADER */
     header {
-        background: #D19D1C;
-        padding: 16px 40px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 15px;
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-      }
+      background: #D19D1C;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
 
     .logo img {
       height: 80px;
@@ -48,43 +48,43 @@
       margin: -15px 20px;
     }
 
-    nav{
-      display:flex;
-      gap:35px;
+    nav {
+      display: flex;
+      gap: 35px;
     }
 
-    nav a{
-      text-decoration:none;
-      color:#02062C;
-      font-size:1rem;
-      font-weight:500;
-      transition:0.3s;
+    nav a {
+      text-decoration: none;
+      color: #02062C;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: 0.3s;
     }
 
-    nav a:hover{
-      opacity:0.7;
+    nav a:hover {
+      opacity: 0.7;
     }
 
-    .login-btn{
-      background:#02062C;
-      color:#fff;
-      border:none;
-      padding:10px 22px;
-      border-radius:8px;
-      font-size:0.95rem;
-      font-weight:500;
-      cursor:pointer;
-      transition:0.3s;
+    .login-btn {
+      background: #02062C;
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
     }
 
-    .login-btn:hover{
-      background:#0b145f;
+    .login-btn:hover {
+      background: #0b145f;
     }
 
     /* MAIN */
-    main{
-      flex:1;
-      padding:20px;
+    main {
+      flex: 1;
+      padding: 20px;
     }
 
     .main-content-wrapper {
@@ -93,11 +93,11 @@
       margin: 0 auto;
     }
 
-    .page-title{
-      font-size:1.5rem;
-      font-weight:700;
-      color:#02062C;
-      margin-bottom:15px;
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #02062C;
+      margin-bottom: 15px;
     }
 
     /* TOOLBAR */
@@ -138,6 +138,7 @@
       transition: 0.3s;
       text-decoration: none;
       white-space: nowrap;
+      gap: 5px;
     }
 
     .action-buttons button:hover,
@@ -145,16 +146,16 @@
       background: #0b145f;
     }
 
-    /* ACCORDION & TABLE STYLES */
+    /* COURSE ACCORDION & TABLE STYLES */
     .course-section {
       margin-bottom: 18px;
       border-radius: 8px;
-      overflow: hidden;
+      overflow: visible;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
       background: #fff;
     }
 
-    .accordion-header {
+    .course-accordion-header {
       background: #e9ecef;
       padding: 12px 16px;
       font-size: 1.05rem;
@@ -166,9 +167,17 @@
       cursor: pointer;
       user-select: none;
       transition: background 0.2s ease;
+      border-radius: 8px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
-    .accordion-header:hover {
+    .course-section:not(.collapsed) .course-accordion-header {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+
+    .course-accordion-header:hover {
       background: #dee2e6;
     }
 
@@ -179,15 +188,18 @@
       flex-wrap: wrap;
     }
 
+    /* Consistent Button Styling for Table Filter / Sort */
     .table-actions {
       display: flex;
+      align-items: center;
       gap: 8px;
       margin-left: auto;
-      margin-right: 15px;
+      margin-right: 10px;
+      flex-wrap: wrap;
     }
 
-    .table-actions .action-btn,
-    .table-actions button {
+    .table-actions button,
+    .table-actions .action-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -203,21 +215,21 @@
       transition: 0.3s;
       text-decoration: none;
       white-space: nowrap;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .table-actions .action-btn:hover,
-    .table-actions button:hover {
+    .table-actions button:hover,
+    .table-actions .action-btn:hover {
       background: #0b145f;
-}
+    }
 
-    .badge-count {
-      background: #02062C;
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 500;
-      padding: 2px 8px;
-      border-radius: 12px;
+    .table-actions button.has-active-filters {
+      outline: 2px solid #D19D1C;
+    }
+
+    .filter-count-badge {
+      font-weight: 700;
+      color: #facc15;
     }
 
     .accordion-icon {
@@ -302,27 +314,26 @@
       margin: 0 auto;
       overflow-x: auto;
       background: #fff;
-      border-radius: 8px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
     }
 
-    table{
-      width:100%;
-      border-collapse:collapse;
-      min-width:1100px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1100px;
     }
 
-    thead{
-      background:#02062C;
-      color:#fff;
+    thead {
+      background: #02062C;
+      color: #fff;
     }
 
-    th, td{
-      padding:10px 8px;
-      text-align:left;
-      border-right:1px solid #e5e5e5;
-      font-size:0.75rem;
-      line-height:1.2;
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-right: 1px solid #e5e5e5;
+      font-size: 0.75rem;
+      line-height: 1.2;
     }
 
     .select-cell {
@@ -331,27 +342,27 @@
       border-right: none;
     }
 
-    tbody tr:hover{
-      background:#f2f2f2;
+    tbody tr:hover {
+      background: #f2f2f2;
     }
 
-    td{
+    td {
       height: auto;
       border-right: none;
     }
 
-    .book-titles{
+    .book-titles {
       text-decoration: none;
     }
 
     /* FOOTER */
-    footer{
-      background:#02062C;
-      color:#fff;
-      text-align:center;
-      padding:18px 15px;
-      font-size:0.95rem;
-      font-weight:400;
+    footer {
+      background: #02062C;
+      color: #fff;
+      text-align: center;
+      padding: 18px 15px;
+      font-size: 0.95rem;
+      font-weight: 400;
     }
 
     /* CLASSIFICATION LEGEND */
@@ -431,65 +442,249 @@
       border: 1px solid #fca5a5;
     }
 
-    /* OVERLAYS & MODALS */
-    .overlay {
+    /* COMPACT FILTER & SORT POPOVERS (Matching Indiv Search Design) */
+    .filter-popover {
       display: none;
       position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(0,0,0,0.6);
-      z-index: 999;
+      top: 120px;
+      right: 24px;
+      width: 380px;
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+      z-index: 1200;
+      overflow: hidden;
     }
 
-    .overlay-content {
-      background: #fff;
-      width: 90%;
-      max-width: 650px;
-      margin: 40px auto;
-      padding: 16px;
-      border-radius: 8px;
-      position: relative;
-      max-height: 85vh;
+    .filter-popover.is-open {
+      display: block;
+    }
+
+    .filter-popover-body {
+      max-height: 430px;
       overflow-y: auto;
     }
 
-    .close-btn {
+    .accordion-section {
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .popover-accordion-header {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      background: #02062C;
+      border: none;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .popover-accordion-header:hover {
+      background: #0b145f;
+    }
+
+    .section-summary {
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-left: 4px;
+    }
+
+    .accordion-panel {
+      display: none;
+      padding: 10px 14px 12px;
+      background: #ffffff;
+    }
+
+    .accordion-section.is-open .accordion-panel {
+      display: block;
+    }
+
+    .accordion-section .caret {
+      transition: transform 0.15s ease;
+      color: #cbd5e1;
+    }
+
+    .accordion-section.is-open .caret {
+      transform: rotate(180deg);
+    }
+
+    .filter-search-box {
+      position: relative;
+      margin-bottom: 8px;
+    }
+
+    .filter-search-box .search-icon {
       position: absolute;
-      top: 8px; right: 12px;
-      font-size: 1.2rem;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.8rem;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .filter-search-box input {
+      width: 100%;
+      padding: 7px 10px 7px 30px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      color: #0f172a;
+    }
+
+    .filter-search-box input:focus {
+      outline: none;
+      border-color: #02062C;
+    }
+
+    .filter-options-list {
+      max-height: 170px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 2px;
+    }
+
+    .filter-option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.8rem;
+      line-height: 1.3;
+      color: #334155;
+      cursor: pointer;
+      padding: 2px 0;
+    }
+
+    .filter-option-item input[type="checkbox"] {
+      margin-top: 2px;
+      flex-shrink: 0;
       cursor: pointer;
     }
 
-    .filter-group {
-      margin: 10px 0;
+    .filter-popover-footer {
+      position: sticky;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      gap: 10px;
     }
 
-    .filter-group label {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 0.78rem;
-    }
-
-    .checkbox-grid {
-      column-count: 2;
-      column-gap: 15px;
-    }
-
-    .checkbox-grid label {
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    #sortOverlay .overlay-content {
-      max-width: 350px;
-    }
-
-    #sortOverlay select {
-      width: 100%;
-      padding: 6px;
+    .clear-all-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #02062C;
+      color: #ffffff;
+      border: none;
       border-radius: 6px;
-      border: 1px solid #ccc;
-      font-size: 0.85rem;
+      padding: 8px 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .clear-all-link:hover {
+      background: #0b145f;
+    }
+
+    .apply-filters-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #02062C;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .apply-filters-btn:hover {
+      background: #0b145f;
+    }
+
+    .popover-backdrop {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1150;
+    }
+
+    .popover-backdrop.is-open {
+      display: block;
+    }
+
+    .sort-popover {
+      display: none;
+      position: fixed;
+      top: 120px;
+      right: 24px;
+      width: 300px;
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+      z-index: 1200;
+      overflow: hidden;
+    }
+
+    .sort-popover.is-open {
+      display: block;
+    }
+
+    .sort-radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sort-radio-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .sort-select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      color: #0f172a;
+      background: #fff;
     }
 
     /* SIDEBAR */
@@ -505,7 +700,6 @@
       padding-top: 40px;
       z-index: 1001;
     }
-
 
     .sidebar a {
       padding: 10px 0px 10px 30px;
@@ -539,35 +733,6 @@
 
     .score-low {
       border-bottom: 2px solid red;
-    }
-
-    /* Loading Overlay */
-    .loading-overlay {
-      display: none;
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(2, 6, 44, 0.75);
-      z-index: 9999;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-      color: #fff;
-      font-size: 0.85rem;
-    }
-
-    .spinner {
-      width: 35px;
-      height: 35px;
-      border: 4px solid rgba(255, 255, 255, 0.3);
-      border-radius: 50%;
-      border-top-color: #D19D1C;
-      animation: spin 1s ease-in-out infinite;
-      margin-bottom: 10px;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
     }
   </style>
 </head>
@@ -609,13 +774,13 @@
   <!-- MAIN -->
   <main>
     <div class="main-content-wrapper">
-      <h2 class="page-title">Upload Course List</h2> 
+      <h2 class="page-title">Upload Course List</h2>
 
       <div class="classification-legend">
         <div class="legend-header">
           <span class="legend-title">Match Accuracy Legend</span>
         </div>
-        
+
         <div class="legend-items">
           <div class="legend-item">
             <span class="legend-badge badge-great">High</span>
@@ -648,25 +813,24 @@
 
         {% for course in results %}
           <div class="course-section" data-course-id="{{ forloop.counter }}">
-            <div class="accordion-header">
+            <div class="course-accordion-header">
               <div class="accordion-header-info">
                 <span>{{ course.course_code }} - {{ course.course_title }}</span>
                 {% if course.year_level %}
                   <span style="font-size:0.85rem; font-weight:normal; color:#4b5563;">({{ course.year_level }} - {{ course.semester }})</span>
                 {% endif %}
-                <span class="badge-count">{{ course.matches|length }} match{% if course.matches|length != 1 %}es{% endif %}</span>
               </div>
 
-              <!-- Table-Specific Action Controls -->
+              <!-- Table-Specific Action Controls (Matching Button Design) -->
               <div class="table-actions" onclick="event.stopPropagation();">
                 <button type="button" class="action-btn btn-table-filter" data-course-id="{{ forloop.counter }}">
-                  Filter
+                  Filter <span class="filter-count-badge"></span>
                 </button>
                 <button type="button" class="action-btn btn-table-sort" data-course-id="{{ forloop.counter }}">
-                  Sort
+                  Sort by
                 </button>
               </div>
-              
+
               <i class="fas fa-chevron-down accordion-icon"></i>
             </div>
 
@@ -688,14 +852,11 @@
                       <th>Year</th>
                       <th>ISBN</th>
                       <th>Department</th>
-                      <!-- <th>Jaccard</th> -->
-                      <!-- <th>SBERT</th> -->
-                      <!-- <th>Score</th> -->
                     </tr>
                   </thead>
                   <tbody data-total="{{ course.matches|length }}" data-course-idx="{{ forloop.counter }}">
                     {% for match in course.matches %}
-                      <tr class="match-row" 
+                      <tr class="match-row"
                           style="{% if forloop.counter > 10 %}display: none;{% endif %}"
                           data-accession_number="{{ match.entry.accession_number|default:'' }}"
                           data-title="{{ match.entry.title|default:''|lower }}"
@@ -706,18 +867,18 @@
                           data-recommended_by="{{ match.entry.recommended_by|default:'' }}"
                           data-score="{{ match.jaccard_sbert|default:0.0 }}">
                         <td class="select-cell">
-                          <input type="checkbox" 
-                                name="selected_entries" 
-                                class="course-cb-{{ forloop.parentloop.counter }}"
-                                value="{{ match.entry.id }}|{{ course.year_level }}|{{ course.semester }}|{{ course.course_code }}|{{ course.course_title }}">
+                          <input type="checkbox"
+                                 name="selected_entries"
+                                 class="course-cb-{{ forloop.parentloop.counter }}"
+                                 value="{{ match.entry.id }}|{{ course.year_level }}|{{ course.semester }}|{{ course.course_code }}|{{ course.course_title }}">
                         </td>
                         <td>{{ match.entry.accession_number }}</td>
                         <td>{{ match.entry.call_number }}</td>
                         <td>{{ match.entry.author }}</td>
                         <td>
                           {% if match.entry %}
-                            <a href="{% url 'full_details' match.entry.id %}" 
-                              class="book-titles {% if match.jaccard_sbert >= 0.65 %}score-high{% elif match.jaccard_sbert >= 0.3 %}score-medium{% else %}score-low{% endif %}">
+                            <a href="{% url 'full_details' match.entry.id %}"
+                               class="book-titles {% if match.jaccard_sbert >= 0.65 %}score-high{% elif match.jaccard_sbert >= 0.3 %}score-medium{% else %}score-low{% endif %}">
                               {{ match.entry.title }}
                             </a>
                           {% else %}
@@ -730,17 +891,10 @@
                         <td>{{ match.entry.year|default:"" }}</td>
                         <td>{{ match.entry.isbn|default:"" }}</td>
                         <td>{{ match.entry.department|default:"" }}</td>
-                        <!-- <td style="color: #4b5563;">{{ match.jaccard|floatformat:2 }}</td> -->
-                        <!-- <td style="color: #4b5563;">{{ match.sbert|floatformat:2 }}</td> -->
-                        <!-- <td>
-                          <span class="{% if match.jaccard_sbert >= 0.65 %}score-high{% elif match.jaccard_sbert >= 0.3 %}score-medium{% else %}score-low{% endif %}" style="font-weight: 600;">
-                            {{ match.jaccard_sbert|floatformat:2 }}
-                          </span>
-                        </td> -->
                       </tr>
                     {% empty %}
                       <tr>
-                        <td colspan="14" style="text-align: center;">No matching books found for this subject.</td>
+                        <td colspan="11" style="text-align: center;">No matching books found for this subject.</td>
                       </tr>
                     {% endfor %}
                   </tbody>
@@ -773,136 +927,411 @@
     © 2026 Henry Luce III Library, All Rights Reserved
   </footer>
 
-  <!-- Filter Overlay -->
-  <div id="filterOverlay" class="overlay">
-    <div class="overlay-content">
-      <span class="close-btn" id="closeOverlay">&times;</span>
-      <h3>Filter Options</h3>
-      <form id="filterForm">
-        <!-- Department -->
-        <div class="form-grid">
-          <div class="filter-group">
-            <h4>Department</h4>
-            <div class="checkbox-grid">
-              <label><input type="checkbox" name="department" value="College of Agriculture, Resources and Environmental Sciences"> College of Agriculture, Resources and Environmental Sciences</label>
-              <label><input type="checkbox" name="department" value="College of Arts and Sciences"> College of Arts and Sciences</label>
-              <label><input type="checkbox" name="department" value="College of Business and Accountancy"> College of Business and Accountancy</label>
-              <label><input type="checkbox" name="department" value="College of Computer Studies"> College of Computer Studies</label>
-              <label><input type="checkbox" name="department" value="College of Education"> College of Education</label>
-              <label><input type="checkbox" name="department" value="College of Engineering"> College of Engineering</label>
-              <label><input type="checkbox" name="department" value="College of Hospitality Management"> College of Hospitality Management</label>
-              <label><input type="checkbox" name="department" value="College of Law"> College of Law</label>
-              <label><input type="checkbox" name="department" value="College of Medical Laboratory Sciences"> College of Medical Laboratory Sciences</label>
-              <label><input type="checkbox" name="department" value="College of Nursing"> College of Nursing</label>
-              <label><input type="checkbox" name="department" value="College of Pharmacy"> College of Pharmacy</label>
-              <label><input type="checkbox" name="department" value="College of Theology"> College of Theology</label>
-              <label><input type="checkbox" name="department" value="Elementary"> Elementary</label>
-              <label><input type="checkbox" name="department" value="Junior High School"> Junior High School</label>
-              <label><input type="checkbox" name="department" value="Kindergarten"> Kindergarten</label>
-              <label><input type="checkbox" name="department" value="School of Graduate Studies"> School of Graduate Studies</label>
-              <label><input type="checkbox" name="department" value="Senior High School"> Senior High School</label>
+  <!-- Dim Backdrop for Popovers -->
+  <div id="popoverBackdrop" class="popover-backdrop"></div>
+
+  <!-- Compact Filter Drop-down Popover -->
+  <div id="filterPopover" class="filter-popover" role="region" aria-label="Filter Options">
+    <form id="filterForm">
+      <div class="filter-popover-body">
+        <!-- 1. DEPARTMENT -->
+        <div class="accordion-section is-open" data-filter-group="department">
+          <button type="button" class="popover-accordion-header" aria-expanded="true">
+            <span class="accordion-title">Department <span class="section-summary" id="summary-department">(All)</span></span>
+            <span class="caret">&#9652;</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="filter-search-box">
+              <span class="search-icon" aria-hidden="true">&#128269;</span>
+              <input type="text" id="deptSearchInput" placeholder="Search department..." autocomplete="off">
+            </div>
+            <div class="filter-options-list" id="deptOptionsList">
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="College of Agriculture, Resources and Environmental Sciences">
+                <span>College of Agriculture, Resources and Environmental Sciences</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="College of Arts and Sciences">
+                <span>College of Arts and Sciences</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="College of Business and Accountancy">
+                <span>College of Business and Accountancy</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="College of Computer Studies">
+                <span>College of Computer Studies</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="College of Education">
+                <span>College of Education</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="College of Engineering">
+                <span>College of Engineering</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="College of Hospitality Management">
+                <span>College of Hospitality Management</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="College of Law">
+                <span>College of Law</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="College of Medical Laboratory Sciences">
+                <span>College of Medical Laboratory Sciences</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="College of Nursing">
+                <span>College of Nursing</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="College of Pharmacy">
+                <span>College of Pharmacy</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="College of Theology">
+                <span>College of Theology</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="Elementary">
+                <span>Elementary</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="Junior High School">
+                <span>Junior High School</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="Kindergarten">
+                <span>Kindergarten</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="School of Graduate Studies">
+                <span>School of Graduate Studies</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="department" value="Senior High School">
+                <span>Senior High School</span>
+              </label>
             </div>
           </div>
         </div>
 
-        <!-- Section -->
-        <div class="form-grid">
-          <div class="filter-group">
-            <h4>Section</h4>
-            <div class="checkbox-grid">
-              <label><input type="checkbox" name="section" value="Circulation/Reserve"> Circulation/Reserve</label>
-              <label><input type="checkbox" name="section" value="Elementary"> Elementary</label>
-              <label><input type="checkbox" name="section" value="Filipiniana"> Filipiniana</label>
-              <label><input type="checkbox" name="section" value="Graduate Studies"> Graduate Studies</label>
-              <label><input type="checkbox" name="section" value="Junior High School"> Junior High School</label>
-              <label><input type="checkbox" name="section" value="Kindergarten"> Kindergarten</label>
-              <label><input type="checkbox" name="section" value="Law"> Law</label>
-              <label><input type="checkbox" name="section" value="Reference"> Reference</label>
-              <label><input type="checkbox" name="section" value="Senior High School"> Senior High School</label>
-              <label><input type="checkbox" name="section" value="Theology"> Theology</label>
+        <!-- 2. SECTION -->
+        <div class="accordion-section" data-filter-group="section">
+          <button type="button" class="popover-accordion-header" aria-expanded="false">
+            <span class="accordion-title">Section <span class="section-summary" id="summary-section">(All)</span></span>
+            <span class="caret">&#9662;</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="filter-options-list">
+              <label class="filter-option-item">
+                <input type="checkbox" name="section" value="Circulation/Reserve">
+                <span>Circulation/Reserve</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="section" value="Elementary">
+                <span>Elementary</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="section" value="Filipiniana">
+                <span>Filipiniana</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="section" value="Graduate Studies">
+                <span>Graduate Studies</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="section" value="Junior High School">
+                <span>Junior High School</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="section" value="Kindergarten">
+                <span>Kindergarten</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="section" value="Law">
+                <span>Law</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="section" value="Reference">
+                <span>Reference</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="section" value="Senior High School">
+                <span>Senior High School</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="section" value="Theology">
+                <span>Theology</span>
+              </label>
             </div>
           </div>
         </div>
 
-        <!-- Recommended By -->
-        <div class="form-grid">
-          <div class="filter-group">
-            <h4>Recommended By</h4>
-            <div class="checkbox-grid">
-              <label><input type="checkbox" name="recommended_by" value="Director of Libraries"> Director of Libraries</label>
-              <label><input type="checkbox" name="recommended_by" value="Dean"> Dean</label>
-              <label><input type="checkbox" name="recommended_by" value="Principal"> Principal</label>
+        <!-- 3. RECOMMENDED BY -->
+        <div class="accordion-section" data-filter-group="recommended_by">
+          <button type="button" class="popover-accordion-header" aria-expanded="false">
+            <span class="accordion-title">Recommended By <span class="section-summary" id="summary-recommended_by">(All)</span></span>
+            <span class="caret">&#9662;</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="filter-options-list">
+              <label class="filter-option-item">
+                <input type="checkbox" name="recommended_by" value="Director of Libraries">
+                <span>Director of Libraries</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="recommended_by" value="Dean">
+                <span>Dean</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="recommended_by" value="Principal">
+                <span>Principal</span>
+              </label>
             </div>
           </div>
         </div>
 
-        <!-- Year -->
-        <div class="form-grid">
-          <div class="filter-group">
-            <h4>Year</h4>
-            <div class="checkbox-grid">
-              <label><input type="checkbox" name="year" value="2020"> 2020</label>
-              <label><input type="checkbox" name="year" value="2021"> 2021</label>
-              <label><input type="checkbox" name="year" value="2022"> 2022</label>
-              <label><input type="checkbox" name="year" value="2023"> 2023</label>
-              <label><input type="checkbox" name="year" value="2024"> 2024</label>
-              <label><input type="checkbox" name="year" value="2025"> 2025</label>
-              <label><input type="checkbox" name="year" value="2026"> 2026</label>
+        <!-- 4. YEAR -->
+        <div class="accordion-section" data-filter-group="year">
+          <button type="button" class="popover-accordion-header" aria-expanded="false">
+            <span class="accordion-title">Year <span class="section-summary" id="summary-year">(All)</span></span>
+            <span class="caret">&#9662;</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="filter-options-list">
+              <label class="filter-option-item">
+                <input type="checkbox" name="year" value="2020">
+                <span>2020</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="year" value="2021">
+                <span>2021</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="year" value="2022">
+                <span>2022</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="year" value="2023">
+                <span>2023</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="year" value="2024">
+                <span>2024</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="year" value="2025">
+                <span>2025</span>
+              </label>
+              <label class="filter-option-item">
+                <input type="checkbox" name="year" value="2026">
+                <span>2026</span>
+              </label>
             </div>
           </div>
         </div>
+      </div>
 
-        <div class="action-buttons">
-          <button type="submit">Apply Filters</button>
-        </div>
-      </form>
-    </div>
+      <!-- Sticky Popover Footer -->
+      <div class="filter-popover-footer">
+        <button type="button" class="clear-all-link" id="clearAllFiltersBtn">Clear all</button>
+        <button type="submit" class="apply-filters-btn">Apply Filters</button>
+      </div>
+    </form>
   </div>
 
-  <!-- Sort Overlay -->
-  <div id="sortOverlay" class="overlay">
-    <div class="overlay-content">
-      <span class="close-btn" id="closeSort">&times;</span>
-      <h3>Sort Options</h3>
-      <form id="sortForm">
-        <div class="filter-group">
-          <h4>Sort Field</h4>
-          <select name="sort_field">
-            <option value="accession_number">Accession Number</option>
-            <option value="title">Title</option>
-            <option value="author">Author</option>
-            <option value="year">Year</option>
-          </select>
+  <!-- Compact Sort Drop-down Popover -->
+  <div id="sortPopover" class="sort-popover" role="region" aria-label="Sort Options">
+    <form id="sortForm">
+      <div class="filter-popover-body">
+        <!-- 1. SORT FIELD -->
+        <div class="accordion-section is-open">
+          <button type="button" class="popover-accordion-header" aria-expanded="true">
+            <span class="accordion-title">Sort Field</span>
+            <span class="caret">&#9652;</span>
+          </button>
+          <div class="accordion-panel">
+            <select name="sort_field" class="sort-select">
+              <option value="accession_number">Accession Number</option>
+              <option value="title">Title</option>
+              <option value="author">Author</option>
+              <option value="year">Year</option>
+            </select>
+          </div>
         </div>
 
-        <div class="filter-group">
-          <h4>Order</h4>
-          <label><input type="radio" name="sort_order" value="asc"> Ascending</label>
-          <label><input type="radio" name="sort_order" value="desc" checked> Descending</label>
+        <!-- 2. ORDER -->
+        <div class="accordion-section is-open">
+          <button type="button" class="popover-accordion-header" aria-expanded="true">
+            <span class="accordion-title">Order</span>
+            <span class="caret">&#9652;</span>
+          </button>
+          <div class="accordion-panel">
+            <div class="sort-radio-group">
+              <label><input type="radio" name="sort_order" value="asc" checked> Ascending</label>
+              <label><input type="radio" name="sort_order" value="desc"> Descending</label>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <div class="action-buttons">
-          <button type="submit">Apply Sorting</button>
-        </div>
-      </form>
-    </div>
+      <!-- Sticky Popover Footer -->
+      <div class="filter-popover-footer">
+        <button type="button" class="clear-all-link" id="resetSortBtn">Reset</button>
+        <button type="submit" class="apply-filters-btn">Apply Sorting</button>
+      </div>
+    </form>
   </div>
 
   <!-- Unified JS Controller -->
   <script>
     document.addEventListener("DOMContentLoaded", function() {
       let activeCourseId = null;
+      const courseFilterState = {};
+      const courseSortState = {};
+
+      const backdrop = document.getElementById("popoverBackdrop");
+      const filterPopover = document.getElementById("filterPopover");
+      const sortPopover = document.getElementById("sortPopover");
+      const filterForm = document.getElementById("filterForm");
+      const sortForm = document.getElementById("sortForm");
+      const clearAllBtn = document.getElementById("clearAllFiltersBtn");
+      const resetSortBtn = document.getElementById("resetSortBtn");
+      const deptSearchInput = document.getElementById("deptSearchInput");
 
       // Sidebar logic
       window.openSidebar = () => document.getElementById("sidebarMenu").style.width = "250px";
       window.closeSidebar = () => document.getElementById("sidebarMenu").style.width = "0";
 
-      // Accordion toggles
-      document.querySelectorAll(".accordion-header").forEach(header => {
+      // Course accordion toggles
+      document.querySelectorAll(".course-section .course-accordion-header").forEach(header => {
         header.addEventListener("click", function() {
           this.closest(".course-section").classList.toggle("collapsed");
         });
       });
+
+      // Popover accordion toggles
+      document.querySelectorAll(".popover-accordion-header").forEach(header => {
+        header.addEventListener("click", function(e) {
+          e.preventDefault();
+          const section = this.closest(".accordion-section");
+          if (!section) return;
+          const isOpen = section.classList.toggle("is-open");
+          this.setAttribute("aria-expanded", String(isOpen));
+          const caret = this.querySelector(".caret");
+          if (caret) caret.innerHTML = isOpen ? "&#9652;" : "&#9662;";
+        });
+      });
+
+      function syncBackdrop() {
+        const anyOpen =
+          (filterPopover && filterPopover.classList.contains("is-open")) ||
+          (sortPopover && sortPopover.classList.contains("is-open"));
+        if (backdrop) {
+          backdrop.classList.toggle("is-open", anyOpen);
+        }
+      }
+
+      function closeAllPopovers() {
+        if (filterPopover) filterPopover.classList.remove("is-open");
+        if (sortPopover) sortPopover.classList.remove("is-open");
+        syncBackdrop();
+      }
+
+      function getEmptyFilters() {
+        return {
+          department: [],
+          section: [],
+          recommended_by: [],
+          year: []
+        };
+      }
+
+      function getCourseFilters(courseId) {
+        if (!courseFilterState[courseId]) {
+          courseFilterState[courseId] = getEmptyFilters();
+        }
+        return courseFilterState[courseId];
+      }
+
+      function getCourseSort(courseId) {
+        if (!courseSortState[courseId]) {
+          courseSortState[courseId] = { field: "accession_number", order: "asc" };
+        }
+        return courseSortState[courseId];
+      }
+
+      function syncFilterFormToCourse(courseId) {
+        if (!filterForm) return;
+        const state = getCourseFilters(courseId);
+        const groups = ["department", "section", "recommended_by", "year"];
+
+        groups.forEach(group => {
+          const selectedValues = state[group] || [];
+          filterForm.querySelectorAll(`input[name="${group}"]`).forEach(cb => {
+            cb.checked = selectedValues.includes(cb.value);
+          });
+        });
+
+        updateFilterSummaries();
+      }
+
+      function syncSortFormToCourse(courseId) {
+        if (!sortForm) return;
+        const state = getCourseSort(courseId);
+        const fieldSelect = sortForm.querySelector("select[name='sort_field']");
+        const orderRadio = sortForm.querySelector(`input[name='sort_order'][value='${state.order}']`);
+
+        if (fieldSelect) fieldSelect.value = state.field;
+        if (orderRadio) orderRadio.checked = true;
+      }
+
+      function updateFilterSummaries() {
+        if (!filterForm) return;
+        const groups = ["department", "section", "recommended_by", "year"];
+        let totalSelected = 0;
+
+        groups.forEach(group => {
+          const checked = Array.from(
+            filterForm.querySelectorAll(`input[name="${group}"]:checked`)
+          ).map(el => el.value);
+
+          totalSelected += checked.length;
+          const summaryEl = document.getElementById(`summary-${group}`);
+          if (summaryEl) {
+            if (checked.length === 0) {
+              summaryEl.textContent = "(All)";
+            } else if (checked.length <= 2) {
+              summaryEl.textContent = `(${checked.join(", ")})`;
+            } else {
+              summaryEl.textContent = `(${checked.length} selected)`;
+            }
+          }
+        });
+
+        if (activeCourseId) {
+          const filterBtn = document.querySelector(`.btn-table-filter[data-course-id="${activeCourseId}"]`);
+          if (filterBtn) {
+            const badge = filterBtn.querySelector(".filter-count-badge");
+            if (badge) badge.textContent = totalSelected > 0 ? `(${totalSelected})` : "";
+            filterBtn.classList.toggle("has-active-filters", totalSelected > 0);
+          }
+        }
+      }
+
+      function positionPopoverNearButton(popover, triggerBtn) {
+        if (!popover || !triggerBtn) return;
+        const rect = triggerBtn.getBoundingClientRect();
+        const popoverWidth = popover.offsetWidth || 340;
+        const left = Math.max(12, Math.min(rect.right - popoverWidth, window.innerWidth - popoverWidth - 12));
+        const top = Math.min(rect.bottom + 8, window.innerHeight - 260);
+        popover.style.left = `${left}px`;
+        popover.style.right = "auto";
+        popover.style.top = `${Math.max(12, top)}px`;
+      }
 
       // Pagination Helper Logic
       function updateTablePagination(section, resetLimit = false) {
@@ -911,20 +1340,17 @@
         }
 
         const visibleLimit = parseInt(section.dataset.visibleLimit || "10", 10);
-        const filteredRows = Array.from(section.querySelectorAll("tr.match-row")).filter(row => !row.classList.contains("filtered-out"));
+        const filteredRows = Array.from(section.querySelectorAll("tr.match-row")).filter(
+          row => !row.classList.contains("filtered-out")
+        );
 
         filteredRows.forEach((row, idx) => {
-          if (idx < visibleLimit) {
-            row.style.display = "table-row";
-          } else {
-            row.style.display = "none";
-          }
+          row.style.display = idx < visibleLimit ? "table-row" : "none";
         });
 
         const toggleWrapper = section.querySelector(".toggle-rows-wrapper");
         const btnMore = section.querySelector(".btn-show-more");
         const btnLess = section.querySelector(".btn-show-less");
-
         const remainingCount = filteredRows.length - visibleLimit;
 
         if (filteredRows.length <= 10) {
@@ -941,11 +1367,7 @@
             btnMore.style.display = "none";
           }
 
-          if (visibleLimit > 10) {
-            btnLess.style.display = "inline-flex";
-          } else {
-            btnLess.style.display = "none";
-          }
+          btnLess.style.display = visibleLimit > 10 ? "inline-flex" : "none";
         }
       }
 
@@ -958,7 +1380,7 @@
 
         if (btnMore) {
           btnMore.addEventListener("click", function() {
-            let currentLimit = parseInt(section.dataset.visibleLimit || "10", 10);
+            const currentLimit = parseInt(section.dataset.visibleLimit || "10", 10);
             section.dataset.visibleLimit = (currentLimit + 10).toString();
             updateTablePagination(section);
           });
@@ -966,113 +1388,195 @@
 
         if (btnLess) {
           btnLess.addEventListener("click", function() {
-            let currentLimit = parseInt(section.dataset.visibleLimit || "10", 10);
+            const currentLimit = parseInt(section.dataset.visibleLimit || "10", 10);
             section.dataset.visibleLimit = Math.max(10, currentLimit - 10).toString();
             updateTablePagination(section);
           });
         }
       });
 
-      // Modals triggers
+      // Open Filter Popover for a course
       document.querySelectorAll(".btn-table-filter").forEach(btn => {
         btn.addEventListener("click", function(e) {
+          e.preventDefault();
           e.stopPropagation();
-          activeCourseId = this.getAttribute("data-course-id");
-          document.getElementById("filterOverlay").style.display = "block";
+          const courseId = this.getAttribute("data-course-id");
+          const wasOpen = filterPopover.classList.contains("is-open") && activeCourseId === courseId;
+          closeAllPopovers();
+
+          if (!wasOpen) {
+            activeCourseId = courseId;
+            syncFilterFormToCourse(courseId);
+            filterPopover.classList.add("is-open");
+            positionPopoverNearButton(filterPopover, this);
+            syncBackdrop();
+          }
         });
       });
 
+      // Open Sort Popover for a course
       document.querySelectorAll(".btn-table-sort").forEach(btn => {
         btn.addEventListener("click", function(e) {
+          e.preventDefault();
           e.stopPropagation();
-          activeCourseId = this.getAttribute("data-course-id");
-          document.getElementById("sortOverlay").style.display = "block";
+          const courseId = this.getAttribute("data-course-id");
+          const wasOpen = sortPopover.classList.contains("is-open") && activeCourseId === courseId;
+          closeAllPopovers();
+
+          if (!wasOpen) {
+            activeCourseId = courseId;
+            syncSortFormToCourse(courseId);
+            sortPopover.classList.add("is-open");
+            positionPopoverNearButton(sortPopover, this);
+            syncBackdrop();
+          }
         });
       });
 
-      document.getElementById("closeOverlay").addEventListener("click", () => {
-        document.getElementById("filterOverlay").style.display = "none";
-      });
-      document.getElementById("closeSort").addEventListener("click", () => {
-        document.getElementById("sortOverlay").style.display = "none";
-      });
+      backdrop?.addEventListener("click", closeAllPopovers);
 
-      window.addEventListener("click", function(e) {
-        if (e.target.classList.contains("overlay")) {
-          e.target.style.display = "none";
+      document.addEventListener("click", function(e) {
+        const insideFilter = filterPopover && filterPopover.contains(e.target);
+        const insideSort = sortPopover && sortPopover.contains(e.target);
+        const onTrigger = e.target.closest(".btn-table-filter, .btn-table-sort");
+        if (!insideFilter && !insideSort && !onTrigger) {
+          closeAllPopovers();
         }
       });
 
-      // Client-Side Sorting
-      const sortForm = document.getElementById("sortForm");
+      document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+          closeAllPopovers();
+        }
+      });
+
+      // Department search inside popover
+      if (deptSearchInput) {
+        deptSearchInput.addEventListener("input", function() {
+          const query = this.value.trim().toLowerCase();
+          document.querySelectorAll("#deptOptionsList .filter-option-item").forEach(item => {
+            const text = item.textContent.trim().toLowerCase();
+            item.style.display = text.includes(query) ? "" : "none";
+          });
+        });
+      }
+
+      function applyCourseFilters(courseId) {
+        const section = document.querySelector(`.course-section[data-course-id="${courseId}"]`);
+        if (!section) return;
+
+        const state = getCourseFilters(courseId);
+        const depts = state.department;
+        const sections = state.section;
+        const recs = state.recommended_by;
+        const years = state.year;
+
+        section.querySelectorAll("tr.match-row").forEach(row => {
+          const rowDept = row.getAttribute("data-department") || "";
+          const rowSec = row.getAttribute("data-section") || "";
+          const rowRec = row.getAttribute("data-recommended_by") || "";
+          const rowYear = row.getAttribute("data-year") || "";
+
+          const matchDept = depts.length === 0 || depts.includes(rowDept);
+          const matchSec = sections.length === 0 || sections.includes(rowSec);
+          const matchRec = recs.length === 0 || recs.includes(rowRec);
+          const matchYear = years.length === 0 || years.includes(rowYear);
+
+          if (matchDept && matchSec && matchRec && matchYear) {
+            row.classList.remove("filtered-out");
+          } else {
+            row.classList.add("filtered-out");
+            row.style.display = "none";
+          }
+        });
+
+        updateTablePagination(section, true);
+      }
+
+      if (filterForm) {
+        filterForm.addEventListener("change", updateFilterSummaries);
+
+        filterForm.addEventListener("submit", function(e) {
+          e.preventDefault();
+          if (!activeCourseId) return;
+
+          courseFilterState[activeCourseId] = {
+            department: Array.from(filterForm.querySelectorAll("input[name='department']:checked")).map(cb => cb.value),
+            section: Array.from(filterForm.querySelectorAll("input[name='section']:checked")).map(cb => cb.value),
+            recommended_by: Array.from(filterForm.querySelectorAll("input[name='recommended_by']:checked")).map(cb => cb.value),
+            year: Array.from(filterForm.querySelectorAll("input[name='year']:checked")).map(cb => cb.value)
+          };
+
+          updateFilterSummaries();
+          applyCourseFilters(activeCourseId);
+          closeAllPopovers();
+        });
+      }
+
+      if (clearAllBtn && filterForm) {
+        clearAllBtn.addEventListener("click", function() {
+          if (!activeCourseId) return;
+          filterForm.querySelectorAll("input[type='checkbox']").forEach(cb => {
+            cb.checked = false;
+          });
+          if (deptSearchInput) {
+            deptSearchInput.value = "";
+            deptSearchInput.dispatchEvent(new Event("input"));
+          }
+          courseFilterState[activeCourseId] = getEmptyFilters();
+          updateFilterSummaries();
+          applyCourseFilters(activeCourseId);
+          closeAllPopovers();
+        });
+      }
+
+      function applyCourseSort(courseId) {
+        const section = document.querySelector(`.course-section[data-course-id="${courseId}"]`);
+        if (!section) return;
+
+        const state = getCourseSort(courseId);
+        const tbody = section.querySelector("tbody");
+        const rows = Array.from(tbody.querySelectorAll("tr.match-row"));
+
+        rows.sort((a, b) => {
+          let valA = a.getAttribute(`data-${state.field}`) || "";
+          let valB = b.getAttribute(`data-${state.field}`) || "";
+
+          if (!isNaN(valA) && !isNaN(valB) && valA !== "" && valB !== "") {
+            valA = parseFloat(valA);
+            valB = parseFloat(valB);
+          }
+
+          if (valA < valB) return state.order === "asc" ? -1 : 1;
+          if (valA > valB) return state.order === "asc" ? 1 : -1;
+          return 0;
+        });
+
+        rows.forEach(row => tbody.appendChild(row));
+        updateTablePagination(section, true);
+      }
+
       if (sortForm) {
         sortForm.addEventListener("submit", function(e) {
           e.preventDefault();
           if (!activeCourseId) return;
 
           const field = sortForm.querySelector("select[name='sort_field']").value;
-          const order = sortForm.querySelector("input[name='sort_order']:checked").value;
+          const order = sortForm.querySelector("input[name='sort_order']:checked")?.value || "asc";
 
-          const section = document.querySelector(`.course-section[data-course-id="${activeCourseId}"]`);
-          const tbody = section.querySelector("tbody");
-          const rows = Array.from(tbody.querySelectorAll("tr.match-row"));
-
-          rows.sort((a, b) => {
-            let valA = a.getAttribute(`data-${field}`) || "";
-            let valB = b.getAttribute(`data-${field}`) || "";
-
-            if (!isNaN(valA) && !isNaN(valB) && valA !== "" && valB !== "") {
-              valA = parseFloat(valA);
-              valB = parseFloat(valB);
-            }
-
-            if (valA < valB) return order === "asc" ? -1 : 1;
-            if (valA > valB) return order === "asc" ? 1 : -1;
-            return 0;
-          });
-
-          rows.forEach(row => tbody.appendChild(row));
-          updateTablePagination(section, true);
-          document.getElementById("sortOverlay").style.display = "none";
+          courseSortState[activeCourseId] = { field, order };
+          applyCourseSort(activeCourseId);
+          closeAllPopovers();
         });
       }
 
-      // Client-Side Filtering
-      const filterForm = document.getElementById("filterForm");
-      if (filterForm) {
-        filterForm.addEventListener("submit", function(e) {
-          e.preventDefault();
+      if (resetSortBtn && sortForm) {
+        resetSortBtn.addEventListener("click", function() {
           if (!activeCourseId) return;
-
-          const depts = Array.from(filterForm.querySelectorAll("input[name='department']:checked")).map(cb => cb.value);
-          const sections = Array.from(filterForm.querySelectorAll("input[name='section']:checked")).map(cb => cb.value);
-          const recs = Array.from(filterForm.querySelectorAll("input[name='recommended_by']:checked")).map(cb => cb.value);
-          const years = Array.from(filterForm.querySelectorAll("input[name='year']:checked")).map(cb => cb.value);
-
-          const section = document.querySelector(`.course-section[data-course-id="${activeCourseId}"]`);
-          const rows = section.querySelectorAll("tr.match-row");
-
-          rows.forEach(row => {
-            const rowDept = row.getAttribute("data-department");
-            const rowSec = row.getAttribute("data-section");
-            const rowRec = row.getAttribute("data-recommended_by");
-            const rowYear = row.getAttribute("data-year");
-
-            const matchDept = depts.length === 0 || depts.includes(rowDept);
-            const matchSec = sections.length === 0 || sections.includes(rowSec);
-            const matchRec = recs.length === 0 || recs.includes(rowRec);
-            const matchYear = years.length === 0 || years.includes(rowYear);
-
-            if (matchDept && matchSec && matchRec && matchYear) {
-              row.classList.remove("filtered-out");
-            } else {
-              row.classList.add("filtered-out");
-              row.style.display = "none";
-            }
-          });
-
-          updateTablePagination(section, true);
-          document.getElementById("filterOverlay").style.display = "none";
+          courseSortState[activeCourseId] = { field: "accession_number", order: "asc" };
+          syncSortFormToCourse(activeCourseId);
+          applyCourseSort(activeCourseId);
+          closeAllPopovers();
         });
       }
     });

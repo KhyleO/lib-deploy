@@ -21,6 +21,9 @@ from reportlab.lib.pagesizes import letter
 from .forms import BibliographyEntryForm, UploadFileForm
 from .models import BibliographyEntry
 
+from urllib.parse import urlencode
+from django.urls import reverse
+
 
 # -------------------------------------------------------------------------------------------------
 # GLOBAL MODEL & DICTIONARY INITIALIZATIONS (LAZY LOADED)
@@ -713,7 +716,7 @@ def acquisition_search_page(request):
 
         display_list = [{"entry": e, "jaccard_sbert": 0.0} for e in entries]
 
-    paginator = Paginator(display_list, 15)
+    paginator = Paginator(display_list, 10)
     page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
 
@@ -791,7 +794,7 @@ def acquisition_batch_page(request):
                         "course_description": course_info["course_description"],
                         "year_level": course_info["year_level"],
                         "semester": course_info["semester"],
-                        "matches": matches[:15], # Limit stored matches per course to prevent session bloatedness
+                        "matches": matches[:30], 
                     })
 
         request.session["batch_results"] = results
@@ -843,6 +846,23 @@ def full_details_page(request, entry_id):
     )
 
 
+def full_details_page(request, entry_id):
+    entry = get_object_or_404(BibliographyEntry, id=entry_id)
+    is_librarian = (
+        request.user.groups.filter(name="Librarian").exists()
+        if request.user.is_authenticated
+        else False
+    )
+
+    return_query = request.GET.get("return_query", "").strip()
+    if return_query and not return_query.startswith("?"):
+        return_query = "?" + return_query
+
+    return render(
+        request, "entry-full-details.html", {"entry": entry, "is_librarian": is_librarian, "return_query": return_query,},
+    )
+
+
 @login_required
 @user_passes_test(is_librarian)
 def entry_edit(request, entry_id):
@@ -861,13 +881,7 @@ def entry_edit(request, entry_id):
 
     is_librarian = request.user.groups.filter(name="Librarian").exists()
     return render(
-        request,
-        "encoding-indiv-page.html",
-        {
-            "form": form,
-            "entry": entry,
-            "is_librarian": is_librarian,
-        },
+        request,"encoding-indiv-page.html", {"form": form, "entry": entry, "is_librarian": is_librarian,},
     )
 
 
@@ -881,6 +895,23 @@ def delete_entry(request, entry_id):
         return redirect("acquisition_search")
     return render(request, "entry-confirm-delete.html", {"entry": entry})
 
+@login_required
+@user_passes_test(is_librarian)
+def delete_entry(request, entry_id):
+    entry = get_object_or_404(BibliographyEntry, id=entry_id)
+    return_query = (request.POST.get("return_query") or request.GET.get("return_query") or "").strip()
+    if return_query and not return_query.startswith("?"):
+        return_query = "?" + return_query
+
+    if request.method == "POST":
+        entry.delete()
+        invalidate_embedding_cache()
+        base_url = reverse("acquisition_search")
+        return redirect(f"{base_url}{return_query}")
+
+    return render(
+            request, "entry-confirm-delete.html", {"entry": entry, "is_librarian": is_librarian, "return_query": return_query,},
+        )
 
 # @login_required
 # @user_passes_test(is_librarian)

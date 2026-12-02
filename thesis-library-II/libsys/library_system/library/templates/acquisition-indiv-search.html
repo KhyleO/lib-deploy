@@ -11,35 +11,36 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <style>
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    body{
-      font-family:'Poppins', sans-serif;
-      background:#F7F7F7;
-      min-height:100vh;
-      display:flex;
-      flex-direction:column;
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #F7F7F7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     /* HEADER */
     header {
-        background: #D19D1C;
-        padding: 16px 40px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 15px;
-        position: sticky;
-        top: 0;
-        z-index: 1000;
-      }
+      background: #D19D1C;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
 
     .logo img {
       height: 80px;
@@ -47,43 +48,59 @@
       margin: -15px 20px;
     }
 
-    nav{
-      display:flex;
-      gap:35px;
+    nav {
+      display: flex;
+      gap: 35px;
     }
 
-    nav a{
-      text-decoration:none;
-      color:#02062C;
-      font-size:1rem;
-      font-weight:500;
-      transition:0.3s;
+    nav a {
+      text-decoration: none;
+      color: #02062C;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: opacity 0.2s ease;
     }
 
-    nav a:hover{
-      opacity:0.7;
+    nav a:hover {
+      opacity: 0.7;
     }
 
-    .login-btn{
-      background:#02062C;
-      color:#fff;
-      border:none;
-      padding:10px 22px;
-      border-radius:8px;
-      font-size:0.95rem;
-      font-weight:500;
-      cursor:pointer;
-      transition:0.3s;
+    .login-btn {
+      background: #02062C;
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     }
 
-    .login-btn:hover{
-      background:#0b145f;
+    .login-btn:hover {
+      background: #0b145f;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(2, 6, 44, 0.2);
+    }
+
+    .login-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .auto-filter-banner {
+      width: 100%;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #02062C;
+      background: rgba(255, 255, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 6px;
     }
 
     /* MAIN */
-    main{
-      flex:1;
-      padding:20px;
+    main {
+      flex: 1;
+      padding: 20px;
     }
 
     .main-content-wrapper {
@@ -92,11 +109,11 @@
       margin: 0 auto;
     }
 
-    .page-title{
-      font-size:1.5rem;
-      font-weight:700;
-      color:#02062C;
-      margin-bottom:15px;
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #02062C;
+      margin-bottom: 15px;
     }
 
     /* TOOLBAR */
@@ -129,18 +146,36 @@
       border: 1px solid #ccc;
       border-radius: 10px;
       font-size: 0.95rem;
+      font-family: 'Poppins', sans-serif;
       outline: none;
       background: #fff;
       box-sizing: border-box;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .search-box i{
-      position:absolute;
-      right:10px;
-      top:50%;
-      transform:translateY(-50%);
-      color:#666;
-      padding-bottom: 0;
+    .search-box input:focus {
+      border-color: #02062C;
+      box-shadow: 0 0 0 3px rgba(2, 6, 44, 0.08);
+    }
+
+    .search-box button[type="submit"] {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #666;
+      cursor: pointer;
+      padding: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease;
+    }
+
+    .search-box button[type="submit"]:hover {
+      color: #02062C;
     }
 
     .action-buttons {
@@ -167,14 +202,33 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.3s;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
       text-decoration: none;
       white-space: nowrap;
+      gap: 5px;
     }
 
     .action-buttons button:hover,
     .action-buttons .action-btn:hover {
       background: #0b145f;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(2, 6, 44, 0.18);
+    }
+
+    .action-buttons button:active,
+    .action-buttons .action-btn:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: none;
+    }
+
+    .action-buttons button.has-active-filters {
+      outline: 2px solid #D19D1C;
+      outline-offset: 1px;
+    }
+
+    .filter-count-badge {
+      font-weight: 700;
+      color: #facc15;
     }
 
     /* TABLE */
@@ -187,23 +241,23 @@
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
     }
 
-    table{
-      width:100%;
-      border-collapse:collapse;
-      min-width:1100px;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1100px;
     }
 
-    thead{
-      background:#02062C;
-      color:#fff;
+    thead {
+      background: #02062C;
+      color: #fff;
     }
 
-    th, td{
-      padding:10px 8px;
-      text-align:left;
-      border-right:1px solid #e5e5e5;
-      font-size:0.75rem;
-      line-height:1.2;
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-right: 1px solid #e5e5e5;
+      font-size: 0.75rem;
+      line-height: 1.2;
     }
 
     .select-cell {
@@ -216,16 +270,20 @@
       display: block;
     }
 
-    tbody tr:hover{
-      background:#f2f2f2;
+    tbody tr {
+      transition: background 0.15s ease;
     }
 
-    td{
+    tbody tr:hover {
+      background: #f2f2f2;
+    }
+
+    td {
       height: auto;
       border-right: none;
     }
 
-    .book-titles{
+    .book-titles {
       text-decoration: none;
     }
 
@@ -248,32 +306,29 @@
       font-family: 'Poppins', sans-serif;
       color: #fff;
       border: none;
-      padding: 11px 18px;
+      padding: 11px 16px;
       border-radius: 8px;
       font-size: 0.8rem;
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
-      transition: background 0.3s ease, transform 0.1s ease;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
       white-space: nowrap;
+      gap: 5px;
     }
 
     .pagination a:hover,
     .pagination button:hover {
       background: #0b145f;
       color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(2, 6, 44, 0.18);
     }
 
     .pagination a:active,
     .pagination button:active {
-      transform: scale(0.98);
-    }
-
-    .pagination .disabled {
-      background: #ccc;
-      color: #666;
-      cursor: not-allowed;
-      pointer-events: none;
+      transform: translateY(0) scale(0.98);
+      box-shadow: none;
     }
 
     .pagination span {
@@ -284,13 +339,13 @@
     }
 
     /* FOOTER */
-    footer{
-      background:#02062C;
-      color:#fff;
-      text-align:center;
-      padding:18px 15px;
-      font-size:0.95rem;
-      font-weight:400;
+    footer {
+      background: #02062C;
+      color: #fff;
+      text-align: center;
+      padding: 18px 15px;
+      font-size: 0.95rem;
+      font-weight: 400;
     }
 
     /* CLASSIFICATION LEGEND */
@@ -370,69 +425,23 @@
       border: 1px solid #fca5a5;
     }
 
-    /* OVERLAYS & MODALS */
-    .overlay {
-      display: none;
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(0,0,0,0.6);
-      z-index: 999;
-    }
-
-    .overlay-content {
-      background: #fff;
-      width: 90%;
-      max-width: 650px;
-      margin: 40px auto;
-      padding: 16px;
-      border-radius: 8px;
-      position: relative;
-      max-height: 85vh;
-      overflow-y: auto;
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 8px; right: 12px;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-
-    .filter-group {
-      margin: 10px 0;
-    }
-
-    .filter-group label {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 0.78rem;
-    }
-
-    /* COMPACT FILTER POPOVER */
-    .filter-dropdown-wrapper {
-      position: relative;
-      display: inline-block;
-    }
-
-    .filter-trigger-btn {
-      gap: 5px;
-    }
-
-    .filter-trigger-btn.has-active-filters {
-      outline: 2px solid #D19D1C;
-    }
-
-    .filter-count-badge {
-      font-weight: 700;
-      color: #facc15;
+    /* COMPACT FILTER & SORT POPOVERS (Anchored Drop-Downs with Smooth Motion) */
+    @keyframes popoverDrop {
+      from {
+        opacity: 0;
+        transform: translateY(-6px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .filter-popover {
       display: none;
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
+      position: fixed;
+      top: 0;
+      left: 0;
       width: 380px;
       max-width: calc(100vw - 24px);
       background: #ffffff;
@@ -446,6 +455,28 @@
 
     .filter-popover.is-open {
       display: block;
+      animation: popoverDrop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .sort-popover {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 300px;
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+      z-index: 1200;
+      overflow: hidden;
+    }
+
+    .sort-popover.is-open {
+      display: block;
+      animation: popoverDrop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .filter-popover-body {
@@ -457,29 +488,30 @@
       border-bottom: 1px solid #e2e8f0;
     }
 
-    .accordion-header {
+    .popover-accordion-header {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 11px 14px;
-      background: #f8fafc;
+      background: #02062C;
       border: none;
       font-family: 'Poppins', sans-serif;
       font-size: 0.85rem;
       font-weight: 600;
-      color: #02062C;
+      color: #ffffff;
       cursor: pointer;
       text-align: left;
+      transition: background 0.18s ease;
     }
 
-    .accordion-header:hover {
-      background: #f1f5f9;
+    .popover-accordion-header:hover {
+      background: #0b145f;
     }
 
     .section-summary {
       font-weight: 500;
-      color: #475569;
+      color: #cbd5e1;
       margin-left: 4px;
     }
 
@@ -494,8 +526,8 @@
     }
 
     .accordion-section .caret {
-      transition: transform 0.15s ease;
-      color: #475569;
+      transition: transform 0.2s ease;
+      color: #cbd5e1;
     }
 
     .accordion-section.is-open .caret {
@@ -525,6 +557,7 @@
       font-family: 'Poppins', sans-serif;
       font-size: 0.82rem;
       color: #0f172a;
+      transition: border-color 0.2s ease;
     }
 
     .filter-search-box input:focus {
@@ -550,6 +583,11 @@
       color: #334155;
       cursor: pointer;
       padding: 2px 0;
+      transition: color 0.15s ease;
+    }
+
+    .filter-option-item:hover {
+      color: #02062C;
     }
 
     .filter-option-item input[type="checkbox"] {
@@ -567,25 +605,14 @@
       padding: 10px 14px;
       background: #f8fafc;
       border-top: 1px solid #e2e8f0;
+      gap: 10px;
     }
 
-    .clear-all-link {
-      background: none;
-      border: none;
-      padding: 4px 2px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #334155;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    .clear-all-link:hover {
-      color: #02062C;
-    }
-
+    .clear-all-link,
     .apply-filters-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: #02062C;
       color: #ffffff;
       border: none;
@@ -595,13 +622,23 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     }
 
+    .clear-all-link:hover,
     .apply-filters-btn:hover {
       background: #0b145f;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(2, 6, 44, 0.18);
     }
 
-    /* SHARED BACKDROP FOR POPOVERS */
+    .clear-all-link:active,
+    .apply-filters-btn:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: none;
+    }
+
     .popover-backdrop {
       display: none;
       position: fixed;
@@ -614,32 +651,6 @@
     }
 
     .popover-backdrop.is-open {
-      display: block;
-    }
-
-    /* SORT POPOVER (Matches Filter Popover) */
-    .sort-dropdown-wrapper {
-      position: relative;
-      display: inline-block;
-    }
-
-    .sort-popover {
-      display: none;
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      width: 300px;
-      max-width: calc(100vw - 24px);
-      background: #ffffff;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
-      z-index: 1200;
-      overflow: hidden;
-    }
-
-    .sort-popover.is-open {
       display: block;
     }
 
@@ -678,7 +689,7 @@
       right: 0;
       background-color: #02062C;
       overflow-x: hidden;
-      transition: 0.3s;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       padding-top: 40px;
       z-index: 1001;
     }
@@ -689,7 +700,7 @@
       font-size: 0.9rem;
       color: #FFFFFF;
       display: block;
-      transition: 0.2s;
+      transition: background 0.18s ease;
     }
 
     .sidebar a:hover {
@@ -747,38 +758,40 @@
     }
 
     /* RESPONSIVE */
-    @media (max-width:768px){
-      header{
-        flex-direction:column;
-        text-align:center;
+    @media (max-width:768px) {
+      header {
+        flex-direction: column;
+        text-align: center;
       }
 
-      nav{
-        justify-content:center;
-        flex-wrap:wrap;
-        gap:12px;
+      nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
       }
 
-      .toolbar{
-        flex-direction:column;
-        align-items:stretch;
+      .toolbar {
+        flex-direction: column;
+        align-items: stretch;
       }
 
-      .search-box{
-        width:100%;
-        max-width:100%;
+      .search-box {
+        width: 100%;
+        max-width: 100%;
       }
 
-      .action-buttons{
-        width:100%;
+      .action-buttons {
+        width: 100%;
+        justify-content: flex-end;
       }
 
-      .action-buttons button, .action-btn{
-        flex:1;
+      .action-buttons button,
+      .action-buttons .action-btn {
+        flex: 1 1 auto;
       }
 
-      main{
-        padding:15px 10px;
+      main {
+        padding: 15px 10px;
       }
 
       .classification-legend {
@@ -792,23 +805,22 @@
       }
     }
 
-    @media (max-width:480px){
-      nav{
-        flex-direction:column;
-        gap:8px;
+    @media (max-width:480px) {
+      nav {
+        flex-direction: column;
+        gap: 8px;
       }
 
-      .page-title{
-        font-size:1.1rem;
+      .page-title {
+        font-size: 1.1rem;
       }
 
-      footer{
-        font-size:0.75rem;
+      footer {
+        font-size: 0.75rem;
       }
     }
   </style>
 </head>
-
 
 <body>
 
@@ -823,10 +835,8 @@
         <a href="{% url 'home' %}">Home</a>
         <a href="{% url 'acquisition_search' %}">Search Records</a>
         {% if is_librarian %}
-        <a href="{% url 'acquisition_batch_search' %}">Syllabus Match</a>
-        {% endif %}
-        {% if is_librarian %}
-        <a href="{% url 'encoding_form' %}">Encoding</a>
+          <a href="{% url 'acquisition_batch_search' %}">Syllabus Match</a>
+          <a href="{% url 'encoding_form' %}">Encoding</a>
         {% endif %}
       {% endif %}
     </nav>
@@ -855,13 +865,13 @@
   <!-- MAIN -->
   <main>
     <div class="main-content-wrapper">
-      <h2 class="page-title">Search Book Records</h2>  
+      <h2 class="page-title">Search Book Records</h2>
 
       <div class="classification-legend">
         <div class="legend-header">
           <span class="legend-title">Match Accuracy Legend</span>
         </div>
-        
+
         <div class="legend-items">
           <div class="legend-item">
             <span class="legend-badge badge-great">High</span>
@@ -884,16 +894,16 @@
       <div class="toolbar">
         <div class="search-box">
           <form method="get" action="{% url 'acquisition_search' %}" id="searchForm">
-            <input type="hidden" name="sort_field" value="{{ sort_field }}">
-            <input type="hidden" name="sort_order" value="{{ sort_order }}">
+            <input type="hidden" name="sort_field" value="{{ request.GET.sort_field|default:'accession_number' }}">
+            <input type="hidden" name="sort_order" value="{{ request.GET.sort_order|default:'asc' }}">
             <input type="text" name="q" placeholder="Search records..." value="{{ request.GET.q }}">
-            <button type="submit"><i class="fas fa-search"></i></button>
+            <button type="submit" aria-label="Submit search"><i class="fas fa-search"></i></button>
           </form>
         </div>
 
         <div class="action-buttons">
           <button type="button" id="searchBtn">Search</button>
-          <button type="button" id="filterBtn">Filter</button>
+          <button type="button" id="filterBtn">Filter <span id="filterTotalBadge" class="filter-count-badge"></span></button>
           <button type="button" id="sortBtn">Sort by</button>
           <button type="submit" form="bib-form" class="action-btn">Generate Bibliography</button>
         </div>
@@ -908,7 +918,8 @@
             <thead>
               <tr>
                 <th class="select-cell">
-                  <input type="checkbox" id="select-all"> All</th>
+                  <input type="checkbox" id="select-all"> All
+                </th>
                 <th>Accession Number</th>
                 <th>Call Number</th>
                 <th>Author</th>
@@ -930,8 +941,8 @@
                     <td>{{ entry.call_number }}</td>
                     <td>{{ entry.author }}</td>
                     <td>
-                      <a href="{% url 'full_details' entry.id %}" 
-                        class="book-titles {% if score >= 0.65 %}score-high{% elif score >= 0.3 %}score-medium{% elif score > 0 %}score-low{% endif %}">
+                      <a href="{% url 'full_details' entry.id %}"
+                         class="book-titles {% if score >= 0.65 %}score-high{% elif score >= 0.3 %}score-medium{% elif score > 0 %}score-low{% endif %}">
                         {{ entry.title }}
                       </a>
                     </td>
@@ -944,7 +955,7 @@
                   </tr>
                 {% endwith %}
               {% empty %}
-                <tr><td colspan="14" style="text-align: center;">No records found.</td></tr>
+                <tr><td colspan="11" style="text-align: center;">No records found.</td></tr>
               {% endfor %}
             </tbody>
           </table>
@@ -954,13 +965,23 @@
       <!-- PAGINATION -->
       <div class="pagination">
         {% if page_obj.has_previous %}
-          <a href="?page={{ page_obj.previous_page_number }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}">Previous</a>
+          <a href="?page=1&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" title="Jump to first page">
+            <i class="fas fa-angles-left"></i> First
+          </a>
+          <a href="?page={{ page_obj.previous_page_number }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}">
+            Previous
+          </a>
         {% endif %}
 
         <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
 
         {% if page_obj.has_next %}
-          <a href="?page={{ page_obj.next_page_number }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}">Next</a>
+          <a href="?page={{ page_obj.next_page_number }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}">
+            Next
+          </a>
+          <a href="?page={{ page_obj.paginator.num_pages }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" title="Jump to last page">
+            Last <i class="fas fa-angles-right"></i>
+          </a>
         {% endif %}
       </div>
 
@@ -974,20 +995,22 @@
     © 2026 Henry Luce III Library, All Rights Reserved
   </footer>
 
+  <!-- Dim Backdrop for Popovers -->
+  <div id="popoverBackdrop" class="popover-backdrop"></div>
+
   <!-- Compact Filter Drop-down Popover -->
   <div id="filterPopover" class="filter-popover" role="region" aria-label="Filter Options">
     <form method="get" action="{% url 'acquisition_search' %}" id="filterForm">
-      <!-- Preserve search query and sort state -->
       <input type="hidden" name="q" value="{{ query }}">
-      <input type="hidden" name="sort_field" value="{{ sort_field }}">
-      <input type="hidden" name="sort_order" value="{{ sort_order }}">
+      <input type="hidden" name="sort_field" value="{{ request.GET.sort_field|default:'accession_number' }}">
+      <input type="hidden" name="sort_order" value="{{ request.GET.sort_order|default:'asc' }}">
 
       <div class="filter-popover-body">
         <!-- 1. DEPARTMENT -->
         <div class="accordion-section is-open" data-filter-group="department">
-          <button type="button" class="accordion-header" aria-expanded="true">
+          <button type="button" class="popover-accordion-header" aria-expanded="true">
             <span class="accordion-title">Department <span class="section-summary" id="summary-department">(All)</span></span>
-            <span class="caret">&#9662;</span>
+            <span class="caret">&#9652;</span>
           </button>
           <div class="accordion-panel">
             <div class="filter-search-box">
@@ -1069,7 +1092,7 @@
 
         <!-- 2. SECTION -->
         <div class="accordion-section" data-filter-group="section">
-          <button type="button" class="accordion-header" aria-expanded="false">
+          <button type="button" class="popover-accordion-header" aria-expanded="false">
             <span class="accordion-title">Section <span class="section-summary" id="summary-section">(All)</span></span>
             <span class="caret">&#9662;</span>
           </button>
@@ -1121,7 +1144,7 @@
 
         <!-- 3. RECOMMENDED BY -->
         <div class="accordion-section" data-filter-group="recommended_by">
-          <button type="button" class="accordion-header" aria-expanded="false">
+          <button type="button" class="popover-accordion-header" aria-expanded="false">
             <span class="accordion-title">Recommended By <span class="section-summary" id="summary-recommended_by">(All)</span></span>
             <span class="caret">&#9662;</span>
           </button>
@@ -1145,7 +1168,7 @@
 
         <!-- 4. YEAR -->
         <div class="accordion-section" data-filter-group="year">
-          <button type="button" class="accordion-header" aria-expanded="false">
+          <button type="button" class="popover-accordion-header" aria-expanded="false">
             <span class="accordion-title">Year <span class="section-summary" id="summary-year">(All)</span></span>
             <span class="caret">&#9662;</span>
           </button>
@@ -1192,36 +1215,31 @@
     </form>
   </div>
 
-<!-- Dim Backdrop for Popovers -->
-  <div id="popoverBackdrop" class="popover-backdrop"></div>
-
   <!-- Compact Sort Drop-down Popover -->
   <div id="sortPopover" class="sort-popover" role="region" aria-label="Sort Options">
     <form method="get" action="{% url 'acquisition_search' %}" id="sortForm">
       <div class="filter-popover-body">
         <!-- 1. SORT FIELD -->
         <div class="accordion-section is-open">
-          <button type="button" class="accordion-header" aria-expanded="true">
+          <button type="button" class="popover-accordion-header" aria-expanded="true">
             <span class="accordion-title">Sort Field</span>
-            <span class="caret">&#9662;</span>
+            <span class="caret">&#9652;</span>
           </button>
           <div class="accordion-panel">
             <select name="sort_field" class="sort-select">
-              <option value="accession_number" {% if sort_field == "accession_number" %}selected{% endif %}>Accession Number</option>
-              <option value="title" {% if sort_field == "title" %}selected{% endif %}>Title</option>
-              <option value="author" {% if sort_field == "author" %}selected{% endif %}>Author</option>
-              <option value="year" {% if sort_field == "year" %}selected{% endif %}>Year</option>
-              <!-- <option value="price" {% if sort_field == "price" %}selected{% endif %}>Price</option> -->
-              <!-- <option value="budget_charge" {% if sort_field == "budget_charge" %}selected{% endif %}>Budget Charge</option> -->
+              <option value="accession_number" {% if request.GET.sort_field == "accession_number" %}selected{% endif %}>Accession Number</option>
+              <option value="title" {% if request.GET.sort_field == "title" %}selected{% endif %}>Title</option>
+              <option value="author" {% if request.GET.sort_field == "author" %}selected{% endif %}>Author</option>
+              <option value="year" {% if request.GET.sort_field == "year" %}selected{% endif %}>Year</option>
             </select>
           </div>
         </div>
 
         <!-- 2. ORDER -->
         <div class="accordion-section is-open">
-          <button type="button" class="accordion-header" aria-expanded="true">
+          <button type="button" class="popover-accordion-header" aria-expanded="true">
             <span class="accordion-title">Order</span>
-            <span class="caret">&#9662;</span>
+            <span class="caret">&#9652;</span>
           </button>
           <div class="accordion-panel">
             <div class="sort-radio-group">
@@ -1279,7 +1297,7 @@
         const params = new URLSearchParams(window.location.search);
         params.set("q", searchInput ? searchInput.value || "" : "");
         params.set("page", "1");
-        
+
         showLoading();
         window.location.href = window.location.pathname + "?" + params.toString();
       }
@@ -1300,50 +1318,37 @@
     });
   </script>
 
-<!-- Filter & Sort Popover Script -->
+  <!-- Filter & Sort Popover Script -->
   <script>
     document.addEventListener("DOMContentLoaded", function() {
       const backdrop = document.getElementById("popoverBackdrop");
 
-      // --- FILTER POPOVER ---
       const filterBtn = document.getElementById("filterBtn");
       const filterPopover = document.getElementById("filterPopover");
       const filterForm = document.getElementById("filterForm");
       const clearAllBtn = document.getElementById("clearAllFiltersBtn");
       const deptSearchInput = document.getElementById("deptSearchInput");
+      const totalBadge = document.getElementById("filterTotalBadge");
 
-      let filterWrapper = document.getElementById("filterDropdownWrapper");
-      if (filterBtn && filterPopover && !filterWrapper) {
-        filterWrapper = document.createElement("div");
-        filterWrapper.id = "filterDropdownWrapper";
-        filterWrapper.className = "filter-dropdown-wrapper";
-        filterBtn.classList.add("filter-trigger-btn");
-        filterBtn.parentNode.insertBefore(filterWrapper, filterBtn);
-        filterWrapper.appendChild(filterBtn);
-        filterWrapper.appendChild(filterPopover);
-      }
-
-      const totalBadge = document.createElement("span");
-      totalBadge.id = "filterTotalBadge";
-      totalBadge.className = "filter-count-badge";
-      if (filterBtn && !document.getElementById("filterTotalBadge")) {
-        filterBtn.appendChild(totalBadge);
-      }
-
-      // --- SORT POPOVER ---
       const sortBtn = document.getElementById("sortBtn");
       const sortPopover = document.getElementById("sortPopover");
       const sortForm = document.getElementById("sortForm");
       const resetSortBtn = document.getElementById("resetSortBtn");
 
-      let sortWrapper = document.getElementById("sortDropdownWrapper");
-      if (sortBtn && sortPopover && !sortWrapper) {
-        sortWrapper = document.createElement("div");
-        sortWrapper.id = "sortDropdownWrapper";
-        sortWrapper.className = "sort-dropdown-wrapper";
-        sortBtn.parentNode.insertBefore(sortWrapper, sortBtn);
-        sortWrapper.appendChild(sortBtn);
-        sortWrapper.appendChild(sortPopover);
+      let openPopover = null;
+      let openTriggerBtn = null;
+
+      function positionPopover(popover, triggerBtn) {
+        if (!popover || !triggerBtn) return;
+        const rect = triggerBtn.getBoundingClientRect();
+        const popoverWidth = Math.min(popover.offsetWidth || 340, window.innerWidth - 24);
+        const left = Math.max(
+          12,
+          Math.min(rect.right - popoverWidth, window.innerWidth - popoverWidth - 12)
+        );
+        const top = Math.min(rect.bottom + 8, window.innerHeight - 160);
+        popover.style.left = `${left}px`;
+        popover.style.top = `${Math.max(12, top)}px`;
       }
 
       function syncBackdrop() {
@@ -1364,6 +1369,8 @@
           sortPopover.classList.remove("is-open");
           if (sortBtn) sortBtn.setAttribute("aria-expanded", "false");
         }
+        openPopover = null;
+        openTriggerBtn = null;
         syncBackdrop();
       }
 
@@ -1390,7 +1397,9 @@
           }
         });
 
-        totalBadge.textContent = totalSelected > 0 ? `(${totalSelected})` : "";
+        if (totalBadge) {
+          totalBadge.textContent = totalSelected > 0 ? `(${totalSelected})` : "";
+        }
         if (filterBtn) {
           filterBtn.classList.toggle("has-active-filters", totalSelected > 0);
         }
@@ -1405,6 +1414,9 @@
           if (!wasOpen) {
             filterPopover.classList.add("is-open");
             filterBtn.setAttribute("aria-expanded", "true");
+            positionPopover(filterPopover, filterBtn);
+            openPopover = filterPopover;
+            openTriggerBtn = filterBtn;
             syncBackdrop();
           }
         });
@@ -1419,19 +1431,35 @@
           if (!wasOpen) {
             sortPopover.classList.add("is-open");
             sortBtn.setAttribute("aria-expanded", "true");
+            positionPopover(sortPopover, sortBtn);
+            openPopover = sortPopover;
+            openTriggerBtn = sortBtn;
             syncBackdrop();
           }
         });
       }
+
+      window.addEventListener("resize", function() {
+        if (openPopover && openTriggerBtn) {
+          positionPopover(openPopover, openTriggerBtn);
+        }
+      });
+
+      window.addEventListener("scroll", function() {
+        if (openPopover && openTriggerBtn) {
+          positionPopover(openPopover, openTriggerBtn);
+        }
+      }, { passive: true });
 
       if (backdrop) {
         backdrop.addEventListener("click", closeAllPopovers);
       }
 
       document.addEventListener("click", function(e) {
-        const insideFilter = filterWrapper && filterWrapper.contains(e.target);
-        const insideSort = sortWrapper && sortWrapper.contains(e.target);
-        if (!insideFilter && !insideSort) {
+        const insideFilter = filterPopover && filterPopover.contains(e.target);
+        const insideSort = sortPopover && sortPopover.contains(e.target);
+        const onTrigger = e.target.closest("#filterBtn, #sortBtn");
+        if (!insideFilter && !insideSort && !onTrigger) {
           closeAllPopovers();
         }
       });
@@ -1442,12 +1470,15 @@
         }
       });
 
-      document.querySelectorAll(".filter-popover .accordion-header, .sort-popover .accordion-header").forEach(header => {
-        header.addEventListener("click", function() {
+      document.querySelectorAll(".popover-accordion-header").forEach(header => {
+        header.addEventListener("click", function(e) {
+          e.preventDefault();
           const section = this.closest(".accordion-section");
           if (!section) return;
           const isOpen = section.classList.toggle("is-open");
           this.setAttribute("aria-expanded", String(isOpen));
+          const caret = this.querySelector(".caret");
+          if (caret) caret.innerHTML = isOpen ? "&#9652;" : "&#9662;";
         });
       });
 
@@ -1646,32 +1677,67 @@
     });
   </script>
 
-  <!-- REFRESH / RELOAD Page -->
+  <!-- Save & Restore Individual Search State (Search, Filters, Sort, Page) -->
   <script>
     (function() {
-      const STORAGE_KEY = "selected_bib_entries";
+      const BIB_STORAGE_KEY = "selected_bib_entries";
+      const SEARCH_STATE_KEY = "indiv_search_last_query";
 
-      const perfEntries = performance.getEntriesByType("navigation");
-      const isReload = (perfEntries.length > 0 && perfEntries[0].type === "reload") || 
-                      (window.performance && window.performance.navigation && window.performance.navigation.type === 1);
+      function hasSearchParams(searchStr) {
+        if (!searchStr) return false;
+        const params = new URLSearchParams(searchStr);
+        for (const [key, val] of params.entries()) {
+          if (val !== "") return true;
+        }
+        return false;
+      }
 
-      if (isReload) {
-        sessionStorage.removeItem(STORAGE_KEY);
-        if (window.location.search) {
-          window.location.href = window.location.pathname;
+      // Persist current query string (q, filters, sort_field, sort_order, page)
+      if (window.location.search) {
+        sessionStorage.setItem(SEARCH_STATE_KEY, window.location.search);
+      } else {
+        // If navigated to bare /acquisition-search/ with no params, check if we have a saved state
+        // (unless this is a fresh header nav click or explicit reset)
+        const savedQuery = sessionStorage.getItem(SEARCH_STATE_KEY);
+        const explicitClear = sessionStorage.getItem("indiv_search_explicit_clear") === "1";
+
+        if (explicitClear) {
+          sessionStorage.removeItem("indiv_search_explicit_clear");
+          sessionStorage.removeItem(SEARCH_STATE_KEY);
+        } else if (savedQuery && hasSearchParams(savedQuery)) {
+          window.location.replace(window.location.pathname + savedQuery);
           return;
         }
       }
 
+      // Pass current search state to book detail links so Return / Delete can route right back
       document.addEventListener("DOMContentLoaded", function() {
+        const currentSearch = window.location.search || sessionStorage.getItem(SEARCH_STATE_KEY) || "";
+        if (currentSearch) {
+          document.querySelectorAll("a.book-titles").forEach(link => {
+            const url = new URL(link.href, window.location.origin);
+            url.searchParams.set("return_query", currentSearch);
+            link.href = url.pathname + url.search;
+          });
+        }
+
+        // Clicking "Search Records" in the header intentionally starts a fresh search view
         const navLinks = document.querySelectorAll("header nav a");
         navLinks.forEach(link => {
           link.addEventListener("click", function() {
-            sessionStorage.removeItem(STORAGE_KEY);
+            sessionStorage.removeItem(BIB_STORAGE_KEY);
+            sessionStorage.setItem("indiv_search_explicit_clear", "1");
           });
         });
       });
     })();
   </script>
+
+
 </body>
 </html>
+
+
+
+
+
