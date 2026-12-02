@@ -344,10 +344,10 @@
     <nav>
       {% if user.is_authenticated %}
         <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'acquisition' %}">Search</a>
-        <a href="{% url 'acquisition_batch' %}">Acquisition</a>
+        <a href="{% url 'acquisition_search' %}">Search</a>
+        <a href="{% url 'acquisition_batch_search' %}">Acquisition</a>
         {% if is_librarian %}
-        <a href="{% url 'encoding' %}">Encoding</a>
+        <a href="{% url 'encoding_form' %}">Encoding</a>
         {% endif %}
       {% endif %}
     </nav>
@@ -370,7 +370,7 @@
   <!-- MAIN -->
   <main>
     <div class="details-container">
-        <a href="{% url 'acquisition' %}" class="back-btn">
+        <a href="{% url 'acquisition_search' %}" class="back-btn">
           <i class="fas fa-arrow-left"></i>
         </a>
         <span>Return</span>
@@ -511,7 +511,7 @@
 
         <div class="action-buttons">
             {% if is_librarian %}
-                <a href="{% url 'edit_entry' entry.id %}" class="btn">Edit</a>
+                <a href="{% url 'entry_edit' entry.id %}" class="btn">Edit</a>
                 <button type="button" class="btn btn-danger" onclick="openDeleteModal()">Delete</button>
             {% endif %}
         </div>

@@ -99,7 +99,7 @@
 <body>
   <div class="container">
     <div class="header">
-      <a href="{% url 'acquisition' %}{% if query %}?q={{ query|urlencode }}{% endif %}" class="back-btn">
+      <a href="{% url 'acquisition_search' %}{% if query %}?q={{ query|urlencode }}{% endif %}" class="back-btn">
         <i class="fas fa-arrow-left"></i>
       </a>
       <h1>Algorithm Search Results</h1>

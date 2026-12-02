@@ -821,12 +821,12 @@
     <nav>
       {% if user.is_authenticated %}
         <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'acquisition' %}">Search Records</a>
+        <a href="{% url 'acquisition_search' %}">Search Records</a>
         {% if is_librarian %}
-        <a href="{% url 'acquisition_batch' %}">Syllabus Match</a>
+        <a href="{% url 'acquisition_batch_search' %}">Syllabus Match</a>
         {% endif %}
         {% if is_librarian %}
-        <a href="{% url 'encoding' %}">Encoding</a>
+        <a href="{% url 'encoding_form' %}">Encoding</a>
         {% endif %}
       {% endif %}
     </nav>
@@ -883,7 +883,7 @@
       <!-- TOOLBAR -->
       <div class="toolbar">
         <div class="search-box">
-          <form method="get" action="{% url 'acquisition' %}" id="searchForm">
+          <form method="get" action="{% url 'acquisition_search' %}" id="searchForm">
             <input type="hidden" name="sort_field" value="{{ sort_field }}">
             <input type="hidden" name="sort_order" value="{{ sort_order }}">
             <input type="text" name="q" placeholder="Search records..." value="{{ request.GET.q }}">
@@ -976,7 +976,7 @@
 
   <!-- Compact Filter Drop-down Popover -->
   <div id="filterPopover" class="filter-popover" role="region" aria-label="Filter Options">
-    <form method="get" action="{% url 'acquisition' %}" id="filterForm">
+    <form method="get" action="{% url 'acquisition_search' %}" id="filterForm">
       <!-- Preserve search query and sort state -->
       <input type="hidden" name="q" value="{{ query }}">
       <input type="hidden" name="sort_field" value="{{ sort_field }}">
@@ -1197,7 +1197,7 @@
 
   <!-- Compact Sort Drop-down Popover -->
   <div id="sortPopover" class="sort-popover" role="region" aria-label="Sort Options">
-    <form method="get" action="{% url 'acquisition' %}" id="sortForm">
+    <form method="get" action="{% url 'acquisition_search' %}" id="sortForm">
       <div class="filter-popover-body">
         <!-- 1. SORT FIELD -->
         <div class="accordion-section is-open">

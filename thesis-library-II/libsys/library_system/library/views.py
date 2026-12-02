@@ -600,7 +600,7 @@ def login_view(request):
 
 def logout_view(request):
     logout(request)
-    return render(request, "index-page.html")
+    return render(request, "home-page.html")
 
 
 def profile_page(request):
@@ -611,7 +611,7 @@ def home(request):
     is_librarian = False
     if request.user.is_authenticated:
         is_librarian = request.user.groups.filter(name="Librarian").exists()
-    return render(request, "index-page.html", {"is_librarian": is_librarian})
+    return render(request, "home-page.html", {"is_librarian": is_librarian})
 
 
 # -------------------------------------------------------------------------------------------------
@@ -648,7 +648,7 @@ def encoding_page(request):
     is_librarian = request.user.groups.filter(name="Librarian").exists()
     return render(
         request,
-        "encoding-page.html",
+        "encoding-indiv-page.html",
         {
             "form": form,
             "message": message,
@@ -657,7 +657,8 @@ def encoding_page(request):
     )
 
 
-def acquisition_page(request):
+@login_required
+def acquisition_search_page(request):
     query = request.GET.get("q", "").strip()
     selected_years = request.GET.getlist("year")
     selected_recommended_bys = request.GET.getlist("recommended_by")
@@ -718,7 +719,7 @@ def acquisition_page(request):
 
     return render(
         request,
-        "acquisition-page.html",
+        "acquisition-indiv-search.html",
         {
             "query": query,
             "selected_years": selected_years,
@@ -816,7 +817,7 @@ def acquisition_batch_page(request):
 
     return render(
         request,
-        "acquisition-batch-page.html",
+        "acquisition-batch-search.html",
         {
             "results": render_results,
             "is_librarian": is_librarian,
@@ -827,7 +828,7 @@ def acquisition_batch_page(request):
 @login_required
 @user_passes_test(is_librarian)
 def acquisition_import_page(request):
-    return render(request, "acquisition-import.html")
+    return render(request, "batch-search-upload.html")
 
 
 def full_details_page(request, entry_id):
@@ -838,13 +839,13 @@ def full_details_page(request, entry_id):
         else False
     )
     return render(
-        request, "full-details.html", {"entry": entry, "is_librarian": is_librarian}
+        request, "entry-full-details.html", {"entry": entry, "is_librarian": is_librarian}
     )
 
 
 @login_required
 @user_passes_test(is_librarian)
-def edit_entry(request, entry_id):
+def entry_edit(request, entry_id):
     entry = get_object_or_404(BibliographyEntry, id=entry_id)
     
     if request.method == "POST":
@@ -861,7 +862,7 @@ def edit_entry(request, entry_id):
     is_librarian = request.user.groups.filter(name="Librarian").exists()
     return render(
         request,
-        "encoding-page.html",
+        "encoding-indiv-page.html",
         {
             "form": form,
             "entry": entry,
@@ -877,28 +878,28 @@ def delete_entry(request, entry_id):
     if request.method == "POST":
         entry.delete()
         invalidate_embedding_cache()
-        return redirect("acquisition")
-    return render(request, "confirm_delete.html", {"entry": entry})
+        return redirect("acquisition_search")
+    return render(request, "entry-confirm-delete.html", {"entry": entry})
 
 
-@login_required
-@user_passes_test(is_librarian)
-def import_page(request):
-    form = UploadFileForm()
-    return render(request, "import-page.html", {"form": form})
+# @login_required
+# @user_passes_test(is_librarian)
+# def encoding_import_page(request):
+#     form = UploadFileForm()
+#     return render(request, "encoding-import-page.html", {"form": form})
 
 
 @login_required
 @user_passes_test(is_librarian)
 @xframe_options_sameorigin
-def import_books(request):
+def encoding_import_page(request):
     if request.method == "POST":
         action = request.POST.get("action")
 
         if action == "cancel":
             request.session.pop("import_preview", None)
             request.session.pop("import_filename", None)
-            return redirect("import_page")
+            return redirect("encoding_import_page")
 
         if action == "preview":
             form = UploadFileForm(request.POST, request.FILES)
@@ -926,7 +927,7 @@ def import_books(request):
                 request.session["import_preview"] = preview_list
                 request.session["import_filename"] = excel_file.name
 
-                return render(request, "import-page.html", {
+                return render(request, "encoding-import-page.html", {
                     "form": form,
                     "filename": excel_file.name,
                     "preview": preview_list
@@ -951,12 +952,12 @@ def import_books(request):
             
             request.session.pop("import_preview", None)
             request.session.pop("import_filename", None)
-            return redirect("acquisition")
+            return redirect("acquisition_search")
 
     else:
         form = UploadFileForm()
 
-    return render(request, "import-page.html", {"form": form})
+    return render(request, "encoding-import-page.html", {"form": form})
 
 
 

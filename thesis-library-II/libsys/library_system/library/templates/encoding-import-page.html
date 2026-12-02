@@ -259,7 +259,7 @@
     <div class="upload-card">
       <h2 class="page-title">Import Bibliography Entries</h2>
 
-      <form id="importForm" method="post" enctype="multipart/form-data" action="{% url 'import_books' %}">
+      <form id="importForm" method="post" enctype="multipart/form-data" action="{% url 'encoding_import_page' %}">
         {% csrf_token %}
 
         <div class="file-input-group">

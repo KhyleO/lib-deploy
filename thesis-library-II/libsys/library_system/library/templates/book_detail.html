@@ -26,12 +26,12 @@
     <nav>
       {% if user.is_authenticated %}
         <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'acquisition' %}">Search</a>
-        <a href="{% url 'acquisition_batch' %}">Acquisition</a>
+        <a href="{% url 'acquisition_search' %}">Search</a>
+        <a href="{% url 'acquisition_batch_search' %}">Acquisition</a>
         <!-- <a href="{% url 'bibliography' %}">Bibliography</a>
         <a href="{% url 'summary' %}">Summary</a> -->
         {% if is_librarian %}
-        <a href="{% url 'encoding' %}">Encoding</a>
+        <a href="{% url 'encoding_form' %}">Encoding</a>
         {% endif %}
       {% endif %}
     </nav>
@@ -49,7 +49,7 @@
   </div>
   <main>
     <div class="details-container">
-      <a href="{% url 'acquisition' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Acquisition</a>
+      <a href="{% url 'acquisition_search' %}" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Acquisition</a>
       <h1 class="book-title">{{ entry.title }}</h1>
       {% if entry.author %}<p class="book-author">by {{ entry.author }}</p>{% endif %}
       <div class="details-grid">
