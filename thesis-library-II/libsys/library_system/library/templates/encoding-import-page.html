@@ -142,7 +142,7 @@
     }
 
     .btn-cancel {
-      background: #dc2626;
+      background: #c00;
       color: #fff;
       border: none;
       padding: 12px 20px;
@@ -156,7 +156,7 @@
     }
 
     .btn-cancel:hover {
-      background: #b91c1c;
+      background: #a00;
     }
 
     /* PREVIEW TABLE */
@@ -368,8 +368,27 @@
         modal.style.display = "none";
       }
     }
+    
 
     document.addEventListener("DOMContentLoaded", function() {
+      {% if redirect_to_search %}
+        window.top.location.href = "{{ search_url }}";
+        return;
+      {% endif %}
+
+      // Hide footer when rendered inside an iframe / pop-up modal
+      if (window.self !== window.top) {
+        const footer = document.querySelector("footer");
+        if (footer) {
+          footer.style.display = "none";
+        }
+      
+        const uploadPreviewBtn = document.querySelector(".btn-submit");
+        if (uploadPreviewBtn) {
+          uploadPreviewBtn.style.display = "none";
+        }
+      }
+
       const importForm = document.getElementById("importForm");
 
       if (importForm) {

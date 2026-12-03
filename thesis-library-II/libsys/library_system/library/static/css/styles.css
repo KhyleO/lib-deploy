@@ -1634,7 +1634,7 @@ main {
     }
 
     .clear-btn:hover{
-      opacity:0.9;
+      background:#d19e1cd7;
     }
 
     /* RESPONSIVE */

@@ -291,7 +291,7 @@
             <span>Back</span>
           </a>
 
-          {% if is_librarian %}
+          {% if is_librarian_or_admin%}
             <form id="exportForm" method="POST" action="{% url 'export_file' %}">
                 {% csrf_token %}
                 <input type="hidden" name="export_type" id="exportType" value="pdf">

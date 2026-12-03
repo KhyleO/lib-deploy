@@ -199,7 +199,6 @@
 
     .import-btn,
     .save-btn{
-      background:#02062C;
       color:#fff;
     }
 
@@ -214,7 +213,7 @@
     }
 
     .clear-btn:hover{
-      opacity:0.9;
+      background:#b38103;
     }
 
     /* RESPONSIVE */
@@ -393,11 +392,9 @@
       {% if user.is_authenticated %}
         <a href="{% url 'home' %}">Home</a>
         <a href="{% url 'acquisition_search' %}">Search Records</a>
-        {% if is_librarian %}
         <a href="{% url 'acquisition_batch_search' %}">Syllabus Match</a>
-        {% endif %}
-        {% if is_librarian %}
-        <a href="{% url 'encoding_form' %}">Encoding</a>
+        {% if is_librarian_or_admin %}
+          <a href="{% url 'encoding_form' %}">Encoding</a>
         {% endif %}
       {% endif %}
     </nav>
@@ -443,16 +440,22 @@
         </script>
       {% endif %}
 
-      <div class="sub-header">
-        <h2 class="page-title">
-          {% if entry %}Edit Acquisition Entry{% else %}Acquisition Encoding Form{% endif %}
-        </h2>
+        <div class="sub-header">
+          <h2 class="page-title">
+            {% if entry %}Edit Acquisition Entry{% else %}Acquisition Encoding Form{% endif %}
+          </h2>
 
-      <div class="toolbar">
-        {% if not entry %}
-        <button type="button" class="import-btn" onclick="openImportWindow()">Import</button>
-        {% endif %}
-      </div>
+        <!-- <div class="toolbar">
+          {% if not entry %}
+          <a href="{% url 'encoding_import_page' %}" class="import-btn">Import</a>
+          {% endif %}
+        </div> -->
+
+        <div class="toolbar">
+          {% if not entry %}
+          <button type="button" class="import-btn" onclick="openImportWindow()">Import</button>
+          {% endif %}
+        </div>
       </div>
 
       <div class="form-container">
@@ -556,7 +559,7 @@
                 <input type="text" name="budget_charge" value="{{ entry.budget_charge|default:form.budget_charge.value|default:'' }}">
               </div>
 
-              <div class="form-group">
+              <!-- <div class="form-group">
                 <label>Recommended By</label>
                 <select name="recommended_by">
                   <option value="">Select Recommendation</option>
@@ -564,6 +567,11 @@
                   <option value="Dean" {% if entry.recommended_by == "Dean" or form.recommended_by.value == "Dean" %}selected{% endif %}>Dean</option>
                   <option value="Principal" {% if entry.recommended_by == "Principal" or form.recommended_by.value == "Principal" %}selected{% endif %}>Principal</option>
                 </select>
+              </div> -->
+
+              <div class="form-group">
+                <label>Recommended By</label>
+                <input type="text" name="recommended_by" value="{{ entry.recommended_by|default:form.recommended_by.value|default:'' }}">
               </div>
 
               <div class="form-group">
@@ -751,11 +759,13 @@
         }
       });
     });
+
+  
   </script>
     <div id="importFloatingModal" class="import-modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-label="Import Bibliography Entries">
       <div class="import-modal-window">
         <div class="import-modal-header">
-          <h3>Import Bibliography Entries</h3>
+          <h3>Bulk Upload</h3>
           <button type="button" class="import-modal-close" onclick="closeImportWindow()" aria-label="Close">&times;</button>
         </div>
         <div class="import-modal-body">

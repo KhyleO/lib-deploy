@@ -35,7 +35,7 @@ urlpatterns = [
     path('export/', views.export_file, name='export_file'),
 
     # Algorithmsacquisition-indiv-search
-    path('algo/', views.algo_result, name='algorithm'),
+    # path('algo/', views.algo_result, name='algorithm'),
 
     # Entry management
     path('full-details/<int:entry_id>/', views.full_details_page, name='full_details'),

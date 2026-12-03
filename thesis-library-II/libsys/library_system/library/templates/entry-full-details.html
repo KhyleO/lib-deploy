@@ -130,7 +130,7 @@
     }
 
     .btn-danger {
-      background: #c00;
+      background: #c00; 
     }
 
     .btn-danger:hover {
@@ -143,8 +143,8 @@
     }
 
     .btn-cancel:hover {
-      opacity: 0.9;
-    }
+      background: #b38103;
+        }
 
     .book-title {
       font-size: 1.5rem;
@@ -202,13 +202,14 @@
       margin-bottom: 18px;
     }
 
-    footer {
-      background: #02062C;
-      color: #fff;
-      text-align: center;
-      padding: 18px 15px;
-      font-size: 0.95rem;
-      font-weight: 400;
+    /* FOOTER */
+    footer{
+      background:#02062C;
+      color:#fff;
+      text-align:center;
+      padding:18px 15px;
+      font-size:0.95rem;
+      font-weight:400;
     }
 
     /* SIDEBAR */
@@ -345,8 +346,8 @@
       {% if user.is_authenticated %}
         <a href="{% url 'home' %}">Home</a>
         <a href="{% url 'acquisition_search' %}">Search Records</a>
-        {% if is_librarian %}
-          <a href="{% url 'acquisition_batch_search' %}">Syllabus Match</a>
+        <a href="{% url 'acquisition_batch_search' %}">Syllabus Match</a>
+        {% if is_librarian_or_admin %}
           <a href="{% url 'encoding_form' %}">Encoding</a>
         {% endif %}
       {% endif %}
@@ -517,16 +518,22 @@
         </div>
 
         <div class="action-buttons">
-            {% if is_librarian %}
+            {% if is_librarian_or_admin%}
                 <a href="{% url 'entry_edit' entry.id %}" class="btn">Edit</a>
                 <button type="button" class="btn btn-danger" onclick="openDeleteModal()">Delete</button>
             {% endif %}
         </div>
     </div>
+
   </main>
+  
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Henry Luce III Library, All Rights Reserved
+  </footer>
 
   <!-- DELETE CONFIRMATION MODAL OVERLAY -->
-  {% if is_librarian %}
+  {% if is_librarian_or_admin%}
   <div id="deleteModal" class="modal-overlay">
     <div class="modal-card">
       <h3>Confirm Deletion</h3>
@@ -542,11 +549,6 @@
       </div>
   </div>
   {% endif %}
-
-  <!-- FOOTER -->
-  <footer>
-    © 2026 Henry Luce III Library, All Rights Reserved
-  </footer>
 
   <script>
     function openSidebar() {

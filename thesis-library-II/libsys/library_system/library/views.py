@@ -23,6 +23,7 @@ from .models import BibliographyEntry
 
 from urllib.parse import urlencode
 from django.urls import reverse
+from django.contrib import messages
 
 
 # -------------------------------------------------------------------------------------------------
@@ -104,13 +105,23 @@ DEPARTMENT_MAP = {
 # USER ROLES & PERMISSION
 # -------------------------------------------------------------------------------------------------
 
-def is_librarian(user):
-    return user.groups.filter(name="Librarian").exists()
+def is_librarian_or_admin(user):
+    return bool(
+        user
+        and user.is_authenticated
+        and (user.is_superuser or user.groups.filter(name__in=["Librarian", "Admin"]).exists())
+    )
 
 
 def is_department(user):
-    return user.groups.filter(name="Department").exists()
-
+    return bool(
+        user
+        and user.is_authenticated
+        and (
+            user.is_superuser
+            or user.groups.filter(name__in=["Librarian", "Admin", "Department"]).exists()
+        )
+    )
 
 def get_auto_departments(user):
     if not user or not user.is_authenticated:
@@ -604,17 +615,17 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return render(request, "home-page.html")
-
+    
 
 def profile_page(request):
     return render(request, "profile-page.html")
 
 
 def home(request):
-    is_librarian = False
+    is_librarian_or_admin= False
     if request.user.is_authenticated:
-        is_librarian = request.user.groups.filter(name="Librarian").exists()
-    return render(request, "home-page.html", {"is_librarian": is_librarian})
+        is_librarian_or_admin= request.user.groups.filter(name="Librarian").exists()
+    return render(request, "home-page.html", {"is_librarian_or_admin": is_librarian_or_admin, "is_department": is_department})
 
 
 # -------------------------------------------------------------------------------------------------
@@ -628,7 +639,7 @@ def invalidate_embedding_cache():
 
 
 @login_required
-@user_passes_test(is_librarian)
+@user_passes_test(is_librarian_or_admin)
 def encoding_page(request):
     message = None
     is_success = False
@@ -641,26 +652,25 @@ def encoding_page(request):
             invalidate_embedding_cache()
             
             form = BibliographyEntryForm()
-            message = "Entry successfully added!"
+            message = "Entry successfully added"
             is_success = True
         else:
             message = "Please make sure all necessary fields are properly filled."
     else:
         form = BibliographyEntryForm()
 
-    is_librarian = request.user.groups.filter(name="Librarian").exists()
+    is_librarian_or_admin= request.user.groups.filter(name="Librarian").exists()
     return render(
         request,
         "encoding-indiv-page.html",
         {
             "form": form,
             "message": message,
-            "is_librarian": is_librarian,
+            "is_librarian_or_admin": is_librarian_or_admin,
         },
     )
 
 
-@login_required
 def acquisition_search_page(request):
     query = request.GET.get("q", "").strip()
     selected_years = request.GET.getlist("year")
@@ -670,7 +680,7 @@ def acquisition_search_page(request):
     sort_field = request.GET.get("sort_field")
     sort_order = request.GET.get("sort_order", "asc")
 
-    is_librarian = (
+    is_librarian_or_admin= (
         request.user.groups.filter(name="Librarian").exists()
         if request.user.is_authenticated
         else False
@@ -731,15 +741,15 @@ def acquisition_search_page(request):
             "selected_sections": selected_sections,
             "auto_departments": auto_departments,
             "page_obj": page_obj,
-            "is_librarian": is_librarian,
+            "is_librarian_or_admin": is_librarian_or_admin,
         },
     )
 
 
 @login_required
-@user_passes_test(is_librarian)
+@user_passes_test(is_department)
 def acquisition_batch_page(request):
-    is_librarian = request.user.groups.filter(name="Librarian").exists()
+    is_librarian_or_admin= request.user.groups.filter(name="Librarian").exists()
     results = []
 
     if request.method == "POST":
@@ -823,32 +833,32 @@ def acquisition_batch_page(request):
         "acquisition-batch-search.html",
         {
             "results": render_results,
-            "is_librarian": is_librarian,
+            "is_librarian_or_admin": is_librarian_or_admin,
         },
     )
 
 
 @login_required
-@user_passes_test(is_librarian)
+@user_passes_test(is_department)
 def acquisition_import_page(request):
     return render(request, "batch-search-upload.html")
 
 
-def full_details_page(request, entry_id):
-    entry = get_object_or_404(BibliographyEntry, id=entry_id)
-    is_librarian = (
-        request.user.groups.filter(name="Librarian").exists()
-        if request.user.is_authenticated
-        else False
-    )
-    return render(
-        request, "entry-full-details.html", {"entry": entry, "is_librarian": is_librarian}
-    )
+# def full_details_page(request, entry_id):
+#     entry = get_object_or_404(BibliographyEntry, id=entry_id)
+#     is_librarian_or_admin= (
+#         request.user.groups.filter(name="Librarian").exists()
+#         if request.user.is_authenticated
+#         else False
+#     )
+#     return render(
+#         request, "entry-full-details.html", {"entry": entry, "is_librarian_or_admin": is_librarian_or_admin}
+#     )
 
 
 def full_details_page(request, entry_id):
     entry = get_object_or_404(BibliographyEntry, id=entry_id)
-    is_librarian = (
+    is_librarian_or_admin= (
         request.user.groups.filter(name="Librarian").exists()
         if request.user.is_authenticated
         else False
@@ -859,12 +869,12 @@ def full_details_page(request, entry_id):
         return_query = "?" + return_query
 
     return render(
-        request, "entry-full-details.html", {"entry": entry, "is_librarian": is_librarian, "return_query": return_query,},
+        request, "entry-full-details.html", {"entry": entry, "is_librarian_or_admin": is_librarian_or_admin, "return_query": return_query,},
     )
 
 
 @login_required
-@user_passes_test(is_librarian)
+@user_passes_test(is_librarian_or_admin)
 def entry_edit(request, entry_id):
     entry = get_object_or_404(BibliographyEntry, id=entry_id)
     
@@ -879,14 +889,14 @@ def entry_edit(request, entry_id):
     else:
         form = BibliographyEntryForm(instance=entry)
 
-    is_librarian = request.user.groups.filter(name="Librarian").exists()
+    is_librarian_or_admin= request.user.groups.filter(name="Librarian").exists()
     return render(
-        request,"encoding-indiv-page.html", {"form": form, "entry": entry, "is_librarian": is_librarian,},
+        request,"encoding-indiv-page.html", {"form": form, "entry": entry, "is_librarian_or_admin": is_librarian_or_admin,},
     )
 
 
 @login_required
-@user_passes_test(is_librarian)
+@user_passes_test(is_librarian_or_admin)
 def delete_entry(request, entry_id):
     entry = get_object_or_404(BibliographyEntry, id=entry_id)
     if request.method == "POST":
@@ -895,8 +905,9 @@ def delete_entry(request, entry_id):
         return redirect("acquisition_search")
     return render(request, "entry-confirm-delete.html", {"entry": entry})
 
+
 @login_required
-@user_passes_test(is_librarian)
+@user_passes_test(is_librarian_or_admin)
 def delete_entry(request, entry_id):
     entry = get_object_or_404(BibliographyEntry, id=entry_id)
     return_query = (request.POST.get("return_query") or request.GET.get("return_query") or "").strip()
@@ -906,22 +917,45 @@ def delete_entry(request, entry_id):
     if request.method == "POST":
         entry.delete()
         invalidate_embedding_cache()
+        messages.success(request, "Entry has been deleted from records")
         base_url = reverse("acquisition_search")
         return redirect(f"{base_url}{return_query}")
 
     return render(
-            request, "entry-confirm-delete.html", {"entry": entry, "is_librarian": is_librarian, "return_query": return_query,},
+            request, "entry-confirm-delete.html", {"entry": entry, "is_librarian_or_admin": is_librarian_or_admin, "return_query": return_query,},
         )
 
 # @login_required
-# @user_passes_test(is_librarian)
+# @user_passes_test(is_librarian_or_admin)
 # def encoding_import_page(request):
 #     form = UploadFileForm()
 #     return render(request, "encoding-import-page.html", {"form": form})
 
 
+def _extract_import_rows(excel_file):
+    df = pd.read_excel(excel_file, keep_default_na=False)
+    df = df.where(pd.notnull(df), None)
+
+    rows_list = []
+    for _, row in df.iterrows():
+        if row.get("title") and row.get("author"):
+            rows_list.append({
+                "accession_number": row.get("accession_number", ""),
+                "call_number": row.get("call_number", ""),
+                "author": row.get("author", ""),
+                "title": row.get("title", ""),
+                "edition": row.get("edition", ""),
+                "volume": row.get("volume", ""),
+                "publisher": row.get("publisher", ""),
+                "year": row.get("year", ""),
+                "isbn": row.get("isbn", ""),
+                "department": row.get("department", ""),
+            })
+    return rows_list
+
+
 @login_required
-@user_passes_test(is_librarian)
+@user_passes_test(is_librarian_or_admin)
 @xframe_options_sameorigin
 def encoding_import_page(request):
     if request.method == "POST":
@@ -936,24 +970,7 @@ def encoding_import_page(request):
             form = UploadFileForm(request.POST, request.FILES)
             if form.is_valid():
                 excel_file = request.FILES["file"]
-                df = pd.read_excel(excel_file, keep_default_na=False)
-                df = df.where(pd.notnull(df), None)
-                
-                preview_list = []
-                for _, row in df.iterrows():
-                    if row.get("title") and row.get("author"):
-                        preview_list.append({
-                            "accession_number": row.get("accession_number", ""),
-                            "call_number": row.get("call_number", ""),
-                            "author": row.get("author", ""),
-                            "title": row.get("title", ""),
-                            "edition": row.get("edition", ""),
-                            "volume": row.get("volume", ""),
-                            "publisher": row.get("publisher", ""),
-                            "year": row.get("year", ""),
-                            "isbn": row.get("isbn", ""),
-                            "department": row.get("department", ""),
-                        })
+                preview_list = _extract_import_rows(excel_file)
 
                 request.session["import_preview"] = preview_list
                 request.session["import_filename"] = excel_file.name
@@ -961,29 +978,47 @@ def encoding_import_page(request):
                 return render(request, "encoding-import-page.html", {
                     "form": form,
                     "filename": excel_file.name,
-                    "preview": preview_list
+                    "preview": preview_list,
                 })
 
         elif action == "confirm":
-            preview_list = request.session.get("import_preview", [])
+            preview_list = request.session.get("import_preview")
+            if not preview_list and request.FILES.get("file"):
+                preview_list = _extract_import_rows(request.FILES["file"])
+
+            preview_list = preview_list or []
+            saved_any = False
+
             for row in preview_list:
-                if not BibliographyEntry.objects.filter(accession_number=row["accession_number"]).exists():
+                acc_num = row.get("accession_number", "")
+                if not acc_num or not BibliographyEntry.objects.filter(accession_number=acc_num).exists():
                     BibliographyEntry.objects.create(
-                        accession_number=row["accession_number"],
-                        call_number=row["call_number"],
-                        author=row["author"],
-                        title=row["title"],
-                        edition=row["edition"],
-                        volume=row["volume"],
-                        publisher=row["publisher"],
-                        year=row["year"],
-                        isbn=row["isbn"],
-                        department=row["department"],
+                        accession_number=acc_num,
+                        call_number=row.get("call_number", ""),
+                        author=row.get("author", ""),
+                        title=row.get("title", ""),
+                        edition=row.get("edition", ""),
+                        volume=row.get("volume", ""),
+                        publisher=row.get("publisher", ""),
+                        year=row.get("year", ""),
+                        isbn=row.get("isbn", ""),
+                        department=row.get("department", ""),
                     )
-            
+                    saved_any = True
+
+            if saved_any:
+                invalidate_embedding_cache()
+
             request.session.pop("import_preview", None)
             request.session.pop("import_filename", None)
-            return redirect("acquisition_search")
+            messages.success(request, "Entries have been successfully saved to records")
+
+            form = UploadFileForm()
+            return render(request, "encoding-import-page.html", {
+                "form": form,
+                "redirect_to_search": True,
+                "search_url": reverse("acquisition_search"),
+            })
 
     else:
         form = UploadFileForm()
@@ -991,54 +1026,53 @@ def encoding_import_page(request):
     return render(request, "encoding-import-page.html", {"form": form})
 
 
-
 # -------------------------------------------------------------------------------------------------
 # ALGORITHM BENCHMARK & TEST VIEWS
 # -------------------------------------------------------------------------------------------------
 
-def algo_result(request):
-    encoded_entries = BibliographyEntry.objects.all()
-    query = request.GET.get("q", "")
-    mode = request.GET.get("mode", "")
+# def algo_result(request):
+#     encoded_entries = BibliographyEntry.objects.all()
+#     query = request.GET.get("q", "")
+#     mode = request.GET.get("mode", "")
 
-    results = []
-    if query:
-        sbert_model = get_sbert_model()
-        query_emb = sbert_model.encode(str(query))
+#     results = []
+#     if query:
+#         sbert_model = get_sbert_model()
+#         query_emb = sbert_model.encode(str(query))
 
-        for entry in encoded_entries:
-            scores_list = compute_scores_batch(query, query_emb, [entry])
-            if not scores_list:
-                continue
-            score = scores_list[0]
+#         for entry in encoded_entries:
+#             scores_list = compute_scores_batch(query, query_emb, [entry])
+#             if not scores_list:
+#                 continue
+#             score = scores_list[0]
 
-            if mode == "jaccard":
-                final_score = score["jaccard"]
-            elif mode == "sbert":
-                final_score = score["sbert"]
-            else:
-                final_score = score["jaccard_sbert"]
+#             if mode == "jaccard":
+#                 final_score = score["jaccard"]
+#             elif mode == "sbert":
+#                 final_score = score["sbert"]
+#             else:
+#                 final_score = score["jaccard_sbert"]
 
-            if final_score > 0.25:
-                results.append(
-                    (
-                        entry,
-                        score["jaccard"],
-                        score["sbert"],
-                        score["jaccard_sbert"],
-                    )
-                )
+#             if final_score > 0.25:
+#                 results.append(
+#                     (
+#                         entry,
+#                         score["jaccard"],
+#                         score["sbert"],
+#                         score["jaccard_sbert"],
+#                     )
+#                 )
 
-        if mode == "jaccard":
-            results.sort(key=lambda x: x[1], reverse=True)
-        elif mode == "sbert":
-            results.sort(key=lambda x: x[2], reverse=True)
-        else:
-            results.sort(key=lambda x: x[3], reverse=True)
+#         if mode == "jaccard":
+#             results.sort(key=lambda x: x[1], reverse=True)
+#         elif mode == "sbert":
+#             results.sort(key=lambda x: x[2], reverse=True)
+#         else:
+#             results.sort(key=lambda x: x[3], reverse=True)
 
-    return render(
-        request, "algo-result.html", {"results": results, "query": query, "mode": mode}
-    )
+#     return render(
+#         request, "algo-result.html", {"results": results, "query": query, "mode": mode}
+#     )
 
 
 
@@ -1046,6 +1080,8 @@ def algo_result(request):
 # BIBLIOGRAPHY, SUMMARY & EXPORT VIEWS
 # -------------------------------------------------------------------------------------------------
 
+@login_required
+@user_passes_test(is_department)   
 def bibliography_page(request, course_code=None):
     if request.method == "POST":
         raw_selected = request.POST.getlist("selected_entries") or request.POST.getlist(
@@ -1072,7 +1108,7 @@ def bibliography_page(request, course_code=None):
     grouped_data = build_bibliography_tree(parsed_items)
     summary_metrics = build_summary_tree(parsed_items)
 
-    is_librarian = (
+    is_librarian_or_admin= (
         request.user.groups.filter(name="Librarian").exists()
         if request.user.is_authenticated
         else False
@@ -1093,7 +1129,7 @@ def bibliography_page(request, course_code=None):
         "college_name": college_name,
         "is_batch_mode": is_batch_mode,
         "search_query": search_query,
-        "is_librarian": is_librarian,
+        "is_librarian_or_admin": is_librarian_or_admin,
         "is_department": is_department,
         "raw_selected": raw_selected,
     }
@@ -1101,18 +1137,20 @@ def bibliography_page(request, course_code=None):
     return render(request, "bibliography-page.html", context)
 
 
+@login_required
+@user_passes_test(is_department)
 def summary_page(request):
-    is_librarian = request.user.groups.filter(name="Librarian").exists()
+    is_librarian_or_admin= request.user.groups.filter(name="Librarian").exists()
     is_department = request.user.groups.filter(name="Department").exists()
     return render(
         request,
         "summary-page.html",
-        {"is_librarian": is_librarian, "is_department": is_department},
+        {"is_librarian_or_admin": is_librarian_or_admin, "is_department": is_department},
     )
 
 
 @login_required
-@user_passes_test(is_librarian)
+@user_passes_test(is_department)
 def export_file(request):
     if request.method == "POST":
         raw_selected = request.POST.getlist("selected_entries") or request.POST.getlist("ids")
