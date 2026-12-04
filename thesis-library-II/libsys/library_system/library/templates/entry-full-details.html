@@ -103,48 +103,123 @@
     }
 
     .back-btn:hover {
-      opacity: 0.7;
+      opacity: 0.6;
     }
 
-    .btn {
+    .action-buttons {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: auto;
+      margin-left: auto;
+    }
+
+    /* EDIT BUTTON (Primary Navy) */
+    .edit-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      margin: 0px 5px 0px 10px;
       background: #02062C;
-      color: #fff;
+      color: #ffffff;
       border: none;
-      border-radius: 8px;
-      padding: 10px 18px;
-      text-decoration: none;
-      font-weight: 500;
+      min-width: 95px;
+      padding: 12px 28px;
+      border-radius: 10px;
       font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: 0.3s;
-      margin-right: 10px;
+      transition: background 0.2s ease, transform 0.15s ease;
+      text-decoration: none;
       margin-top: 20px;
       font-family: 'Poppins', sans-serif;
     }
 
-    .btn:hover {
-      background: #0b145f;
+    .edit-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0px 5px 0px 10px;
+      background: #EDE9DF ;
+      color: #02062C;
+      border: 2px solid #02062C;
+      min-width: 95px;
+      padding: 10px 26px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      text-decoration: none;
+      margin-top: 20px;
+      font-family: 'Poppins', sans-serif;
     }
 
-    .btn-danger {
-      background: #c00; 
+    .edit-btn:hover {
+      background: #E2DDD0;
+      transform: translateY(-1px);
     }
 
-    .btn-danger:hover {
+    .edit-btn:active {
+      transform: translateY(0);
+    }
+
+    .delete-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #c00;
+      color: #ffffff;
+      border: none;
+      min-width: 95px;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      text-decoration: none;
+      margin-top: 20px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .delete-btn:hover {
       background: #a00;
+      transform: translateY(-1px);
     }
 
-    .btn-cancel {
+    .delete-btn:active {
+      transform: translateY(0);
+    }
+
+    .cancel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: #D19D1C;
       color: #02062C;
+      border: none;
+      min-width: 95px;
+      padding: 12px 28px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
     }
 
-    .btn-cancel:hover {
-      background: #b38103;
-        }
+    .cancel-btn:hover {
+      background: #E5B43B;
+      transform: translateY(-1px);
+    }
+
+    .cancel-btn:active {
+      transform: translateY(0);
+    }
 
     .book-title {
       font-size: 1.5rem;
@@ -517,12 +592,14 @@
 
         </div>
 
-        <div class="action-buttons">
-            {% if is_librarian_or_admin%}
-                <a href="{% url 'entry_edit' entry.id %}" class="btn">Edit</a>
-                <button type="button" class="btn btn-danger" onclick="openDeleteModal()">Delete</button>
+                <div class="action-buttons">
+            {% if is_librarian_or_admin %}
+                <a href="{% url 'entry_edit' entry.id %}" class="edit-btn">Edit</a>
+                <button type="button" class="delete-btn" onclick="openDeleteModal()">Delete</button>
             {% endif %}
         </div>
+
+
     </div>
 
   </main>
@@ -540,15 +617,18 @@
       <p>Are you sure you want to delete <strong>"{{ entry.title }}"</strong>? This action cannot be undone.</p>
       
       <div class="modal-actions">
+        <button type="button" class="cancel-btn" onclick="closeDeleteModal()">Cancel</button>
         <form method="post" action="{% url 'delete_entry' entry.id %}" id="deleteEntryForm">
           {% csrf_token %}
           <input type="hidden" name="return_query" id="deleteReturnQuery" value="{{ return_query|default:'' }}">
-          <button type="submit" class="btn btn-danger" style="margin-top:0;">Delete</button>
-        </form>
-        <button type="button" class="btn btn-cancel" style="margin-top:0;" onclick="closeDeleteModal()">Cancel</button>
+          <button type="submit" class="delete-btn" style="margin-top:0;">Delete</button>
+        </form> 
       </div>
+
+    </div>
   </div>
   {% endif %}
+
 
   <script>
     function openSidebar() {

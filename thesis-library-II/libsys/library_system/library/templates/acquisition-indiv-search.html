@@ -602,14 +602,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin: 10px 0px 5px 0px;
       padding: 10px 14px;
       background: #f8fafc;
       border-top: 1px solid #e2e8f0;
       gap: 10px;
     }
 
-    .clear-all-link,
-    .apply-filters-btn {
+    .clear-all-link {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -623,15 +623,34 @@
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
-      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      transition: 0.3s;
     }
 
-    .clear-all-link:hover,
-    .apply-filters-btn:hover {
+    .clear-all-link:hover {
       background: #0b145f;
       transform: translateY(-1px);
-      box-shadow: 0 3px 8px rgba(2, 6, 44, 0.18);
     }
+
+    .apply-filters-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #D19D1C;
+      color: #02062C;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .apply-filters-btn:hover {
+      background: #E5B43B;
+      transform: translateY(-1px);
+    } 
 
     .clear-all-link:active,
     .apply-filters-btn:active {
@@ -958,7 +977,7 @@
 
         <div class="action-buttons">
           <button type="button" id="searchBtn">Search</button>
-          <button type="button" id="filterBtn">Filter <span id="filterTotalBadge" class="filter-count-badge"></span></button>
+          <button type="button" id="filterBtn">Filter<span id="filterTotalBadge" class="filter-count-badge"></span></button>
           <button type="button" id="sortBtn">Sort by</button>
           <button type="submit" form="bib-form" class="action-btn">Generate Bibliography</button>
         </div>

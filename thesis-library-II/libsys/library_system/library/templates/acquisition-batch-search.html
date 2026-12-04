@@ -79,6 +79,7 @@
 
     .login-btn:hover {
       background: #0b145f;
+      transform: translateY(-1px);
     }
 
     /* MAIN */
@@ -144,6 +145,7 @@
     .action-buttons button:hover,
     .action-buttons .action-btn:hover {
       background: #0b145f;
+      transform: translateY(-1px);
     }
 
     /* COURSE ACCORDION & TABLE STYLES */
@@ -179,6 +181,7 @@
 
     .course-accordion-header:hover {
       background: #dee2e6;
+      transform: translateY(-1px);
     }
 
     .accordion-header-info {
@@ -221,6 +224,7 @@
     .table-actions button:hover,
     .table-actions .action-btn:hover {
       background: #0b145f;
+      transform: translateY(-1px);
     }
 
     .table-actions button.has-active-filters {
@@ -579,6 +583,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin: 10px 0px 5px 0px;
       padding: 10px 14px;
       background: #f8fafc;
       border-top: 1px solid #e2e8f0;
@@ -604,14 +609,15 @@
 
     .clear-all-link:hover {
       background: #0b145f;
+      transform: translateY(-1px);
     }
 
     .apply-filters-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: #02062C;
-      color: #ffffff;
+      background: #D19D1C;
+      color: #02062C;
       border: none;
       border-radius: 6px;
       padding: 8px 14px;
@@ -623,7 +629,8 @@
     }
 
     .apply-filters-btn:hover {
-      background: #0b145f;
+      background: #E5B43B;
+      transform: translateY(-1px);
     }
 
     .popover-backdrop {
@@ -823,12 +830,8 @@
 
               <!-- Table-Specific Action Controls (Matching Button Design) -->
               <div class="table-actions" onclick="event.stopPropagation();">
-                <button type="button" class="action-btn btn-table-filter" data-course-id="{{ forloop.counter }}">
-                  Filter <span class="filter-count-badge"></span>
-                </button>
-                <button type="button" class="action-btn btn-table-sort" data-course-id="{{ forloop.counter }}">
-                  Sort by
-                </button>
+                <button type="button" class="action-btn btn-table-filter" data-course-id="{{ forloop.counter }}">Filter<span class="filter-count-badge"></span></button>
+                <button type="button" class="action-btn btn-table-sort" data-course-id="{{ forloop.counter }}">Sort by</button>
               </div>
 
               <i class="fas fa-chevron-down accordion-icon"></i>
@@ -1021,7 +1024,7 @@
         <!-- 2. SECTION -->
         <div class="accordion-section" data-filter-group="section">
           <button type="button" class="popover-accordion-header" aria-expanded="false">
-            <span class="accordion-title">Section <span class="section-summary" id="summary-section">(All)</span></span>
+            <span class="accordion-title">Section<span class="section-summary" id="summary-section">(All)</span></span>
             <span class="caret">&#9662;</span>
           </button>
           <div class="accordion-panel">
