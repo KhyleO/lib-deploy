@@ -59,8 +59,8 @@
       transition:0.3s;
     }
 
-    .login-btn:hover{
-      background:#0b145f;
+    .login-btn:hover {
+      background: #0e1a80;
     }
 
     /* MAIN */
@@ -127,7 +127,7 @@
       color: #fff;
       border: none;
       padding: 9px 16px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-family: 'Poppins', sans-serif;
       font-size: 0.8rem;
       font-weight: 500;
@@ -138,7 +138,7 @@
 
     .action-buttons button:hover,
     .action-buttons a:hover {
-      background: #0b145f;
+      background: #0e1a80;
     }
 
     /* TABLE */
@@ -204,7 +204,7 @@
     }
 
     .pagination button:hover {
-      background: #0b145f;
+      background: #0e1a80;
     }
 
     .pagination span {
@@ -426,7 +426,7 @@
       color: #FFFFFF;
       border: none;
       padding: 10px 22px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.95rem;
       font-weight: 500;
       cursor: pointer;
@@ -624,8 +624,8 @@
       transition:0.3s;
     }
 
-    .login-btn:hover{
-      background:#0b145f;
+    .login-btn:hover {
+      background: #0e1a80;
     }
 
     /* MAIN CONTENT */
@@ -643,7 +643,7 @@
     .login-container {
       background: #D19D1C;
       padding: 30px;
-      border-radius: 8px;
+      border-radius: 10px;
       box-shadow: 0 2px 10px rgba(0,0,0,0.1);
       height: 350px;
       width: 300px;
@@ -678,7 +678,7 @@
     }
 
     .login-container button:hover {
-      background: #0b145f;
+      background: #0e1a80;
     }
 
     .error {
@@ -768,7 +768,7 @@ main {
     background: #0b125f;
     color: #fff;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     padding: 11px 22px;
     cursor: pointer;
     font-weight: 500;
@@ -838,7 +838,7 @@ main {
     padding: 20px;
     background: #fff4e5;
     border: 1px solid #ffd7a6;
-    border-radius: 8px;
+    border-radius: 10px;
     margin-top: 20px;
     text-align: center;
     color: #cc7a00;
@@ -888,7 +888,7 @@ main {
       color: #fff; 
       background: #0b125f; 
       padding: 11px 22px; 
-      border-radius: 8px; 
+      border-radius: 10px; 
       font-weight: 500;
       transition: 0.3s;
     }
@@ -906,7 +906,7 @@ main {
     .search-bar input, .search-bar select { 
       padding: 11px 14px; 
       border: 1px solid #ddd; 
-      border-radius: 8px; 
+      border-radius: 10px; 
       font-size: 0.95rem;
       font-family: inherit;
       transition: border-color 0.3s;
@@ -921,7 +921,7 @@ main {
       background: #0b125f; 
       color: #fff; 
       border: none; 
-      border-radius: 8px; 
+      border-radius: 10px; 
       padding: 11px 22px; 
       cursor: pointer; 
       font-weight: 500;
@@ -941,7 +941,7 @@ main {
     .table-wrapper {
       overflow-x: auto;
       margin-top: 20px;
-      border-radius: 8px;
+      border-radius: 10px;
     }
     
     table { 
@@ -973,7 +973,7 @@ main {
       padding: 20px; 
       background: #fff4e5; 
       border: 1px solid #ffd7a6; 
-      border-radius: 8px; 
+      border-radius: 10px; 
       margin-top: 20px;
       text-align: center;
       color: #cc7a00;
@@ -1044,7 +1044,7 @@ main {
       color: #FFFFFF;
       border: none;
       padding: 10px 22px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.95rem;
       font-weight: 500;
       cursor: pointer;
@@ -1093,7 +1093,7 @@ main {
       color: #FFFFFF;
       border: none;
       padding: 12px 24px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.95rem;
       font-weight: 500;
       cursor: pointer;
@@ -1283,7 +1283,7 @@ main {
     color: #fff;
     border: none;
     padding: 10px 22px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 0.95rem;
     font-weight: 500;
     cursor: pointer;
@@ -1511,8 +1511,8 @@ main {
       transition:0.3s;
     }
 
-    .login-btn:hover{
-      background:#0b145f;
+    .login-btn:hover {
+      background: #0e1a80;
     }
 
     /* MAIN */
@@ -1624,8 +1624,8 @@ main {
     }
 
     .import-btn:hover,
-    .save-btn:hover{
-      background:#0b145f;
+    .save-btn:hover {
+      background: #0e1a80;
     }
 
     .clear-btn{
@@ -1798,7 +1798,7 @@ main {
       color: #fff;
       border: none;
       padding: 10px 22px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.95rem;
       font-weight: 500;
       cursor: pointer;
@@ -1806,7 +1806,7 @@ main {
     }
 
     .login-btn:hover {
-      background: #0b145f;
+      background: #0e1a80;
     }
 
     /* MAIN */
@@ -1863,8 +1863,8 @@ main {
     }
 
     .action-buttons a:hover,
-    .action-buttons button:hover{
-      background:#0b145f;
+    .action-buttons button:hover {
+      background: #0e1a80;
     }
 
     .action-buttons .btn-danger {
@@ -1916,7 +1916,7 @@ main {
       background: #0b125f;
       color: #fff;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 10px 18px;
       text-decoration: none;
       font-weight: 500;
@@ -1927,7 +1927,7 @@ main {
     }
 
     .btn:hover {
-      background: #0b145f;
+      background: #0e1a80;
     }
 
     .btn-danger {
@@ -2102,8 +2102,8 @@ main {
       color:#fff;
     }
 
-    .save-btn:hover{
-      background:#0b145f;
+    .save-btn:hover {
+      background: #0e1a80;
     }
 
     .cancel-btn{
@@ -2159,7 +2159,7 @@ main {
         padding: 20px; 
         background: #fff4e5; 
         border: 1px solid #ffd7a6; 
-        border-radius: 8px; 
+        border-radius: 10px; 
         margin-top: 20px; 
         text-align: center; 
         color: #cc7a00; 
@@ -2226,7 +2226,7 @@ main {
       color: #FFFFFF;
       border: none;
       padding: 10px 22px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.95rem;
       font-weight: 500;
       cursor: pointer;
@@ -2460,7 +2460,7 @@ main {
       color: #1e293b;
       background-color: #f8fafc;
       border: 1px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -2498,7 +2498,7 @@ main {
       color: #475569;
       border: 1px solid #cbd5e1;
       padding: 9px 16px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
@@ -2509,7 +2509,7 @@ main {
       color: #ffffff;
       border: none;
       padding: 9px 18px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;

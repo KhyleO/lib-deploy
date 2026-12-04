@@ -70,7 +70,7 @@
       color: #fff;
       border: none;
       padding: 10px 22px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.95rem;
       font-weight: 500;
       cursor: pointer;
@@ -78,7 +78,7 @@
     }
 
     .login-btn:hover {
-      background: #0b145f;
+      background: #0e1a80;
       transform: translateY(-1px);
       box-shadow: 0 4px 10px rgba(2, 6, 44, 0.2);
     }
@@ -198,7 +198,7 @@
       color: #fff;
       border: none;
       padding: 11px 18px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
@@ -210,7 +210,7 @@
 
     .action-buttons button:hover,
     .action-buttons .action-btn:hover {
-      background: #0b145f;
+      background: #0e1a80;
       transform: translateY(-1px);
       box-shadow: 0 4px 10px rgba(2, 6, 44, 0.18);
     }
@@ -237,7 +237,7 @@
       margin: 0 auto;
       overflow-x: auto;
       background: #fff;
-      border-radius: 8px;
+      border-radius: 10px;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
     }
 
@@ -297,8 +297,7 @@
       flex-wrap: wrap;
     }
 
-    .pagination a,
-    .pagination button {
+    .pagination .page-nav-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -307,7 +306,7 @@
       color: #fff;
       border: none;
       padding: 11px 16px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.8rem;
       font-weight: 600;
       text-decoration: none;
@@ -317,16 +316,46 @@
       gap: 5px;
     }
 
-    .pagination a:hover,
-    .pagination button:hover {
-      background: #0b145f;
+    .pagination .page-nav-btn:hover {
+      background: #0e1a80;
       color: #fff;
       transform: translateY(-1px);
       box-shadow: 0 4px 10px rgba(2, 6, 44, 0.18);
     }
 
-    .pagination a:active,
-    .pagination button:active {
+    .pagination button:hover {
+      background: #0e1a80;
+      color: #fff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(2, 6, 44, 0.18);
+    }
+
+    /* FIRST (<<) / LAST (>>) JUMP BUTTONS */
+    .pagination .page-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      color: #0b145f;
+      border: 2px solid #0b145f;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .pagination .page-jump-btn:hover {
+      background: #E2DDD0;
+      color: #0b145f;
+      transform: translateY(-1px);
+    }
+
+    .pagination .page-nav-btn:active,
+    .pagination .page-jump-btn:active {
       transform: translateY(0) scale(0.98);
       box-shadow: none;
     }
@@ -337,6 +366,7 @@
       color: #0b125f;
       padding: 0 6px;
     }
+    
 
     /* FOOTER */
     footer {
@@ -506,7 +536,7 @@
     }
 
     .popover-accordion-header:hover {
-      background: #0b145f;
+      background: #0e1a80;
     }
 
     .section-summary {
@@ -627,7 +657,7 @@
     }
 
     .clear-all-link:hover {
-      background: #0b145f;
+      background: #0e1a80;
       transform: translateY(-1px);
     }
 
@@ -1039,10 +1069,10 @@
       <!-- PAGINATION -->
       <div class="pagination">
         {% if page_obj.has_previous %}
-          <a href="?page=1&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" title="Jump to first page">
-            <i class="fas fa-angles-left"></i> First
+          <a href="?page=1&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" class="page-jump-btn" title="Jump to first page">
+            <i class="fas fa-angles-left"></i>
           </a>
-          <a href="?page={{ page_obj.previous_page_number }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}">
+          <a href="?page={{ page_obj.previous_page_number }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" class="page-nav-btn">
             Previous
           </a>
         {% endif %}
@@ -1050,14 +1080,15 @@
         <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
 
         {% if page_obj.has_next %}
-          <a href="?page={{ page_obj.next_page_number }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}">
+          <a href="?page={{ page_obj.next_page_number }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" class="page-nav-btn">
             Next
           </a>
-          <a href="?page={{ page_obj.paginator.num_pages }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" title="Jump to last page">
-            Last <i class="fas fa-angles-right"></i>
+          <a href="?page={{ page_obj.paginator.num_pages }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" class="page-jump-btn" title="Jump to last page">
+            <i class="fas fa-angles-right"></i>
           </a>
         {% endif %}
       </div>
+
 
       <br>
       <section></section>

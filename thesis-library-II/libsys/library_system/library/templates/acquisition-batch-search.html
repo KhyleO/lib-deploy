@@ -70,7 +70,7 @@
       color: #fff;
       border: none;
       padding: 10px 22px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.95rem;
       font-weight: 500;
       cursor: pointer;
@@ -78,8 +78,9 @@
     }
 
     .login-btn:hover {
-      background: #0b145f;
+      background: #0e1a80;
       transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(2, 6, 44, 0.2);
     }
 
     /* MAIN */
@@ -132,7 +133,7 @@
       color: #fff;
       border: none;
       padding: 11px 18px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
@@ -144,14 +145,14 @@
 
     .action-buttons button:hover,
     .action-buttons .action-btn:hover {
-      background: #0b145f;
+      background: #0e1a80;
       transform: translateY(-1px);
     }
 
     /* COURSE ACCORDION & TABLE STYLES */
     .course-section {
       margin-bottom: 18px;
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: visible;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
       background: #fff;
@@ -169,7 +170,7 @@
       cursor: pointer;
       user-select: none;
       transition: background 0.2s ease;
-      border-radius: 8px;
+      border-radius: 10px;
       gap: 12px;
       flex-wrap: wrap;
     }
@@ -211,7 +212,7 @@
       color: #fff;
       border: none;
       padding: 11px 18px;
-      border-radius: 8px;
+      border-radius: 10px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
@@ -223,7 +224,7 @@
 
     .table-actions button:hover,
     .table-actions .action-btn:hover {
-      background: #0b145f;
+      background: #0e1a80;
       transform: translateY(-1px);
     }
 
@@ -493,7 +494,7 @@
     }
 
     .popover-accordion-header:hover {
-      background: #0b145f;
+      background: #0e1a80;
     }
 
     .section-summary {
@@ -608,7 +609,7 @@
     }
 
     .clear-all-link:hover {
-      background: #0b145f;
+      background: #0e1a80;
       transform: translateY(-1px);
     }
 
@@ -919,7 +920,7 @@
             </div>
           </div>
         {% empty %}
-          <p style="padding: 20px; text-align: center; background: #fff; border-radius: 8px;">No batch results to display. Please upload a valid course list file (.xlsx).</p>
+          <p style="padding: 20px; text-align: center; background: #fff; border-radius: 10px;">No batch results to display. Please upload a valid course list file (.xlsx).</p>
         {% endfor %}
       </form>
     </div>
