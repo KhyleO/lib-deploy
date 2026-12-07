@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="en">
 {% load static %}
 <head>
@@ -161,7 +161,7 @@
 
     .edit-btn:hover {
       background: #c8d1e4;
-      transform: translateY(-1px);
+      transform: translateY(1px);
     }
 
     .edit-btn:active {
@@ -189,7 +189,7 @@
 
     .delete-btn:hover {
       background: #a00;
-      transform: translateY(-1px);
+      transform: translateY(1px);
     }
 
     .delete-btn:active {
@@ -215,8 +215,8 @@
     }
 
     .cancel-btn:hover {
-      background: #E2DDD0;
-      transform: translateY(-1px);
+      background: #c8d1e4;
+      transform: translateY(1px);
     }
 
     .cancel-btn:active {
@@ -458,7 +458,7 @@
         <a href="{% url 'acquisition_search' %}{% if return_query %}{{ return_query }}{% endif %}" class="back-btn" id="returnLink">
           <i class="fas fa-arrow-left"></i>
         </a>
-        <span>Return</span>
+        <!-- <span>Return</span> -->
 
         <h2 class="book-title">{{ entry.title }}</h2>
         {% if entry.author %}

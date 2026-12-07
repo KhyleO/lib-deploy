@@ -1,1846 +1,1853 @@
-{% load static %}
+  {% load static %}
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Acquisition - Henry Luce III Library</title>
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Acquisition - Henry Luce III Library</title>
 
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: #F7F7F7;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* HEADER */
-    header {
-      background: #D19D1C;
-      padding: 16px 40px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    .logo img {
-      height: 80px;
-      width: auto;
-      margin: -15px 20px;
-    }
-
-    nav {
-      display: flex;
-      gap: 35px;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: #0b125f;
-      font-size: 1rem;
-      font-weight: 500;
-      transition: opacity 0.2s ease;
-    }
-
-    nav a:hover {
-      opacity: 0.7;
-    }
-
-    .login-btn {
-      background: #0b125f;
-      color: #fff;
-      border: none;
-      padding: 10px 22px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-    }
-
-    .login-btn:hover {
-      background: #0e1a80;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(2, 6, 44, 0.2);
-    }
-
-    .login-btn:active {
-      transform: translateY(0) scale(0.98);
-    }
-
-    .auto-filter-banner {
-      width: 100%;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #0b125f;
-      background: rgba(255, 255, 255, 0.35);
-      padding: 6px 12px;
-      border-radius: 6px;
-    }
-
-    /* MAIN */
-    main {
-      flex: 1;
-      padding: 20px;
-    }
-
-    .main-content-wrapper {
-      width: 90%;
-      max-width: 1300px;
-      margin: 0 auto;
-    }
-
-    .page-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #0b125f;
-      margin-bottom: 15px;
-    }
-
-    /* TOOLBAR */
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      gap: 16px;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-
-    .search-box {
-      position: relative;
-      width: 400px;
-      max-width: 100%;
-    }
-
-    .search-box form {
-      position: relative;
-      display: flex;
-      align-items: center;
-      width: 100%;
-    }
-
-    .search-box input {
-      width: 100%;
-      padding: 11px 45px 11px 15px;
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-family: 'Poppins', sans-serif;
-      outline: none;
-      background: #fff;
-      box-sizing: border-box;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .search-box input:focus {
-      border-color: #0b125f;
-      box-shadow: 0 0 0 3px rgba(2, 6, 44, 0.08);
-    }
-
-    .search-box button[type="submit"] {
-      position: absolute;
-      right: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: transparent;
-      border: none;
-      color: #666;
-      cursor: pointer;
-      padding: 4px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: color 0.2s ease;
-    }
-
-    .search-box button[type="submit"]:hover {
-      color: #0b125f;
-    }
-
-    .action-buttons {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      width: auto;
-      margin-left: auto;
-    }
-
-    .action-buttons button,
-    .action-buttons .action-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #0b125f;
-      font-family: 'Poppins', sans-serif;
-      color: #fff;
-      border: none;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-      text-decoration: none;
-      white-space: nowrap;
-      gap: 5px;
-    }
-
-    .action-buttons button:hover,
-    .action-buttons .action-btn:hover {
-      background: #0e1a80;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(2, 6, 44, 0.18);
-    }
-
-    .action-buttons button:active,
-    .action-buttons .action-btn:active {
-      transform: translateY(0) scale(0.98);
-      box-shadow: none;
-    }
-
-    .action-buttons button.has-active-filters {
-      outline: 2px solid #D19D1C;
-      outline-offset: 1px;
-    }
-
-    .filter-count-badge {
-      font-weight: 700;
-      color: #facc15;
-    }
-
-    /* TABLE */
-    .table-container {
-      width: 100%;
-      margin: 0 auto;
-      overflow-x: auto;
-      background: #fff;
-      border-radius: 10px;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 1100px;
-    }
-
-    thead {
-      background: #0b125f;
-      color: #fff;
-    }
-
-    th, td {
-      padding: 10px 8px;
-      text-align: left;
-      border-right: 1px solid #e5e5e5;
-      font-size: 0.75rem;
-      line-height: 1.2;
-    }
-
-    .select-cell {
-      font-size: 0.5rem;
-      text-align: center;
-      border-right: none;
-    }
-
-    .select-cell span {
-      display: block;
-    }
-
-    tbody tr {
-      transition: background 0.15s ease;
-    }
-
-    tbody tr:hover {
-      background: #f2f2f2;
-    }
-
-    td {
-      height: auto;
-      border-right: none;
-    }
-
-    .book-titles {
-      text-decoration: none;
-    }
-
-    /* PAGINATION */
-    .pagination {
-      margin-top: 15px;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .pagination .page-nav-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #0b125f;
-      font-family: 'Poppins', sans-serif;
-      color: #fff;
-      border: none;
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-      white-space: nowrap;
-      gap: 5px;
-    }
-
-    .pagination .page-nav-btn:hover {
-      background: #0e1a80;
-      color: #fff;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(2, 6, 44, 0.18);
-    }
-
-    .pagination button:hover {
-      background: #0e1a80;
-      color: #fff;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(2, 6, 44, 0.18);
-    }
-
-    /* FIRST (<<) / LAST (>>) JUMP BUTTONS */
-    .pagination .page-jump-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      color: #0b145f;
-      border: 2px solid #0b145f;
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-      white-space: nowrap;
-    }
-
-    .pagination .page-jump-btn:hover {
-      background: #c8d1e4;
-      color: #0b145f;
-      transform: translateY(-1px);
-    }
-
-    .pagination .page-nav-btn:active,
-    .pagination .page-jump-btn:active {
-      transform: translateY(0) scale(0.98);
-      box-shadow: none;
-    }
-
-    .pagination span {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #0b125f;
-      padding: 0 6px;
-    }
-    
-
-    /* FOOTER */
-    footer {
-      background: #0b125f;
-      color: #fff;
-      text-align: center;
-      padding: 18px 15px;
-      font-size: 0.95rem;
-      font-weight: 400;
-    }
-
-    /* CLASSIFICATION LEGEND */
-    .classification-legend {
-      background-color: #ffffff;
-      border: 1px solid #e5e7eb;
-      border-radius: 6px;
-      padding: 8px 12px;
-      max-width: 100%;
-      margin-bottom: 10px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      display: flex;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .legend-header {
-      margin-bottom: 0;
-    }
-
-    .legend-title {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: #374151;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      white-space: nowrap;
-    }
-
-    .legend-items {
-      display: flex;
-      flex-direction: row;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .legend-item {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .legend-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2px 6px;
-      border-radius: 9999px;
-      font-size: 0.68rem;
-      font-weight: 600;
-      white-space: nowrap;
-      min-width: unset;
-      text-align: center;
-    }
-
-    .legend-label {
-      font-size: 0.68rem;
-      color: #6b7280;
-    }
-
-    .badge-great {
-      background-color: #dcfce7;
-      color: #15803d;
-      border: 1px solid #bbf7d0;
-    }
-
-    .badge-partial {
-      background-color: #fef3c7;
-      color: #b45309;
-      border: 1px solid #fde68a;
-    }
-
-    .badge-mismatch {
-      background-color: #fee2e2;
-      color: #b91c1c;
-      border: 1px solid #fca5a5;
-    }
-
-    /* COMPACT FILTER & SORT POPOVERS (Anchored Drop-Downs with Smooth Motion) */
-    @keyframes popoverDrop {
-      from {
-        opacity: 0;
-        transform: translateY(-6px) scale(0.98);
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
       }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
 
-    .filter-popover {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 380px;
-      max-width: calc(100vw - 24px);
-      background: #ffffff;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
-      z-index: 1200;
-      overflow: hidden;
-    }
-
-    .filter-popover.is-open {
-      display: block;
-      animation: popoverDrop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .sort-popover {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 300px;
-      max-width: calc(100vw - 24px);
-      background: #ffffff;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
-      z-index: 1200;
-      overflow: hidden;
-    }
-
-    .sort-popover.is-open {
-      display: block;
-      animation: popoverDrop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .filter-popover-body {
-      max-height: 430px;
-      overflow-y: auto;
-    }
-
-    .accordion-section {
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .popover-accordion-header {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 14px;
-      background: #0b125f;
-      border: none;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #ffffff;
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.18s ease;
-    }
-
-    .popover-accordion-header:hover {
-      background: #0e1a80;
-    }
-
-    .section-summary {
-      font-weight: 500;
-      color: #cbd5e1;
-      margin-left: 4px;
-    }
-
-    .accordion-panel {
-      display: none;
-      padding: 10px 14px 12px;
-      background: #ffffff;
-    }
-
-    .accordion-section.is-open .accordion-panel {
-      display: block;
-    }
-
-    .accordion-section .caret {
-      transition: transform 0.2s ease;
-      color: #cbd5e1;
-    }
-
-    .accordion-section.is-open .caret {
-      transform: rotate(180deg);
-    }
-
-    .filter-search-box {
-      position: relative;
-      margin-bottom: 8px;
-    }
-
-    .filter-search-box .search-icon {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 0.8rem;
-      color: #64748b;
-      pointer-events: none;
-    }
-
-    .filter-search-box input {
-      width: 100%;
-      padding: 7px 10px 7px 30px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.82rem;
-      color: #0f172a;
-      transition: border-color 0.2s ease;
-    }
-
-    .filter-search-box input:focus {
-      outline: none;
-      border-color: #0b125f;
-    }
-
-    .filter-options-list {
-      max-height: 170px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      padding-right: 2px;
-    }
-
-    .filter-option-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 0.8rem;
-      line-height: 1.3;
-      color: #334155;
-      cursor: pointer;
-      padding: 2px 0;
-      transition: color 0.15s ease;
-    }
-
-    .filter-option-item:hover {
-      color: #0b125f;
-    }
-
-    .filter-option-item input[type="checkbox"] {
-      margin-top: 2px;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .filter-popover-footer {
-      position: sticky;
-      bottom: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 10px 0px 5px 0px;
-      padding: 10px 14px;
-      background: #f8fafc;
-      border-top: 1px solid #e2e8f0;
-      gap: 10px;
-    }
-
-    .clear-all-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #0b125f;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: none;
-      transition: 0.3s;
-    }
-
-    .clear-all-link:hover {
-      background: #0e1a80;
-      transform: translateY(-1px);
-    }
-
-    .apply-filters-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: #D19D1C;
-      color: #0b125f;
-      border: none;
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    .apply-filters-btn:hover {
-      background: #E5B43B;
-      transform: translateY(-1px);
-    } 
-
-    .clear-all-link:active,
-    .apply-filters-btn:active {
-      transform: translateY(0) scale(0.98);
-      box-shadow: none;
-    }
-
-    .popover-backdrop {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(0, 0, 0, 0.55);
-      z-index: 1150;
-    }
-
-    .popover-backdrop.is-open {
-      display: block;
-    }
-
-    .sort-radio-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .sort-radio-group label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: #334155;
-      cursor: pointer;
-    }
-
-    .sort-select {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.82rem;
-      color: #0f172a;
-      background: #fff;
-    }
-
-    /* SIDEBAR */
-    .sidebar {
-      height: 100%;
-      width: 0;
-      position: fixed;
-      top: 0;
-      right: 0;
-      background-color: #0b125f;
-      overflow-x: hidden;
-      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-      padding-top: 40px;
-      z-index: 1001;
-    }
-
-    .sidebar a {
-      padding: 10px 0px 10px 30px;
-      text-decoration: none;
-      font-size: 0.9rem;
-      color: #FFFFFF;
-      display: block;
-      transition: background 0.18s ease;
-    }
-
-    .sidebar a:hover {
-      background-color: #0b145f;
-    }
-
-    .sidebar .closebtn {
-      position: absolute;
-      top: 5px;
-      right: 15px;
-      font-size: 1.5rem;
-      color: #FFFFFF;
-      cursor: pointer;
-    }
-
-    .score-high {
-      border-bottom: 2px solid green;
-    }
-
-    .score-medium {
-      border-bottom: 2px solid rgb(255, 184, 51);
-    }
-
-    .score-low {
-      border-bottom: 2px solid red;
-    }
-
-    /* Loading Overlay */
-    .loading-overlay {
-      display: none;
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(2, 6, 44, 0.75);
-      z-index: 9999;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-      color: #fff;
-      font-size: 0.85rem;
-    }
-
-    .spinner {
-      width: 35px;
-      height: 35px;
-      border: 4px solid rgba(255, 255, 255, 0.3);
-      border-radius: 50%;
-      border-top-color: #D19D1C;
-      animation: spin 1s ease-in-out infinite;
-      margin-bottom: 10px;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* RESPONSIVE */
-    @media (max-width:768px) {
-      header {
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: #F7F7F7;
+        min-height: 100vh;
+        display: flex;
         flex-direction: column;
-        text-align: center;
+      }
+
+      /* HEADER */
+      header {
+        background: #D19D1C;
+        padding: 16px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .logo img {
+        height: 80px;
+        width: auto;
+        margin: -15px 20px;
       }
 
       nav {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px;
+        display: flex;
+        gap: 35px;
       }
 
+      nav a {
+        text-decoration: none;
+        color: #0b125f;
+        font-size: 1rem;
+        font-weight: 500;
+        transition: opacity 0.2s ease;
+      }
+
+      nav a:hover {
+        opacity: 0.7;
+      }
+
+      .login-btn {
+        background: #0b125f;
+        color: #fff;
+        border: none;
+        padding: 10px 22px;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      }
+
+      .login-btn:hover {
+        background: #0e1a80;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(2, 6, 44, 0.2);
+      }
+
+      .login-btn:active {
+        transform: translateY(0) scale(0.98);
+      }
+
+      .auto-filter-banner {
+        width: 100%;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #0b125f;
+        background: rgba(255, 255, 255, 0.35);
+        padding: 6px 12px;
+        border-radius: 6px;
+      }
+
+      /* MAIN */
+      main {
+        flex: 1;
+        padding: 20px;
+      }
+
+      .main-content-wrapper {
+        width: 90%;
+        max-width: 1300px;
+        margin: 0 auto;
+      }
+
+      .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0b125f;
+        margin-bottom: 15px;
+      }
+
+      /* TOOLBAR */
       .toolbar {
-        flex-direction: column;
-        align-items: stretch;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        gap: 16px;
+        margin-bottom: 20px;
+        flex-wrap: wrap;
       }
 
       .search-box {
-        width: 100%;
+        position: relative;
+        width: 400px;
         max-width: 100%;
       }
 
-      .action-buttons {
+      .search-box form {
+        position: relative;
+        display: flex;
+        align-items: center;
         width: 100%;
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 11px 45px 11px 15px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-family: 'Poppins', sans-serif;
+        outline: none;
+        background: #fff;
+        box-sizing: border-box;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .search-box input:focus {
+        border-color: #0b125f;
+        box-shadow: 0 0 0 3px rgba(2, 6, 44, 0.08);
+      }
+
+      .search-box button[type="submit"] {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        color: #666;
+        cursor: pointer;
+        padding: 4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: color 0.2s ease;
+      }
+
+      .search-box button[type="submit"]:hover {
+        color: #0b125f;
+      }
+
+      .action-buttons {
+        display: flex;
         justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        width: auto;
+        margin-left: auto;
       }
 
       .action-buttons button,
       .action-buttons .action-btn {
-        flex: 1 1 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #0b125f;
+        font-family: 'Poppins', sans-serif;
+        color: #fff;
+        border: none;
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        text-decoration: none;
+        white-space: nowrap;
+        gap: 5px;
       }
 
-      main {
-        padding: 15px 10px;
+      .action-buttons button:hover,
+      .action-buttons .action-btn:hover {
+        background: #0e1a80;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(2, 6, 44, 0.18);
       }
 
+      .action-buttons button:active,
+      .action-buttons .action-btn:active {
+        transform: translateY(0) scale(0.98);
+        box-shadow: none;
+      }
+
+      .action-buttons button.has-active-filters {
+        outline: 2px solid #D19D1C;
+        outline-offset: 1px;
+      }
+
+      .filter-count-badge {
+        font-weight: 700;
+        color: #facc15;
+      }
+
+      /* TABLE */
+      .table-container {
+        width: 100%;
+        margin: 0 auto;
+        overflow-x: auto;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1100px;
+      }
+
+      thead {
+        background: #0b125f;
+        color: #fff;
+      }
+
+      th, td {
+        padding: 10px 8px;
+        text-align: left;
+        border-right: 1px solid #e5e5e5;
+        font-size: 0.75rem;
+        line-height: 1.2;
+      }
+
+      .select-cell {
+        font-size: 0.5rem;
+        text-align: center;
+        border-right: none;
+      }
+
+      .select-cell span {
+        display: block;
+      }
+
+      tbody tr {
+        transition: background 0.15s ease;
+      }
+
+      tbody tr:hover {
+        background: #f2f2f2;
+      }
+
+      td {
+        height: auto;
+        border-right: none;
+      }
+
+      .book-titles {
+        text-decoration: none;
+      }
+
+      /* PAGINATION */
+      .pagination {
+        margin-top: 15px;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .pagination .page-nav-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #0b125f;
+        font-family: 'Poppins', sans-serif;
+        color: #fff;
+        border: none;
+        padding: 11px 16px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+        gap: 5px;
+      }
+
+      .pagination .page-nav-btn:hover {
+        background: #0e1a80;
+        color: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(2, 6, 44, 0.18);
+      }
+
+      .pagination button:hover {
+        background: #0e1a80;
+        color: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(2, 6, 44, 0.18);
+      }
+
+      /* FIRST (<<) / LAST (>>) JUMP BUTTONS */
+      .pagination .page-jump-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        color: #0b145f;
+        border: 2px solid #0b145f;
+        padding: 9px 14px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+        white-space: nowrap;
+      }
+
+      .pagination .page-jump-btn:hover {
+        background: #c8d1e4;
+        color: #0b145f;
+        transform: translateY(-1px);
+      }
+
+      .pagination .page-nav-btn:active,
+      .pagination .page-jump-btn:active {
+        transform: translateY(0) scale(0.98);
+        box-shadow: none;
+      }
+
+      .pagination span {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #0b125f;
+        padding: 0 6px;
+      }
+      
+
+      /* FOOTER */
+      footer {
+        background: #0b125f;
+        color: #fff;
+        text-align: center;
+        padding: 18px 15px;
+        font-size: 0.95rem;
+        font-weight: 400;
+      }
+
+      /* CLASSIFICATION LEGEND */
       .classification-legend {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        padding: 8px 12px;
+        max-width: 100%;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .legend-header {
+        margin-bottom: 0;
+      }
+
+      .legend-title {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #374151;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
       }
 
       .legend-items {
-        flex-wrap: wrap;
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+        align-items: center;
       }
-    }
 
-    @media (max-width:480px) {
-      nav {
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .legend-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px 6px;
+        border-radius: 9999px;
+        font-size: 0.68rem;
+        font-weight: 600;
+        white-space: nowrap;
+        min-width: unset;
+        text-align: center;
+      }
+
+      .legend-label {
+        font-size: 0.68rem;
+        color: #6b7280;
+      }
+
+      .badge-great {
+        background-color: #dcfce7;
+        color: #15803d;
+        border: 1px solid #bbf7d0;
+      }
+
+      .badge-partial {
+        background-color: #fef3c7;
+        color: #b45309;
+        border: 1px solid #fde68a;
+      }
+
+      .badge-mismatch {
+        background-color: #fee2e2;
+        color: #b91c1c;
+        border: 1px solid #fca5a5;
+      }
+
+      /* COMPACT FILTER & SORT POPOVERS (Anchored Drop-Downs with Smooth Motion) */
+      @keyframes popoverDrop {
+        from {
+          opacity: 0;
+          transform: translateY(-6px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      .filter-popover {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 380px;
+        max-width: calc(100vw - 24px);
+        background: #ffffff;
+        color: #1e293b;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+        z-index: 1200;
+        overflow: hidden;
+      }
+
+      .filter-popover.is-open {
+        display: block;
+        animation: popoverDrop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .sort-popover {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 300px;
+        max-width: calc(100vw - 24px);
+        background: #ffffff;
+        color: #1e293b;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+        z-index: 1200;
+        overflow: hidden;
+      }
+
+      .sort-popover.is-open {
+        display: block;
+        animation: popoverDrop 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .filter-popover-body {
+        max-height: 430px;
+        overflow-y: auto;
+      }
+
+      .accordion-section {
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .popover-accordion-header {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 11px 14px;
+        background: #0b125f;
+        border: none;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #ffffff;
+        cursor: pointer;
+        text-align: left;
+        transition: background 0.18s ease;
+      }
+
+      .popover-accordion-header:hover {
+        background: #0e1a80;
+      }
+
+      .section-summary {
+        font-weight: 500;
+        color: #cbd5e1;
+        margin-left: 4px;
+      }
+
+      .accordion-panel {
+        display: none;
+        padding: 10px 14px 12px;
+        background: #ffffff;
+      }
+
+      .accordion-section.is-open .accordion-panel {
+        display: block;
+      }
+
+      .accordion-section .caret {
+        transition: transform 0.2s ease;
+        color: #cbd5e1;
+      }
+
+      .accordion-section.is-open .caret {
+        transform: rotate(180deg);
+      }
+
+      .filter-search-box {
+        position: relative;
+        margin-bottom: 8px;
+      }
+
+      .filter-search-box .search-icon {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 0.8rem;
+        color: #64748b;
+        pointer-events: none;
+      }
+
+      .filter-search-box input {
+        width: 100%;
+        padding: 7px 10px 7px 30px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.82rem;
+        color: #0f172a;
+        transition: border-color 0.2s ease;
+      }
+
+      .filter-search-box input:focus {
+        outline: none;
+        border-color: #0b125f;
+      }
+
+      .filter-options-list {
+        max-height: 170px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding-right: 2px;
+      }
+
+      .filter-option-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.8rem;
+        line-height: 1.3;
+        color: #334155;
+        cursor: pointer;
+        padding: 2px 0;
+        transition: color 0.15s ease;
+      }
+
+      .filter-option-item:hover {
+        color: #0b125f;
+      }
+
+      .filter-option-item input[type="checkbox"] {
+        margin-top: 2px;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+
+      .filter-popover-footer {
+        position: sticky;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 10px 0px 5px 0px;
+        padding: 10px 14px;
+        background: #f8fafc;
+        border-top: 1px solid #e2e8f0;
+        gap: 10px;
+      }
+
+      .clear-filter-sort-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #ffffff;
+        color: #0b125f;
+        border: solid 2px #0b125f;
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .clear-filter-sort-btn:hover {
+        background: #c8d1e4;
+        color: #0b145f;
+        transform: translateY(1px);
+      }
+
+      .apply-filters-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #E5B43B;
+        color: #0b125f;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 14px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .apply-filters-btn:hover {
+        background: #D19D1C;
+        transform: translateY(1px);
+      } 
+
+      .clear-filter-sort-btn:active,
+      .apply-filters-btn:active {
+        transform: translateY(0) scale(0.98);
+        box-shadow: none;
+      }
+
+      .popover-backdrop {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 1150;
+      }
+
+      .popover-backdrop.is-open {
+        display: block;
+      }
+
+      .sort-radio-group {
+        display: flex;
         flex-direction: column;
         gap: 8px;
       }
 
-      .page-title {
-        font-size: 1.1rem;
+      .sort-radio-group label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.82rem;
+        color: #334155;
+        cursor: pointer;
       }
 
-      footer {
-        font-size: 0.75rem;
+      .sort-select {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.82rem;
+        color: #0f172a;
+        background: #fff;
       }
-    }
+
+      /* SIDEBAR */
+      .sidebar {
+        height: 100%;
+        width: 0;
+        position: fixed;
+        top: 0;
+        right: 0;
+        background-color: #0b125f;
+        overflow-x: hidden;
+        transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        padding-top: 40px;
+        z-index: 1001;
+      }
+
+      .sidebar a {
+        padding: 10px 0px 10px 30px;
+        text-decoration: none;
+        font-size: 0.9rem;
+        color: #FFFFFF;
+        display: block;
+        transition: background 0.18s ease;
+      }
+
+      .sidebar a:hover {
+        background-color: #0b145f;
+      }
+
+      .sidebar .closebtn {
+        position: absolute;
+        top: 5px;
+        right: 15px;
+        font-size: 1.5rem;
+        color: #FFFFFF;
+        cursor: pointer;
+      }
+
+      .score-high {
+        border-bottom: 2px solid green;
+      }
+
+      .score-medium {
+        border-bottom: 2px solid rgb(255, 184, 51);
+      }
+
+      .score-low {
+        border-bottom: 2px solid red;
+      }
+
+      /* Loading Overlay */
+      .loading-overlay {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(2, 6, 44, 0.75);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: #fff;
+        font-size: 0.85rem;
+      }
+
+      .spinner {
+        width: 35px;
+        height: 35px;
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: #D19D1C;
+        animation: spin 1s ease-in-out infinite;
+        margin-bottom: 10px;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      /* RESPONSIVE */
+      @media (max-width:768px) {
+        header {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        nav {
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        .toolbar {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .search-box {
+          width: 100%;
+          max-width: 100%;
+        }
+
+        .action-buttons {
+          width: 100%;
+          justify-content: flex-end;
+        }
+
+        .action-buttons button,
+        .action-buttons .action-btn {
+          flex: 1 1 auto;
+        }
+
+        main {
+          padding: 15px 10px;
+        }
+
+        .classification-legend {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 6px;
+        }
+
+        .legend-items {
+          flex-wrap: wrap;
+        }
+      }
+
+      @media (max-width:480px) {
+        nav {
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .page-title {
+          font-size: 1.1rem;
+        }
+
+        footer {
+          font-size: 0.75rem;
+        }
+      }
 
 
 
-    /* FLOATING NOTIFICATION POPUP */
-    .notif {
-      position: fixed;
-      top: 42%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 10000;
+      /* FLOATING NOTIFICATION POPUP */
+      .notif {
+        position: fixed;
+        top: 42%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10000;
 
-      padding: 18px 36px;
-      border-radius: 12px;
-      font-weight: 500;
-      font-size: 1rem;
-      text-align: center;
-      min-width: 320px;
-      max-width: 90%;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+        padding: 18px 36px;
+        border-radius: 12px;
+        font-weight: 500;
+        font-size: 1rem;
+        text-align: center;
+        min-width: 320px;
+        max-width: 90%;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
 
-      background-color: rgba(229, 247, 236, 0.95);
-      backdrop-filter: blur(4px);
-      border: 1px solid #91d19e;
-      color: #1a5229;
-      pointer-events: none;
+        background-color: rgba(229, 247, 236, 0.95);
+        backdrop-filter: blur(4px);
+        border: 1px solid #91d19e;
+        color: #1a5229;
+        pointer-events: none;
 
-      opacity: 0;
-      animation: popInOut 2.4s ease-in-out forwards;
-    }
+        opacity: 0;
+        animation: popInOut 2.4s ease-in-out forwards;
+      }
 
-    @keyframes popInOut {
-      0%   { opacity: 0; transform: translate(-50%, -40%) scale(0.9); }
-      15%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-      85%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-      100% { opacity: 0; transform: translate(-50%, -60%) scale(0.95); visibility: hidden; }
-    }
+      @keyframes popInOut {
+        0%   { opacity: 0; transform: translate(-50%, -40%) scale(0.9); }
+        15%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        85%  { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        100% { opacity: 0; transform: translate(-50%, -60%) scale(0.95); visibility: hidden; }
+      }
 
 
-  </style>
-</head>
+    </style>
+  </head>
 
-<body>
+  <body>
 
-  <!-- HEADER -->
-  <header>
-    <div class="logo">
-      <img src="{% static 'css/images/henryluce.png' %}" alt="Library Logo">
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <img src="{% static 'css/images/henryluce.png' %}" alt="Library Logo">
+      </div>
+
+      <nav>
+        {% if user.is_authenticated %}
+          <a href="{% url 'home' %}">Home</a>
+          <a href="{% url 'acquisition_search' %}">Search Records</a>
+          <a href="{% url 'acquisition_batch_search' %}">Syllabus Match</a>
+          {% if is_librarian_or_admin %}
+            <a href="{% url 'encoding_form' %}">Encoding</a>
+          {% endif %}
+        {% endif %}
+      </nav>
+
+      {% if user.is_authenticated %}
+        <button class="login-btn" onclick="openSidebar()">
+          {{ user.username }}
+        </button>
+      {% else %}
+        <a href="{% url 'login' %}" class="login-btn">Login</a>
+      {% endif %}
+
+      {% if auto_departments %}
+        <div class="auto-filter-banner">
+          Showing results for {{ auto_departments|join:", " }} department(s).
+        </div>
+      {% endif %}
+    </header>
+
+    <div id="sidebarMenu" class="sidebar">
+      <span class="closebtn" onclick="closeSidebar()">&times;</span>
+      <a href="{% url 'profile' %}">Profile</a>
+      <a href="{% url 'logout' %}">Logout</a>
     </div>
 
-    <nav>
-      {% if user.is_authenticated %}
-        <a href="{% url 'home' %}">Home</a>
-        <a href="{% url 'acquisition_search' %}">Search Records</a>
-        <a href="{% url 'acquisition_batch_search' %}">Syllabus Match</a>
-        {% if is_librarian_or_admin %}
-          <a href="{% url 'encoding_form' %}">Encoding</a>
+    <!-- MAIN -->
+    <main>
+      <div class="main-content-wrapper">
+        <h2 class="page-title">Search Book Records</h2>
+
+        <div class="classification-legend">
+          <div class="legend-header">
+            <span class="legend-title">Match Accuracy Legend</span>
+          </div>
+
+          <div class="legend-items">
+            <div class="legend-item">
+              <span class="legend-badge badge-great">High</span>
+              <span class="legend-label">High similarity score >= 0.7</span>
+            </div>
+
+            <div class="legend-item">
+              <span class="legend-badge badge-partial">Partial</span>
+              <span class="legend-label">Moderate similarity score >= 0.4</span>
+            </div>
+
+            <div class="legend-item">
+              <span class="legend-badge badge-mismatch">Low</span>
+              <span class="legend-label">Low similarity score &lt; 0.4</span>
+            </div>
+          </div>
+        </div>
+
+        {% if messages %}
+          {% for message in messages %}
+            <div class="notif" id="notif" role="status" aria-live="polite">
+              {{ message }}
+            </div>
+          {% endfor %}
+
+          <script>
+            setTimeout(function() {
+              var notif = document.getElementById("notif");
+              if (notif) {
+                notif.style.display = "none";
+              }
+            }, 2400);
+          </script>
         {% endif %}
-      {% endif %}
-    </nav>
 
-    {% if user.is_authenticated %}
-      <button class="login-btn" onclick="openSidebar()">
-        {{ user.username }}
-      </button>
-    {% else %}
-      <a href="{% url 'login' %}" class="login-btn">Login</a>
-    {% endif %}
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+          <div class="search-box">
+            <form method="get" action="{% url 'acquisition_search' %}" id="searchForm">
+              <input type="hidden" name="sort_field" value="{{ request.GET.sort_field|default:'accession_number' }}">
+              <input type="hidden" name="sort_order" value="{{ request.GET.sort_order|default:'asc' }}">
+              <input type="text" name="q" placeholder="Search records..." value="{{ request.GET.q }}">
+              <button type="submit" aria-label="Submit search"><i class="fas fa-search"></i></button>
+            </form>
+          </div>
 
-    {% if auto_departments %}
-      <div class="auto-filter-banner">
-        Showing results for {{ auto_departments|join:", " }} department(s).
+          <div class="action-buttons">
+            <button type="button" id="searchBtn">Search</button>
+            <button type="button" id="filterBtn">Filter<span id="filterTotalBadge" class="filter-count-badge"></span></button>
+            <button type="button" id="sortBtn">Sort by</button>
+            <button type="submit" form="bib-form" class="action-btn">Generate Bibliography</button>
+          </div>
+        </div>
+
+        <!-- Main Form wraps the results outside of action-buttons -->
+        <form action="{% url 'generate_bibliography' %}" method="POST" id="bib-form">
+          {% csrf_token %}
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th class="select-cell">
+                    <input type="checkbox" id="select-all"> All
+                  </th>
+                  <th>Accession Number</th>
+                  <th>Call Number</th>
+                  <th>Author</th>
+                  <th>Title</th>
+                  <th>Edition</th>
+                  <th>Volume</th>
+                  <th>Publisher</th>
+                  <th>Year</th>
+                  <th>ISBN</th>
+                  <th>Department</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in page_obj %}
+                  {% with entry=item.entry jaccard=item.jaccard|default:0.0 sbert=item.sbert|default:0.0 score=item.jaccard_sbert|default:0.0 %}
+                    <tr>
+                      <td class="select-cell"><input type="checkbox" name="selected_entries" value="{{ entry.id }}"></td>
+                      <td>{{ entry.accession_number }}</td>
+                      <td>{{ entry.call_number }}</td>
+                      <td>{{ entry.author }}</td>
+                      <td>
+                        <a href="{% url 'full_details' entry.id %}"
+                          class="book-titles {% if score >= 0.65 %}score-high{% elif score >= 0.3 %}score-medium{% elif score > 0 %}score-low{% endif %}">
+                          {{ entry.title }}
+                        </a>
+                      </td>
+                      <td>{{ entry.edition }}</td>
+                      <td>{{ entry.volume }}</td>
+                      <td>{{ entry.publisher }}</td>
+                      <td>{{ entry.year }}</td>
+                      <td>{{ entry.isbn }}</td>
+                      <td>{{ entry.department }}</td>
+                    </tr>
+                  {% endwith %}
+                {% empty %}
+                  <tr><td colspan="11" style="text-align: center;">No records found.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </form>
+
+        <!-- PAGINATION -->
+        <div class="pagination">
+          {% if page_obj.has_previous %}
+            <a href="?page=1&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" class="page-jump-btn" title="Jump to first page">
+              <i class="fas fa-angles-left"></i>
+            </a>
+            <a href="?page={{ page_obj.previous_page_number }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" class="page-nav-btn">
+              Prev
+            </a>
+          {% endif %}
+
+          <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+
+          {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" class="page-nav-btn">
+              Next
+            </a>
+            <a href="?page={{ page_obj.paginator.num_pages }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" class="page-jump-btn" title="Jump to last page">
+              <i class="fas fa-angles-right"></i>
+            </a>
+          {% endif %}
+        </div>
+
+
+        <br>
+        <section></section>
       </div>
-    {% endif %}
-  </header>
+    </main>
 
-  <div id="sidebarMenu" class="sidebar">
-    <span class="closebtn" onclick="closeSidebar()">&times;</span>
-    <a href="{% url 'profile' %}">Profile</a>
-    <a href="{% url 'logout' %}">Logout</a>
-  </div>
+    <!-- FOOTER -->
+    <footer>
+      © 2026 Henry Luce III Library, All Rights Reserved
+    </footer>
 
-  <!-- MAIN -->
-  <main>
-    <div class="main-content-wrapper">
-      <h2 class="page-title">Search Book Records</h2>
+    <!-- Dim Backdrop for Popovers -->
+    <div id="popoverBackdrop" class="popover-backdrop"></div>
 
-      <div class="classification-legend">
-        <div class="legend-header">
-          <span class="legend-title">Match Accuracy Legend</span>
-        </div>
+    <!-- Compact Filter Drop-down Popover -->
+    <div id="filterPopover" class="filter-popover" role="region" aria-label="Filter Options">
+      <form method="get" action="{% url 'acquisition_search' %}" id="filterForm">
+        <input type="hidden" name="q" value="{{ query }}">
+        <input type="hidden" name="sort_field" value="{{ request.GET.sort_field|default:'accession_number' }}">
+        <input type="hidden" name="sort_order" value="{{ request.GET.sort_order|default:'asc' }}">
 
-        <div class="legend-items">
-          <div class="legend-item">
-            <span class="legend-badge badge-great">High</span>
-            <span class="legend-label">High similarity score >= 0.7</span>
+        <div class="filter-popover-body">
+          <!-- 1. DEPARTMENT -->
+          <div class="accordion-section is-open" data-filter-group="department">
+            <button type="button" class="popover-accordion-header" aria-expanded="true">
+              <span class="accordion-title">Department <span class="section-summary" id="summary-department">(All)</span></span>
+              <span class="caret">&#9652;</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="filter-search-box">
+                <span class="search-icon" aria-hidden="true">&#128269;</span>
+                <input type="text" id="deptSearchInput" placeholder="Search department..." autocomplete="off">
+              </div>
+              <div class="filter-options-list" id="deptOptionsList">
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="College of Agriculture, Resources and Environmental Sciences" {% if "College of Agriculture, Resources and Environmental Sciences" in selected_departments or selected_department == "College of Agriculture, Resources and Environmental Sciences" %}checked{% endif %}>
+                  <span>College of Agriculture, Resources and Environmental Sciences</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="College of Arts and Sciences" {% if "College of Arts and Sciences" in selected_departments or selected_department == "College of Arts and Sciences" %}checked{% endif %}>
+                  <span>College of Arts and Sciences</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="College of Business and Accountancy" {% if "College of Business and Accountancy" in selected_departments or selected_department == "College of Business and Accountancy" %}checked{% endif %}>
+                  <span>College of Business and Accountancy</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="College of Computer Studies" {% if "College of Computer Studies" in selected_departments or selected_department == "College of Computer Studies" %}checked{% endif %}>
+                  <span>College of Computer Studies</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="College of Education" {% if "College of Education" in selected_departments or selected_department == "College of Education" %}checked{% endif %}>
+                  <span>College of Education</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="College of Engineering" {% if "College of Engineering" in selected_departments or selected_department == "College of Engineering" %}checked{% endif %}>
+                  <span>College of Engineering</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="College of Hospitality Management" {% if "College of Hospitality Management" in selected_departments or selected_department == "College of Hospitality Management" %}checked{% endif %}>
+                  <span>College of Hospitality Management</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="College of Law" {% if "College of Law" in selected_departments or selected_department == "College of Law" %}checked{% endif %}>
+                  <span>College of Law</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="College of Medical Laboratory Sciences" {% if "College of Medical Laboratory Sciences" in selected_departments or selected_department == "College of Medical Laboratory Sciences" %}checked{% endif %}>
+                  <span>College of Medical Laboratory Sciences</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="College of Nursing" {% if "College of Nursing" in selected_departments or selected_department == "College of Nursing" %}checked{% endif %}>
+                  <span>College of Nursing</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="College of Pharmacy" {% if "College of Pharmacy" in selected_departments or selected_department == "College of Pharmacy" %}checked{% endif %}>
+                  <span>College of Pharmacy</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="College of Theology" {% if "College of Theology" in selected_departments or selected_department == "College of Theology" %}checked{% endif %}>
+                  <span>College of Theology</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="Elementary" {% if "Elementary" in selected_departments or selected_department == "Elementary" %}checked{% endif %}>
+                  <span>Elementary</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="Junior High School" {% if "Junior High School" in selected_departments or selected_department == "Junior High School" %}checked{% endif %}>
+                  <span>Junior High School</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="Kindergarten" {% if "Kindergarten" in selected_departments or selected_department == "Kindergarten" %}checked{% endif %}>
+                  <span>Kindergarten</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="School of Graduate Studies" {% if "School of Graduate Studies" in selected_departments or selected_department == "School of Graduate Studies" %}checked{% endif %}>
+                  <span>School of Graduate Studies</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="department" value="Senior High School" {% if "Senior High School" in selected_departments or selected_department == "Senior High School" %}checked{% endif %}>
+                  <span>Senior High School</span>
+                </label>
+              </div>
+            </div>
           </div>
 
-          <div class="legend-item">
-            <span class="legend-badge badge-partial">Partial</span>
-            <span class="legend-label">Moderate similarity score >= 0.4</span>
+          <!-- 2. SECTION -->
+          <div class="accordion-section" data-filter-group="section">
+            <button type="button" class="popover-accordion-header" aria-expanded="false">
+              <span class="accordion-title">Section <span class="section-summary" id="summary-section">(All)</span></span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="filter-options-list">
+                <label class="filter-option-item">
+                  <input type="checkbox" name="section" value="Circulation/Reserve" {% if "Circulation/Reserve" in selected_sections or selected_section == "Circulation/Reserve" %}checked{% endif %}>
+                  <span>Circulation/Reserve</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="section" value="Elementary" {% if "Elementary" in selected_sections or selected_section == "Elementary" %}checked{% endif %}>
+                  <span>Elementary</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="section" value="Filipiniana" {% if "Filipiniana" in selected_sections or selected_section == "Filipiniana" %}checked{% endif %}>
+                  <span>Filipiniana</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="section" value="Graduate Studies" {% if "Graduate Studies" in selected_sections or selected_section == "Graduate Studies" %}checked{% endif %}>
+                  <span>Graduate Studies</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="section" value="Junior High School" {% if "Junior High School" in selected_sections or selected_section == "Junior High School" %}checked{% endif %}>
+                  <span>Junior High School</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="section" value="Kindergarten" {% if "Kindergarten" in selected_sections or selected_section == "Kindergarten" %}checked{% endif %}>
+                  <span>Kindergarten</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="section" value="Law" {% if "Law" in selected_sections or selected_section == "Law" %}checked{% endif %}>
+                  <span>Law</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="section" value="Reference" {% if "Reference" in selected_sections or selected_section == "Reference" %}checked{% endif %}>
+                  <span>Reference</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="section" value="Senior High School" {% if "Senior High School" in selected_sections or selected_section == "Senior High School" %}checked{% endif %}>
+                  <span>Senior High School</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="section" value="Theology" {% if "Theology" in selected_sections or selected_section == "Theology" %}checked{% endif %}>
+                  <span>Theology</span>
+                </label>
+              </div>
+            </div>
           </div>
 
-          <div class="legend-item">
-            <span class="legend-badge badge-mismatch">Low</span>
-            <span class="legend-label">Low similarity score &lt; 0.4</span>
+          <!-- 3. RECOMMENDED BY -->
+          <div class="accordion-section" data-filter-group="recommended_by">
+            <!-- <button type="button" class="popover-accordion-header" aria-expanded="false">
+              <span class="accordion-title">Recommended By <span class="section-summary" id="summary-recommended_by">(All)</span></span>
+              <span class="caret">&#9662;</span>
+            </button> -->
+            <div class="accordion-panel">
+              <div class="filter-options-list">
+                <label class="filter-option-item">
+                  <input type="checkbox" name="recommended_by" value="Director of Libraries" {% if "Director of Libraries" in selected_recommended_bys or selected_recommended_by == "Director of Libraries" %}checked{% endif %}>
+                  <span>Director of Libraries</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="recommended_by" value="Dean" {% if "Dean" in selected_recommended_bys or selected_recommended_by == "Dean" %}checked{% endif %}>
+                  <span>Dean</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="recommended_by" value="Principal" {% if "Principal" in selected_recommended_bys or selected_recommended_by == "Principal" %}checked{% endif %}>
+                  <span>Principal</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. YEAR -->
+          <div class="accordion-section" data-filter-group="year">
+            <button type="button" class="popover-accordion-header" aria-expanded="false">
+              <span class="accordion-title">Year <span class="section-summary" id="summary-year">(All)</span></span>
+              <span class="caret">&#9662;</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="filter-options-list">
+                <label class="filter-option-item">
+                  <input type="checkbox" name="year" value="2020" {% if "2020" in selected_years or selected_year == "2020" %}checked{% endif %}>
+                  <span>2020</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="year" value="2021" {% if "2021" in selected_years or selected_year == "2021" %}checked{% endif %}>
+                  <span>2021</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="year" value="2022" {% if "2022" in selected_years or selected_year == "2022" %}checked{% endif %}>
+                  <span>2022</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="year" value="2023" {% if "2023" in selected_years or selected_year == "2023" %}checked{% endif %}>
+                  <span>2023</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="year" value="2024" {% if "2024" in selected_years or selected_year == "2024" %}checked{% endif %}>
+                  <span>2024</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="year" value="2025" {% if "2025" in selected_years or selected_year == "2025" %}checked{% endif %}>
+                  <span>2025</span>
+                </label>
+                <label class="filter-option-item">
+                  <input type="checkbox" name="year" value="2026" {% if "2026" in selected_years or selected_year == "2026" %}checked{% endif %}>
+                  <span>2026</span>
+                </label>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      {% if messages %}
-        {% for message in messages %}
-          <div class="notif" id="notif" role="status" aria-live="polite">
-            {{ message }}
-          </div>
-        {% endfor %}
-
-        <script>
-          setTimeout(function() {
-            var notif = document.getElementById("notif");
-            if (notif) {
-              notif.style.display = "none";
-            }
-          }, 2400);
-        </script>
-      {% endif %}
-
-      <!-- TOOLBAR -->
-      <div class="toolbar">
-        <div class="search-box">
-          <form method="get" action="{% url 'acquisition_search' %}" id="searchForm">
-            <input type="hidden" name="sort_field" value="{{ request.GET.sort_field|default:'accession_number' }}">
-            <input type="hidden" name="sort_order" value="{{ request.GET.sort_order|default:'asc' }}">
-            <input type="text" name="q" placeholder="Search records..." value="{{ request.GET.q }}">
-            <button type="submit" aria-label="Submit search"><i class="fas fa-search"></i></button>
-          </form>
-        </div>
-
-        <div class="action-buttons">
-          <button type="button" id="searchBtn">Search</button>
-          <button type="button" id="filterBtn">Filter<span id="filterTotalBadge" class="filter-count-badge"></span></button>
-          <button type="button" id="sortBtn">Sort by</button>
-          <button type="submit" form="bib-form" class="action-btn">Generate Bibliography</button>
-        </div>
-      </div>
-
-      <!-- Main Form wraps the results outside of action-buttons -->
-      <form action="{% url 'generate_bibliography' %}" method="POST" id="bib-form">
-        {% csrf_token %}
-
-        <div class="table-container">
-          <table>
-            <thead>
-              <tr>
-                <th class="select-cell">
-                  <input type="checkbox" id="select-all"> All
-                </th>
-                <th>Accession Number</th>
-                <th>Call Number</th>
-                <th>Author</th>
-                <th>Title</th>
-                <th>Edition</th>
-                <th>Volume</th>
-                <th>Publisher</th>
-                <th>Year</th>
-                <th>ISBN</th>
-                <th>Department</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for item in page_obj %}
-                {% with entry=item.entry jaccard=item.jaccard|default:0.0 sbert=item.sbert|default:0.0 score=item.jaccard_sbert|default:0.0 %}
-                  <tr>
-                    <td class="select-cell"><input type="checkbox" name="selected_entries" value="{{ entry.id }}"></td>
-                    <td>{{ entry.accession_number }}</td>
-                    <td>{{ entry.call_number }}</td>
-                    <td>{{ entry.author }}</td>
-                    <td>
-                      <a href="{% url 'full_details' entry.id %}"
-                         class="book-titles {% if score >= 0.65 %}score-high{% elif score >= 0.3 %}score-medium{% elif score > 0 %}score-low{% endif %}">
-                        {{ entry.title }}
-                      </a>
-                    </td>
-                    <td>{{ entry.edition }}</td>
-                    <td>{{ entry.volume }}</td>
-                    <td>{{ entry.publisher }}</td>
-                    <td>{{ entry.year }}</td>
-                    <td>{{ entry.isbn }}</td>
-                    <td>{{ entry.department }}</td>
-                  </tr>
-                {% endwith %}
-              {% empty %}
-                <tr><td colspan="11" style="text-align: center;">No records found.</td></tr>
-              {% endfor %}
-            </tbody>
-          </table>
+        <!-- Sticky Popover Footer -->
+        <div class="filter-popover-footer">
+          <button type="button" class="clear-filter-sort-btn" id="clearAllFiltersBtn">Clear all</button>
+          <button type="submit" class="apply-filters-btn">Apply Filters</button>
         </div>
       </form>
-
-      <!-- PAGINATION -->
-      <div class="pagination">
-        {% if page_obj.has_previous %}
-          <a href="?page=1&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" class="page-jump-btn" title="Jump to first page">
-            <i class="fas fa-angles-left"></i>
-          </a>
-          <a href="?page={{ page_obj.previous_page_number }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" class="page-nav-btn">
-            Previous
-          </a>
-        {% endif %}
-
-        <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
-
-        {% if page_obj.has_next %}
-          <a href="?page={{ page_obj.next_page_number }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" class="page-nav-btn">
-            Next
-          </a>
-          <a href="?page={{ page_obj.paginator.num_pages }}&sort_field={{ request.GET.sort_field }}&sort_order={{ request.GET.sort_order }}&{% for key, values in request.GET.lists %}{% if key != 'page' and key != 'sort_field' and key != 'sort_order' %}{% for v in values %}{{ key }}={{ v|urlencode }}&{% endfor %}{% endif %}{% endfor %}" class="page-jump-btn" title="Jump to last page">
-            <i class="fas fa-angles-right"></i>
-          </a>
-        {% endif %}
-      </div>
-
-
-      <br>
-      <section></section>
     </div>
-  </main>
 
-  <!-- FOOTER -->
-  <footer>
-    © 2026 Henry Luce III Library, All Rights Reserved
-  </footer>
-
-  <!-- Dim Backdrop for Popovers -->
-  <div id="popoverBackdrop" class="popover-backdrop"></div>
-
-  <!-- Compact Filter Drop-down Popover -->
-  <div id="filterPopover" class="filter-popover" role="region" aria-label="Filter Options">
-    <form method="get" action="{% url 'acquisition_search' %}" id="filterForm">
-      <input type="hidden" name="q" value="{{ query }}">
-      <input type="hidden" name="sort_field" value="{{ request.GET.sort_field|default:'accession_number' }}">
-      <input type="hidden" name="sort_order" value="{{ request.GET.sort_order|default:'asc' }}">
-
-      <div class="filter-popover-body">
-        <!-- 1. DEPARTMENT -->
-        <div class="accordion-section is-open" data-filter-group="department">
-          <button type="button" class="popover-accordion-header" aria-expanded="true">
-            <span class="accordion-title">Department <span class="section-summary" id="summary-department">(All)</span></span>
-            <span class="caret">&#9652;</span>
-          </button>
-          <div class="accordion-panel">
-            <div class="filter-search-box">
-              <span class="search-icon" aria-hidden="true">&#128269;</span>
-              <input type="text" id="deptSearchInput" placeholder="Search department..." autocomplete="off">
+    <!-- Compact Sort Drop-down Popover -->
+    <div id="sortPopover" class="sort-popover" role="region" aria-label="Sort Options">
+      <form method="get" action="{% url 'acquisition_search' %}" id="sortForm">
+        <div class="filter-popover-body">
+          <!-- 1. SORT FIELD -->
+          <div class="accordion-section is-open">
+            <button type="button" class="popover-accordion-header" aria-expanded="true">
+              <span class="accordion-title">Sort Field</span>
+              <span class="caret">&#9652;</span>
+            </button>
+            <div class="accordion-panel">
+              <select name="sort_field" class="sort-select">
+                <option value="accession_number" {% if request.GET.sort_field == "accession_number" %}selected{% endif %}>Accession Number</option>
+                <option value="title" {% if request.GET.sort_field == "title" %}selected{% endif %}>Title</option>
+                <option value="author" {% if request.GET.sort_field == "author" %}selected{% endif %}>Author</option>
+                <option value="year" {% if request.GET.sort_field == "year" %}selected{% endif %}>Year</option>
+              </select>
             </div>
-            <div class="filter-options-list" id="deptOptionsList">
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="College of Agriculture, Resources and Environmental Sciences" {% if "College of Agriculture, Resources and Environmental Sciences" in selected_departments or selected_department == "College of Agriculture, Resources and Environmental Sciences" %}checked{% endif %}>
-                <span>College of Agriculture, Resources and Environmental Sciences</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="College of Arts and Sciences" {% if "College of Arts and Sciences" in selected_departments or selected_department == "College of Arts and Sciences" %}checked{% endif %}>
-                <span>College of Arts and Sciences</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="College of Business and Accountancy" {% if "College of Business and Accountancy" in selected_departments or selected_department == "College of Business and Accountancy" %}checked{% endif %}>
-                <span>College of Business and Accountancy</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="College of Computer Studies" {% if "College of Computer Studies" in selected_departments or selected_department == "College of Computer Studies" %}checked{% endif %}>
-                <span>College of Computer Studies</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="College of Education" {% if "College of Education" in selected_departments or selected_department == "College of Education" %}checked{% endif %}>
-                <span>College of Education</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="College of Engineering" {% if "College of Engineering" in selected_departments or selected_department == "College of Engineering" %}checked{% endif %}>
-                <span>College of Engineering</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="College of Hospitality Management" {% if "College of Hospitality Management" in selected_departments or selected_department == "College of Hospitality Management" %}checked{% endif %}>
-                <span>College of Hospitality Management</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="College of Law" {% if "College of Law" in selected_departments or selected_department == "College of Law" %}checked{% endif %}>
-                <span>College of Law</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="College of Medical Laboratory Sciences" {% if "College of Medical Laboratory Sciences" in selected_departments or selected_department == "College of Medical Laboratory Sciences" %}checked{% endif %}>
-                <span>College of Medical Laboratory Sciences</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="College of Nursing" {% if "College of Nursing" in selected_departments or selected_department == "College of Nursing" %}checked{% endif %}>
-                <span>College of Nursing</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="College of Pharmacy" {% if "College of Pharmacy" in selected_departments or selected_department == "College of Pharmacy" %}checked{% endif %}>
-                <span>College of Pharmacy</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="College of Theology" {% if "College of Theology" in selected_departments or selected_department == "College of Theology" %}checked{% endif %}>
-                <span>College of Theology</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="Elementary" {% if "Elementary" in selected_departments or selected_department == "Elementary" %}checked{% endif %}>
-                <span>Elementary</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="Junior High School" {% if "Junior High School" in selected_departments or selected_department == "Junior High School" %}checked{% endif %}>
-                <span>Junior High School</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="Kindergarten" {% if "Kindergarten" in selected_departments or selected_department == "Kindergarten" %}checked{% endif %}>
-                <span>Kindergarten</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="School of Graduate Studies" {% if "School of Graduate Studies" in selected_departments or selected_department == "School of Graduate Studies" %}checked{% endif %}>
-                <span>School of Graduate Studies</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="department" value="Senior High School" {% if "Senior High School" in selected_departments or selected_department == "Senior High School" %}checked{% endif %}>
-                <span>Senior High School</span>
-              </label>
+          </div>
+
+          <!-- 2. ORDER -->
+          <div class="accordion-section is-open">
+            <button type="button" class="popover-accordion-header" aria-expanded="true">
+              <span class="accordion-title">Order</span>
+              <span class="caret">&#9652;</span>
+            </button>
+            <div class="accordion-panel">
+              <div class="sort-radio-group">
+                <label><input type="radio" name="sort_order" value="asc" {% if request.GET.sort_order != "desc" %}checked{% endif %}> Ascending</label>
+                <label><input type="radio" name="sort_order" value="desc" {% if request.GET.sort_order == "desc" %}checked{% endif %}> Descending</label>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 2. SECTION -->
-        <div class="accordion-section" data-filter-group="section">
-          <button type="button" class="popover-accordion-header" aria-expanded="false">
-            <span class="accordion-title">Section <span class="section-summary" id="summary-section">(All)</span></span>
-            <span class="caret">&#9662;</span>
-          </button>
-          <div class="accordion-panel">
-            <div class="filter-options-list">
-              <label class="filter-option-item">
-                <input type="checkbox" name="section" value="Circulation/Reserve" {% if "Circulation/Reserve" in selected_sections or selected_section == "Circulation/Reserve" %}checked{% endif %}>
-                <span>Circulation/Reserve</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="section" value="Elementary" {% if "Elementary" in selected_sections or selected_section == "Elementary" %}checked{% endif %}>
-                <span>Elementary</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="section" value="Filipiniana" {% if "Filipiniana" in selected_sections or selected_section == "Filipiniana" %}checked{% endif %}>
-                <span>Filipiniana</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="section" value="Graduate Studies" {% if "Graduate Studies" in selected_sections or selected_section == "Graduate Studies" %}checked{% endif %}>
-                <span>Graduate Studies</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="section" value="Junior High School" {% if "Junior High School" in selected_sections or selected_section == "Junior High School" %}checked{% endif %}>
-                <span>Junior High School</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="section" value="Kindergarten" {% if "Kindergarten" in selected_sections or selected_section == "Kindergarten" %}checked{% endif %}>
-                <span>Kindergarten</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="section" value="Law" {% if "Law" in selected_sections or selected_section == "Law" %}checked{% endif %}>
-                <span>Law</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="section" value="Reference" {% if "Reference" in selected_sections or selected_section == "Reference" %}checked{% endif %}>
-                <span>Reference</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="section" value="Senior High School" {% if "Senior High School" in selected_sections or selected_section == "Senior High School" %}checked{% endif %}>
-                <span>Senior High School</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="section" value="Theology" {% if "Theology" in selected_sections or selected_section == "Theology" %}checked{% endif %}>
-                <span>Theology</span>
-              </label>
-            </div>
-          </div>
+        <!-- Sticky Popover Footer -->
+        <div class="filter-popover-footer">
+          <button type="button" class="clear-filter-sort-btn" id="resetSortBtn">Reset</button>
+          <button type="submit" class="apply-filters-btn">Apply Sorting</button>
         </div>
+      </form>
+    </div>
 
-        <!-- 3. RECOMMENDED BY -->
-        <div class="accordion-section" data-filter-group="recommended_by">
-          <!-- <button type="button" class="popover-accordion-header" aria-expanded="false">
-            <span class="accordion-title">Recommended By <span class="section-summary" id="summary-recommended_by">(All)</span></span>
-            <span class="caret">&#9662;</span>
-          </button> -->
-          <div class="accordion-panel">
-            <div class="filter-options-list">
-              <label class="filter-option-item">
-                <input type="checkbox" name="recommended_by" value="Director of Libraries" {% if "Director of Libraries" in selected_recommended_bys or selected_recommended_by == "Director of Libraries" %}checked{% endif %}>
-                <span>Director of Libraries</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="recommended_by" value="Dean" {% if "Dean" in selected_recommended_bys or selected_recommended_by == "Dean" %}checked{% endif %}>
-                <span>Dean</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="recommended_by" value="Principal" {% if "Principal" in selected_recommended_bys or selected_recommended_by == "Principal" %}checked{% endif %}>
-                <span>Principal</span>
-              </label>
-            </div>
-          </div>
-        </div>
+    <!-- Processing Overlay Modal HTML -->
+    <div id="loadingOverlay" class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Processing request, please wait...</p>
+    </div>
 
-        <!-- 4. YEAR -->
-        <div class="accordion-section" data-filter-group="year">
-          <button type="button" class="popover-accordion-header" aria-expanded="false">
-            <span class="accordion-title">Year <span class="section-summary" id="summary-year">(All)</span></span>
-            <span class="caret">&#9662;</span>
-          </button>
-          <div class="accordion-panel">
-            <div class="filter-options-list">
-              <label class="filter-option-item">
-                <input type="checkbox" name="year" value="2020" {% if "2020" in selected_years or selected_year == "2020" %}checked{% endif %}>
-                <span>2020</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="year" value="2021" {% if "2021" in selected_years or selected_year == "2021" %}checked{% endif %}>
-                <span>2021</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="year" value="2022" {% if "2022" in selected_years or selected_year == "2022" %}checked{% endif %}>
-                <span>2022</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="year" value="2023" {% if "2023" in selected_years or selected_year == "2023" %}checked{% endif %}>
-                <span>2023</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="year" value="2024" {% if "2024" in selected_years or selected_year == "2024" %}checked{% endif %}>
-                <span>2024</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="year" value="2025" {% if "2025" in selected_years or selected_year == "2025" %}checked{% endif %}>
-                <span>2025</span>
-              </label>
-              <label class="filter-option-item">
-                <input type="checkbox" name="year" value="2026" {% if "2026" in selected_years or selected_year == "2026" %}checked{% endif %}>
-                <span>2026</span>
-              </label>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sticky Popover Footer -->
-      <div class="filter-popover-footer">
-        <button type="button" class="clear-all-link" id="clearAllFiltersBtn">Clear all</button>
-        <button type="submit" class="apply-filters-btn">Apply Filters</button>
-      </div>
-    </form>
-  </div>
-
-  <!-- Compact Sort Drop-down Popover -->
-  <div id="sortPopover" class="sort-popover" role="region" aria-label="Sort Options">
-    <form method="get" action="{% url 'acquisition_search' %}" id="sortForm">
-      <div class="filter-popover-body">
-        <!-- 1. SORT FIELD -->
-        <div class="accordion-section is-open">
-          <button type="button" class="popover-accordion-header" aria-expanded="true">
-            <span class="accordion-title">Sort Field</span>
-            <span class="caret">&#9652;</span>
-          </button>
-          <div class="accordion-panel">
-            <select name="sort_field" class="sort-select">
-              <option value="accession_number" {% if request.GET.sort_field == "accession_number" %}selected{% endif %}>Accession Number</option>
-              <option value="title" {% if request.GET.sort_field == "title" %}selected{% endif %}>Title</option>
-              <option value="author" {% if request.GET.sort_field == "author" %}selected{% endif %}>Author</option>
-              <option value="year" {% if request.GET.sort_field == "year" %}selected{% endif %}>Year</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- 2. ORDER -->
-        <div class="accordion-section is-open">
-          <button type="button" class="popover-accordion-header" aria-expanded="true">
-            <span class="accordion-title">Order</span>
-            <span class="caret">&#9652;</span>
-          </button>
-          <div class="accordion-panel">
-            <div class="sort-radio-group">
-              <label><input type="radio" name="sort_order" value="asc" {% if request.GET.sort_order != "desc" %}checked{% endif %}> Ascending</label>
-              <label><input type="radio" name="sort_order" value="desc" {% if request.GET.sort_order == "desc" %}checked{% endif %}> Descending</label>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Sticky Popover Footer -->
-      <div class="filter-popover-footer">
-        <button type="button" class="clear-all-link" id="resetSortBtn">Reset</button>
-        <button type="submit" class="apply-filters-btn">Apply Sorting</button>
-      </div>
-    </form>
-  </div>
-
-  <!-- Processing Overlay Modal HTML -->
-  <div id="loadingOverlay" class="loading-overlay">
-    <div class="spinner"></div>
-    <p>Processing request, please wait...</p>
-  </div>
-
-  <!-- Processing Modal Script -->
-  <script>
-    function showLoading() {
-      const loadingOverlay = document.getElementById("loadingOverlay");
-      if (loadingOverlay) {
-        loadingOverlay.style.display = "flex";
-      }
-    }
-
-    document.addEventListener("DOMContentLoaded", function() {
-      const formsToTrack = document.querySelectorAll("form");
-      formsToTrack.forEach(form => {
-        form.addEventListener("submit", showLoading);
-      });
-
-      const paginationLinks = document.querySelectorAll(".pagination a");
-      paginationLinks.forEach(link => {
-        link.addEventListener("click", showLoading);
-      });
-    });
-  </script>
-
-  <!-- Search Script -->
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      const searchBtn = document.getElementById("searchBtn");
-      const searchForm = document.getElementById("searchForm");
-
-      function submitSearch() {
-        const searchInput = searchForm ? searchForm.querySelector("input[name='q']") : null;
-        const params = new URLSearchParams(window.location.search);
-        params.set("q", searchInput ? searchInput.value || "" : "");
-        params.set("page", "1");
-
-        showLoading();
-        window.location.href = window.location.pathname + "?" + params.toString();
-      }
-
-      if (searchBtn) {
-        searchBtn.addEventListener("click", function(e) {
-          e.preventDefault();
-          submitSearch();
-        });
-      }
-
-      if (searchForm) {
-        searchForm.addEventListener("submit", function(e) {
-          e.preventDefault();
-          submitSearch();
-        });
-      }
-    });
-  </script>
-
-  <!-- Filter & Sort Popover Script -->
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      const backdrop = document.getElementById("popoverBackdrop");
-
-      const filterBtn = document.getElementById("filterBtn");
-      const filterPopover = document.getElementById("filterPopover");
-      const filterForm = document.getElementById("filterForm");
-      const clearAllBtn = document.getElementById("clearAllFiltersBtn");
-      const deptSearchInput = document.getElementById("deptSearchInput");
-      const totalBadge = document.getElementById("filterTotalBadge");
-
-      const sortBtn = document.getElementById("sortBtn");
-      const sortPopover = document.getElementById("sortPopover");
-      const sortForm = document.getElementById("sortForm");
-      const resetSortBtn = document.getElementById("resetSortBtn");
-
-      let openPopover = null;
-      let openTriggerBtn = null;
-
-      function positionPopover(popover, triggerBtn) {
-        if (!popover || !triggerBtn) return;
-        const rect = triggerBtn.getBoundingClientRect();
-        const popoverWidth = Math.min(popover.offsetWidth || 340, window.innerWidth - 24);
-        const left = Math.max(
-          12,
-          Math.min(rect.right - popoverWidth, window.innerWidth - popoverWidth - 12)
-        );
-        const top = Math.min(rect.bottom + 8, window.innerHeight - 160);
-        popover.style.left = `${left}px`;
-        popover.style.top = `${Math.max(12, top)}px`;
-      }
-
-      function syncBackdrop() {
-        const anyOpen =
-          (filterPopover && filterPopover.classList.contains("is-open")) ||
-          (sortPopover && sortPopover.classList.contains("is-open"));
-        if (backdrop) {
-          backdrop.classList.toggle("is-open", anyOpen);
+    <!-- Processing Modal Script -->
+    <script>
+      function showLoading() {
+        const loadingOverlay = document.getElementById("loadingOverlay");
+        if (loadingOverlay) {
+          loadingOverlay.style.display = "flex";
         }
       }
 
-      function closeAllPopovers() {
-        if (filterPopover) {
-          filterPopover.classList.remove("is-open");
-          if (filterBtn) filterBtn.setAttribute("aria-expanded", "false");
-        }
-        if (sortPopover) {
-          sortPopover.classList.remove("is-open");
-          if (sortBtn) sortBtn.setAttribute("aria-expanded", "false");
-        }
-        openPopover = null;
-        openTriggerBtn = null;
-        syncBackdrop();
-      }
-
-      function updateFilterSummaries() {
-        if (!filterForm) return;
-        const groups = ["department", "section", "recommended_by", "year"];
-        let totalSelected = 0;
-
-        groups.forEach(group => {
-          const checked = Array.from(
-            filterForm.querySelectorAll(`input[name="${group}"]:checked`)
-          ).map(el => el.value);
-
-          totalSelected += checked.length;
-          const summaryEl = document.getElementById(`summary-${group}`);
-          if (summaryEl) {
-            if (checked.length === 0) {
-              summaryEl.textContent = "(All)";
-            } else if (checked.length <= 2) {
-              summaryEl.textContent = `(${checked.join(", ")})`;
-            } else {
-              summaryEl.textContent = `(${checked.length} selected)`;
-            }
-          }
+      document.addEventListener("DOMContentLoaded", function() {
+        const formsToTrack = document.querySelectorAll("form");
+        formsToTrack.forEach(form => {
+          form.addEventListener("submit", showLoading);
         });
 
-        if (totalBadge) {
-          totalBadge.textContent = totalSelected > 0 ? `(${totalSelected})` : "";
-        }
-        if (filterBtn) {
-          filterBtn.classList.toggle("has-active-filters", totalSelected > 0);
-        }
-      }
-
-      if (filterBtn && filterPopover) {
-        filterBtn.addEventListener("click", function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          const wasOpen = filterPopover.classList.contains("is-open");
-          closeAllPopovers();
-          if (!wasOpen) {
-            filterPopover.classList.add("is-open");
-            filterBtn.setAttribute("aria-expanded", "true");
-            positionPopover(filterPopover, filterBtn);
-            openPopover = filterPopover;
-            openTriggerBtn = filterBtn;
-            syncBackdrop();
-          }
-        });
-      }
-
-      if (sortBtn && sortPopover) {
-        sortBtn.addEventListener("click", function(e) {
-          e.preventDefault();
-          e.stopPropagation();
-          const wasOpen = sortPopover.classList.contains("is-open");
-          closeAllPopovers();
-          if (!wasOpen) {
-            sortPopover.classList.add("is-open");
-            sortBtn.setAttribute("aria-expanded", "true");
-            positionPopover(sortPopover, sortBtn);
-            openPopover = sortPopover;
-            openTriggerBtn = sortBtn;
-            syncBackdrop();
-          }
-        });
-      }
-
-      window.addEventListener("resize", function() {
-        if (openPopover && openTriggerBtn) {
-          positionPopover(openPopover, openTriggerBtn);
-        }
-      });
-
-      window.addEventListener("scroll", function() {
-        if (openPopover && openTriggerBtn) {
-          positionPopover(openPopover, openTriggerBtn);
-        }
-      }, { passive: true });
-
-      if (backdrop) {
-        backdrop.addEventListener("click", closeAllPopovers);
-      }
-
-      document.addEventListener("click", function(e) {
-        const insideFilter = filterPopover && filterPopover.contains(e.target);
-        const insideSort = sortPopover && sortPopover.contains(e.target);
-        const onTrigger = e.target.closest("#filterBtn, #sortBtn");
-        if (!insideFilter && !insideSort && !onTrigger) {
-          closeAllPopovers();
-        }
-      });
-
-      document.addEventListener("keydown", function(e) {
-        if (e.key === "Escape") {
-          closeAllPopovers();
-        }
-      });
-
-      document.querySelectorAll(".popover-accordion-header").forEach(header => {
-        header.addEventListener("click", function(e) {
-          e.preventDefault();
-          const section = this.closest(".accordion-section");
-          if (!section) return;
-          const isOpen = section.classList.toggle("is-open");
-          this.setAttribute("aria-expanded", String(isOpen));
-          const caret = this.querySelector(".caret");
-          if (caret) caret.innerHTML = isOpen ? "&#9652;" : "&#9662;";
+        const paginationLinks = document.querySelectorAll(".pagination a");
+        paginationLinks.forEach(link => {
+          link.addEventListener("click", showLoading);
         });
       });
+    </script>
 
-      if (deptSearchInput) {
-        deptSearchInput.addEventListener("input", function() {
-          const query = this.value.trim().toLowerCase();
-          const items = document.querySelectorAll("#deptOptionsList .filter-option-item");
-          items.forEach(item => {
-            const text = item.textContent.trim().toLowerCase();
-            item.style.display = text.includes(query) ? "" : "none";
-          });
-        });
-      }
+    <!-- Search Script -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const searchBtn = document.getElementById("searchBtn");
+        const searchForm = document.getElementById("searchForm");
 
-      if (filterForm) {
-        filterForm.addEventListener("change", updateFilterSummaries);
-
-        filterForm.addEventListener("submit", function(e) {
-          e.preventDefault();
-
-          const newParams = new URLSearchParams(window.location.search);
-          newParams.delete("department");
-          newParams.delete("section");
-          newParams.delete("recommended_by");
-          newParams.delete("year");
-
-          const formData = new FormData(filterForm);
-          for (const [key, value] of formData.entries()) {
-            if (value.trim() !== "" && key !== "q" && key !== "sort_field" && key !== "sort_order") {
-              newParams.append(key, value);
-            }
-          }
-
-          newParams.set("page", "1");
+        function submitSearch() {
+          const searchInput = searchForm ? searchForm.querySelector("input[name='q']") : null;
+          const params = new URLSearchParams(window.location.search);
+          params.set("q", searchInput ? searchInput.value || "" : "");
+          params.set("page", "1");
 
           showLoading();
-          window.location.href = window.location.pathname + "?" + newParams.toString();
-        });
-      }
-
-      if (clearAllBtn && filterForm) {
-        clearAllBtn.addEventListener("click", function() {
-          filterForm.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-            cb.checked = false;
-          });
-          if (deptSearchInput) {
-            deptSearchInput.value = "";
-            deptSearchInput.dispatchEvent(new Event("input"));
-          }
-          updateFilterSummaries();
-          filterForm.dispatchEvent(new Event("submit", { cancelable: true }));
-        });
-      }
-
-      if (sortForm) {
-        sortForm.addEventListener("submit", function(e) {
-          e.preventDefault();
-          const currentParams = new URLSearchParams(window.location.search);
-          const sortField = sortForm.querySelector("select[name='sort_field']").value;
-          const checkedOrder = sortForm.querySelector("input[name='sort_order']:checked");
-          const sortOrder = checkedOrder ? checkedOrder.value : "asc";
-
-          currentParams.set("sort_field", sortField);
-          currentParams.set("sort_order", sortOrder);
-          currentParams.set("page", "1");
-
-          showLoading();
-          window.location.href = window.location.pathname + "?" + currentParams.toString();
-        });
-      }
-
-      if (resetSortBtn && sortForm) {
-        resetSortBtn.addEventListener("click", function() {
-          const fieldSelect = sortForm.querySelector("select[name='sort_field']");
-          const ascRadio = sortForm.querySelector("input[name='sort_order'][value='asc']");
-          if (fieldSelect) fieldSelect.value = "accession_number";
-          if (ascRadio) ascRadio.checked = true;
-          sortForm.dispatchEvent(new Event("submit", { cancelable: true }));
-        });
-      }
-
-      updateFilterSummaries();
-    });
-  </script>
-
-  <!-- Sidebar Navigation Controls -->
-  <script>
-    function openSidebar() {
-      document.getElementById("sidebarMenu").style.width = "250px";
-    }
-
-    function closeSidebar() {
-      document.getElementById("sidebarMenu").style.width = "0";
-    }
-  </script>
-
-  <!-- Bibliography Selection & Form Validation (Cross-Page Persistent) -->
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      const STORAGE_KEY = "selected_bib_entries";
-      const selectAll = document.getElementById("select-all");
-      const bibForm = document.getElementById("bib-form");
-
-      function getStoredIds() {
-        try {
-          const raw = sessionStorage.getItem(STORAGE_KEY);
-          return new Set(raw ? JSON.parse(raw) : []);
-        } catch (e) {
-          return new Set();
-        }
-      }
-
-      function saveStoredIds(idSet) {
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(idSet)));
-      }
-
-      const pageCheckboxes = document.querySelectorAll("input[name='selected_entries']");
-      const storedIds = getStoredIds();
-
-      let allOnPageChecked = pageCheckboxes.length > 0;
-      pageCheckboxes.forEach(cb => {
-        if (storedIds.has(cb.value)) {
-          cb.checked = true;
-        } else {
-          allOnPageChecked = false;
+          window.location.href = window.location.pathname + "?" + params.toString();
         }
 
-        cb.addEventListener("change", function(e) {
-          const ids = getStoredIds();
-          if (e.target.checked) {
-            ids.add(e.target.value);
-          } else {
-            ids.delete(e.target.value);
-          }
-          saveStoredIds(ids);
-
-          if (selectAll) {
-            const checkedOnPage = document.querySelectorAll("input[name='selected_entries']:checked").length;
-            selectAll.checked = (checkedOnPage === pageCheckboxes.length && pageCheckboxes.length > 0);
-          }
-        });
-      });
-
-      if (selectAll && pageCheckboxes.length > 0) {
-        selectAll.checked = allOnPageChecked;
-
-        selectAll.addEventListener("change", function() {
-          const ids = getStoredIds();
-          pageCheckboxes.forEach(cb => {
-            cb.checked = selectAll.checked;
-            if (selectAll.checked) {
-              ids.add(cb.value);
-            } else {
-              ids.delete(cb.value);
-            }
-          });
-          saveStoredIds(ids);
-        });
-      }
-
-      if (bibForm) {
-        bibForm.addEventListener("submit", function(e) {
-          const ids = getStoredIds();
-
-          if (ids.size === 0) {
+        if (searchBtn) {
+          searchBtn.addEventListener("click", function(e) {
             e.preventDefault();
-            alert("Please select at least one entry to generate a bibliography.");
+            submitSearch();
+          });
+        }
+
+        if (searchForm) {
+          searchForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            submitSearch();
+          });
+        }
+      });
+    </script>
+
+    <!-- Filter & Sort Popover Script -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const backdrop = document.getElementById("popoverBackdrop");
+
+        const filterBtn = document.getElementById("filterBtn");
+        const filterPopover = document.getElementById("filterPopover");
+        const filterForm = document.getElementById("filterForm");
+        const clearAllBtn = document.getElementById("clearAllFiltersBtn");
+        const deptSearchInput = document.getElementById("deptSearchInput");
+        const totalBadge = document.getElementById("filterTotalBadge");
+
+        const sortBtn = document.getElementById("sortBtn");
+        const sortPopover = document.getElementById("sortPopover");
+        const sortForm = document.getElementById("sortForm");
+        const resetSortBtn = document.getElementById("resetSortBtn");
+
+        let openPopover = null;
+        let openTriggerBtn = null;
+
+        function positionPopover(popover, triggerBtn) {
+          if (!popover || !triggerBtn) return;
+          const rect = triggerBtn.getBoundingClientRect();
+          const popoverWidth = Math.min(popover.offsetWidth || 340, window.innerWidth - 24);
+          const left = Math.max(
+            12,
+            Math.min(rect.right - popoverWidth, window.innerWidth - popoverWidth - 12)
+          );
+          const top = Math.min(rect.bottom + 8, window.innerHeight - 160);
+          popover.style.left = `${left}px`;
+          popover.style.top = `${Math.max(12, top)}px`;
+        }
+
+        function syncBackdrop() {
+          const anyOpen =
+            (filterPopover && filterPopover.classList.contains("is-open")) ||
+            (sortPopover && sortPopover.classList.contains("is-open"));
+          if (backdrop) {
+            backdrop.classList.toggle("is-open", anyOpen);
+          }
+        }
+
+        function closeAllPopovers() {
+          if (filterPopover) {
+            filterPopover.classList.remove("is-open");
+            if (filterBtn) filterBtn.setAttribute("aria-expanded", "false");
+          }
+          if (sortPopover) {
+            sortPopover.classList.remove("is-open");
+            if (sortBtn) sortBtn.setAttribute("aria-expanded", "false");
+          }
+          openPopover = null;
+          openTriggerBtn = null;
+          syncBackdrop();
+        }
+
+        function updateFilterSummaries() {
+          if (!filterForm) return;
+          const groups = ["department", "section", "recommended_by", "year"];
+          let totalSelected = 0;
+
+          groups.forEach(group => {
+            const checked = Array.from(
+              filterForm.querySelectorAll(`input[name="${group}"]:checked`)
+            ).map(el => el.value);
+
+            totalSelected += checked.length;
+            const summaryEl = document.getElementById(`summary-${group}`);
+            if (summaryEl) {
+              if (checked.length === 0) {
+                summaryEl.textContent = "(All)";
+              } else if (checked.length <= 2) {
+                summaryEl.textContent = `(${checked.join(", ")})`;
+              } else {
+                summaryEl.textContent = `(${checked.length} selected)`;
+              }
+            }
+          });
+
+          if (totalBadge) {
+            totalBadge.textContent = totalSelected > 0 ? `(${totalSelected})` : "";
+          }
+          if (filterBtn) {
+            filterBtn.classList.toggle("has-active-filters", totalSelected > 0);
+          }
+        }
+
+        if (filterBtn && filterPopover) {
+          filterBtn.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const wasOpen = filterPopover.classList.contains("is-open");
+            closeAllPopovers();
+            if (!wasOpen) {
+              filterPopover.classList.add("is-open");
+              filterBtn.setAttribute("aria-expanded", "true");
+              positionPopover(filterPopover, filterBtn);
+              openPopover = filterPopover;
+              openTriggerBtn = filterBtn;
+              syncBackdrop();
+            }
+          });
+        }
+
+        if (sortBtn && sortPopover) {
+          sortBtn.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const wasOpen = sortPopover.classList.contains("is-open");
+            closeAllPopovers();
+            if (!wasOpen) {
+              sortPopover.classList.add("is-open");
+              sortBtn.setAttribute("aria-expanded", "true");
+              positionPopover(sortPopover, sortBtn);
+              openPopover = sortPopover;
+              openTriggerBtn = sortBtn;
+              syncBackdrop();
+            }
+          });
+        }
+
+        window.addEventListener("resize", function() {
+          if (openPopover && openTriggerBtn) {
+            positionPopover(openPopover, openTriggerBtn);
+          }
+        });
+
+        window.addEventListener("resize", function() {
+          if (openPopover && openTriggerBtn) {
+            positionPopoverNearButton(openPopover, openTriggerBtn);
+          }
+        });
+
+        window.addEventListener("scroll", function() {
+          if (openPopover) {
+            closeAllPopovers();
+          }
+        }, { passive: true });
+
+        if (backdrop) {
+          backdrop.addEventListener("click", closeAllPopovers);
+        }
+
+        document.addEventListener("click", function(e) {
+          const insideFilter = filterPopover && filterPopover.contains(e.target);
+          const insideSort = sortPopover && sortPopover.contains(e.target);
+          const onTrigger = e.target.closest("#filterBtn, #sortBtn");
+          if (!insideFilter && !insideSort && !onTrigger) {
+            closeAllPopovers();
+          }
+        });
+
+        document.addEventListener("keydown", function(e) {
+          if (e.key === "Escape") {
+            closeAllPopovers();
+          }
+        });
+
+        document.querySelectorAll(".popover-accordion-header").forEach(header => {
+          header.addEventListener("click", function(e) {
+            e.preventDefault();
+            const section = this.closest(".accordion-section");
+            if (!section) return;
+            const isOpen = section.classList.toggle("is-open");
+            this.setAttribute("aria-expanded", String(isOpen));
+            const caret = this.querySelector(".caret");
+            if (caret) caret.innerHTML = isOpen ? "&#9652;" : "&#9662;";
+          });
+        });
+
+        if (deptSearchInput) {
+          deptSearchInput.addEventListener("input", function() {
+            const query = this.value.trim().toLowerCase();
+            const items = document.querySelectorAll("#deptOptionsList .filter-option-item");
+            items.forEach(item => {
+              const text = item.textContent.trim().toLowerCase();
+              item.style.display = text.includes(query) ? "" : "none";
+            });
+          });
+        }
+
+        if (filterForm) {
+          filterForm.addEventListener("change", updateFilterSummaries);
+
+          filterForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const newParams = new URLSearchParams(window.location.search);
+            newParams.delete("department");
+            newParams.delete("section");
+            newParams.delete("recommended_by");
+            newParams.delete("year");
+
+            const formData = new FormData(filterForm);
+            for (const [key, value] of formData.entries()) {
+              if (value.trim() !== "" && key !== "q" && key !== "sort_field" && key !== "sort_order") {
+                newParams.append(key, value);
+              }
+            }
+
+            newParams.set("page", "1");
+
+            showLoading();
+            window.location.href = window.location.pathname + "?" + newParams.toString();
+          });
+        }
+
+        if (clearAllBtn && filterForm) {
+          clearAllBtn.addEventListener("click", function() {
+            filterForm.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+              cb.checked = false;
+            });
+            if (deptSearchInput) {
+              deptSearchInput.value = "";
+              deptSearchInput.dispatchEvent(new Event("input"));
+            }
+            updateFilterSummaries();
+            filterForm.dispatchEvent(new Event("submit", { cancelable: true }));
+          });
+        }
+
+        if (sortForm) {
+          sortForm.addEventListener("submit", function(e) {
+            e.preventDefault();
+            const currentParams = new URLSearchParams(window.location.search);
+            const sortField = sortForm.querySelector("select[name='sort_field']").value;
+            const checkedOrder = sortForm.querySelector("input[name='sort_order']:checked");
+            const sortOrder = checkedOrder ? checkedOrder.value : "asc";
+
+            currentParams.set("sort_field", sortField);
+            currentParams.set("sort_order", sortOrder);
+            currentParams.set("page", "1");
+
+            showLoading();
+            window.location.href = window.location.pathname + "?" + currentParams.toString();
+          });
+        }
+
+        if (resetSortBtn && sortForm) {
+          resetSortBtn.addEventListener("click", function() {
+            const fieldSelect = sortForm.querySelector("select[name='sort_field']");
+            const ascRadio = sortForm.querySelector("input[name='sort_order'][value='asc']");
+            if (fieldSelect) fieldSelect.value = "accession_number";
+            if (ascRadio) ascRadio.checked = true;
+            sortForm.dispatchEvent(new Event("submit", { cancelable: true }));
+          });
+        }
+
+        updateFilterSummaries();
+      });
+    </script>
+
+    <!-- Sidebar Navigation Controls -->
+    <script>
+      function openSidebar() {
+        document.getElementById("sidebarMenu").style.width = "250px";
+      }
+
+      function closeSidebar() {
+        document.getElementById("sidebarMenu").style.width = "0";
+      }
+    </script>
+
+    <!-- Bibliography Selection & Form Validation (Cross-Page Persistent) -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const STORAGE_KEY = "selected_bib_entries";
+        const selectAll = document.getElementById("select-all");
+        const bibForm = document.getElementById("bib-form");
+
+        function getStoredIds() {
+          try {
+            const raw = sessionStorage.getItem(STORAGE_KEY);
+            return new Set(raw ? JSON.parse(raw) : []);
+          } catch (e) {
+            return new Set();
+          }
+        }
+
+        function saveStoredIds(idSet) {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(idSet)));
+        }
+
+        const pageCheckboxes = document.querySelectorAll("input[name='selected_entries']");
+        const storedIds = getStoredIds();
+
+        let allOnPageChecked = pageCheckboxes.length > 0;
+        pageCheckboxes.forEach(cb => {
+          if (storedIds.has(cb.value)) {
+            cb.checked = true;
+          } else {
+            allOnPageChecked = false;
+          }
+
+          cb.addEventListener("change", function(e) {
+            const ids = getStoredIds();
+            if (e.target.checked) {
+              ids.add(e.target.value);
+            } else {
+              ids.delete(e.target.value);
+            }
+            saveStoredIds(ids);
+
+            if (selectAll) {
+              const checkedOnPage = document.querySelectorAll("input[name='selected_entries']:checked").length;
+              selectAll.checked = (checkedOnPage === pageCheckboxes.length && pageCheckboxes.length > 0);
+            }
+          });
+        });
+
+        if (selectAll && pageCheckboxes.length > 0) {
+          selectAll.checked = allOnPageChecked;
+
+          selectAll.addEventListener("change", function() {
+            const ids = getStoredIds();
+            pageCheckboxes.forEach(cb => {
+              cb.checked = selectAll.checked;
+              if (selectAll.checked) {
+                ids.add(cb.value);
+              } else {
+                ids.delete(cb.value);
+              }
+            });
+            saveStoredIds(ids);
+          });
+        }
+
+        if (bibForm) {
+          bibForm.addEventListener("submit", function(e) {
+            const ids = getStoredIds();
+
+            if (ids.size === 0) {
+              e.preventDefault();
+              alert("Please select at least one entry to generate a bibliography.");
+              return;
+            }
+
+            showLoading();
+
+            const existingInjected = bibForm.querySelectorAll(".injected-selected-id");
+            existingInjected.forEach(el => el.remove());
+
+            pageCheckboxes.forEach(cb => {
+              cb.disabled = true;
+            });
+
+            ids.forEach(id => {
+              const input = document.createElement("input");
+              input.type = "hidden";
+              input.className = "injected-selected-id";
+              input.name = "selected_entries";
+              input.value = id;
+              bibForm.appendChild(input);
+            });
+
+            setTimeout(() => {
+              pageCheckboxes.forEach(cb => {
+                cb.disabled = false;
+              });
+            }, 1000);
+          });
+        }
+      });
+    </script>
+
+    <!-- Save & Restore Individual Search State (Search, Filters, Sort, Page) -->
+    <script>
+      (function() {
+        const BIB_STORAGE_KEY = "selected_bib_entries";
+        const SEARCH_STATE_KEY = "indiv_search_last_query";
+
+        function hasSearchParams(searchStr) {
+          if (!searchStr) return false;
+          const params = new URLSearchParams(searchStr);
+          for (const [key, val] of params.entries()) {
+            if (val !== "") return true;
+          }
+          return false;
+        }
+
+        // Persist current query string (q, filters, sort_field, sort_order, page)
+        if (window.location.search) {
+          sessionStorage.setItem(SEARCH_STATE_KEY, window.location.search);
+        } else {
+          // If navigated to bare /acquisition-search/ with no params, check if we have a saved state
+          // (unless this is a fresh header nav click or explicit reset)
+          const savedQuery = sessionStorage.getItem(SEARCH_STATE_KEY);
+          const explicitClear = sessionStorage.getItem("indiv_search_explicit_clear") === "1";
+
+          if (explicitClear) {
+            sessionStorage.removeItem("indiv_search_explicit_clear");
+            sessionStorage.removeItem(SEARCH_STATE_KEY);
+          } else if (savedQuery && hasSearchParams(savedQuery)) {
+            window.location.replace(window.location.pathname + savedQuery);
             return;
           }
+        }
 
-          showLoading();
-
-          const existingInjected = bibForm.querySelectorAll(".injected-selected-id");
-          existingInjected.forEach(el => el.remove());
-
-          pageCheckboxes.forEach(cb => {
-            cb.disabled = true;
-          });
-
-          ids.forEach(id => {
-            const input = document.createElement("input");
-            input.type = "hidden";
-            input.className = "injected-selected-id";
-            input.name = "selected_entries";
-            input.value = id;
-            bibForm.appendChild(input);
-          });
-
-          setTimeout(() => {
-            pageCheckboxes.forEach(cb => {
-              cb.disabled = false;
+        // Pass current search state to book detail links so Return / Delete can route right back
+        document.addEventListener("DOMContentLoaded", function() {
+          const currentSearch = window.location.search || sessionStorage.getItem(SEARCH_STATE_KEY) || "";
+          if (currentSearch) {
+            document.querySelectorAll("a.book-titles").forEach(link => {
+              const url = new URL(link.href, window.location.origin);
+              url.searchParams.set("return_query", currentSearch);
+              link.href = url.pathname + url.search;
             });
-          }, 1000);
-        });
-      }
-    });
-  </script>
+          }
 
-  <!-- Save & Restore Individual Search State (Search, Filters, Sort, Page) -->
-  <script>
-    (function() {
-      const BIB_STORAGE_KEY = "selected_bib_entries";
-      const SEARCH_STATE_KEY = "indiv_search_last_query";
-
-      function hasSearchParams(searchStr) {
-        if (!searchStr) return false;
-        const params = new URLSearchParams(searchStr);
-        for (const [key, val] of params.entries()) {
-          if (val !== "") return true;
-        }
-        return false;
-      }
-
-      // Persist current query string (q, filters, sort_field, sort_order, page)
-      if (window.location.search) {
-        sessionStorage.setItem(SEARCH_STATE_KEY, window.location.search);
-      } else {
-        // If navigated to bare /acquisition-search/ with no params, check if we have a saved state
-        // (unless this is a fresh header nav click or explicit reset)
-        const savedQuery = sessionStorage.getItem(SEARCH_STATE_KEY);
-        const explicitClear = sessionStorage.getItem("indiv_search_explicit_clear") === "1";
-
-        if (explicitClear) {
-          sessionStorage.removeItem("indiv_search_explicit_clear");
-          sessionStorage.removeItem(SEARCH_STATE_KEY);
-        } else if (savedQuery && hasSearchParams(savedQuery)) {
-          window.location.replace(window.location.pathname + savedQuery);
-          return;
-        }
-      }
-
-      // Pass current search state to book detail links so Return / Delete can route right back
-      document.addEventListener("DOMContentLoaded", function() {
-        const currentSearch = window.location.search || sessionStorage.getItem(SEARCH_STATE_KEY) || "";
-        if (currentSearch) {
-          document.querySelectorAll("a.book-titles").forEach(link => {
-            const url = new URL(link.href, window.location.origin);
-            url.searchParams.set("return_query", currentSearch);
-            link.href = url.pathname + url.search;
-          });
-        }
-
-        // Clicking "Search Records" in the header intentionally starts a fresh search view
-        const navLinks = document.querySelectorAll("header nav a");
-        navLinks.forEach(link => {
-          link.addEventListener("click", function() {
-            sessionStorage.removeItem(BIB_STORAGE_KEY);
-            sessionStorage.setItem("indiv_search_explicit_clear", "1");
+          // Clicking "Search Records" in the header intentionally starts a fresh search view
+          const navLinks = document.querySelectorAll("header nav a");
+          navLinks.forEach(link => {
+            link.addEventListener("click", function() {
+              sessionStorage.removeItem(BIB_STORAGE_KEY);
+              sessionStorage.setItem("indiv_search_explicit_clear", "1");
+            });
           });
         });
-      });
-    })();
-  </script>
+      })();
+    </script>
 
 
-</body>
-</html>
+  </body>
+  </html>
 
 
 

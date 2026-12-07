@@ -1,428 +1,450 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Import Bibliography Entries - Henry Luce III Library</title>
+  {% load static %}
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Import Bibliography Entries - Henry Luce III Library</title>
 
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: #F7F7F7;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+      body {
+        font-family: 'Poppins', sans-serif;
+        background: #F7F7F7;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
 
-    /* MAIN CONTENT & FORM (CENTERED) */
-    main {
-      flex: 1;
-      padding: 40px 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+      /* MAIN CONTENT & FORM (CENTERED) */
+      main {
+        flex: 1;
+        padding: 40px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
 
-    .upload-card {
-      background: #fff;
-      border-radius: 12px;
-      padding: 35px 30px;
-      width: 100%;
-      max-width: 550px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
+      .upload-card {
+        background: #fff;
+        border-radius: 12px;
+        padding: 35px 30px;
+        width: 100%;
+        max-width: 550px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        text-align: center;
+      }
 
-    /* Expands card width if preview table is displayed */
-    .upload-card.has-preview {
-      max-width: 1100px;
-    }
+      /* Expands card width if preview table is displayed */
+      .upload-card.has-preview {
+        max-width: 1100px;
+      }
 
-    .page-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #0b125f;
-      margin-bottom: 25px;
-    }
+      .page-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #0b125f;
+        margin-bottom: 25px;
+      }
 
-    /* FORM STYLES */
-    .file-input-group {
-      margin-bottom: 20px;
-      text-align: left;
-    }
+      /* FORM STYLES */
+      .file-input-group {
+        margin-bottom: 20px;
+        text-align: left;
+      }
 
-    .file-input-group label,
-    .file-input-group p label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #374151;
-      margin-bottom: 8px;
-    }
+      .file-input-group label,
+      .file-input-group p label {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+      }
 
-    .file-input-group input[type="file"] {
-      width: 100%;
-      padding: 12px;
-      border: 1px dashed #0b125f;
-      border-radius: 10px;
-      background: #F7F7F7;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.85rem;
-      color: #333;
-      cursor: pointer;
-    }
+      .file-input-group input[type="file"] {
+        width: 100%;
+        padding: 12px;
+        border: 1px dashed #0b125f;
+        border-radius: 10px;
+        background: #F7F7F7;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.85rem;
+        color: #333;
+        cursor: pointer;
+      }
 
-    .file-info {
-      font-size: 0.85rem;
-      color: #374151;
-      text-align: left;
-      margin-bottom: 20px;
-    }
+      .file-info {
+        font-size: 0.85rem;
+        color: #374151;
+        text-align: left;
+        margin-bottom: 20px;
+      }
 
-    /* BUTTON ACTION BAR */
-    .action-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 10px;
-    }
+      /* BUTTON ACTION BAR */
+      .action-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 10px;
+      }
 
-    .btn-submit {
-      background: #0b125f;
-      color: #fff;
-      border: none;
-      padding: 12px 28px;
-      border-radius: 10px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.3s;
-      width: 100%;
-    }
+      .btn-submit {
+        background: #0b125f;
+        color: #fff;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 10px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        width: 100%;
+      }
 
-    .btn-submit:hover {
-      background: #0e1a80;
-    }
+      .btn-submit:hover {
+        background: #0e1a80;
+        transform: translateY(1px);
+      }
 
-    .action-save-cancel {
-      display: flex;
-      gap: 12px;
-      width: 100%;
-    }
+      .action-save-cancel {
+        display: flex;
+        gap: 12px;
+        width: 100%;
+      }
 
-    .btn-save {
-      background: #D19D1C;
-      color: #0b125f;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.3s;
-      flex: 1;
-    }
+      .save-btn {
+        background: #D19D1C;
+        color: #0b125f;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+        flex: 1;
+      }
 
-    .btn-save:hover {
-      background: #E5B43B;
-    }
+      .save-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #D19D1C;
+        color: #0b125f;
+        border: none;
+        padding: 12px 28px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease, transform 0.15s ease;
+        text-decoration: none;
+        font-family: 'Poppins', sans-serif;
+      }
 
-    .btn-cancel {
-      background: #0b125f;
-      color: #ffffff;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.3s;
-      flex: 1;
-    }
+      .save-btn:hover {
+        background: #E5B43B;
+      }
 
-    .btn-cancel:hover {
-      background: #0e1a80;
-    }
-
-    /* PREVIEW TABLE */
-    .table-wrapper {
-      overflow-x: auto;
-      margin-top: 25px;
-      border-radius: 10px;
-      border: 1px solid #e5e7eb;
-      text-align: left;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-
-    th {
-      background-color: #0b125f;
-      color: #ffffff;
-      padding: 12px 14px;
-      font-weight: 600;
-      white-space: nowrap;
-    }
-
-    td {
-      padding: 12px 14px;
-      border-bottom: 1px solid #e5e7eb;
-      color: #374151;
-      white-space: nowrap;
-    }
-
-    tbody tr:nth-child(even) {
-      background-color: #f9fafb;
-    }
-
-    tbody tr:hover {
-      background-color: #f3f4f6;
-    }
-
-    /* LOADING OVERLAY */
-    .loading-overlay {
-      display: none;
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      background: rgba(2, 6, 44, 0.75);
-      z-index: 9999;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-      color: #fff;
-    }
-
-    .spinner {
-      width: 50px;
-      height: 50px;
-      border: 5px solid rgba(255, 255, 255, 0.3);
-      border-radius: 50%;
-      border-top-color: #D19D1C;
-      animation: spin 1s ease-in-out infinite;
-      margin-bottom: 15px;
-    }
-
-    .back-btn {
+      .cancel-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 20px;
-      color: #0b125f;
+      justify-content: center;
+      background: #ffffff;
+      color: #0b145f;
+      border: 2px solid #0b145f;
+      padding: 10px 26px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
       text-decoration: none;
-      font-weight: 500;
-      transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
     }
 
-    .back-btn:hover {
-      opacity: 0.7;
-    }
+      .cancel-btn:hover {
+        background: #E2DDD0;
+        transform: translateY(1px);
+      }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+      /* PREVIEW TABLE */
+      .table-wrapper {
+        overflow-x: auto;
+        margin-top: 25px;
+        border-radius: 10px;
+        border: 1px solid #e5e7eb;
+        text-align: left;
+      }
 
-    /* FOOTER */
-    footer {
-      background: #0b125f;
-      color: #fff;
-      text-align: center;
-      padding: 18px 15px;
-      font-size: 0.95rem;
-      font-weight: 400;
-    }
-  </style>
-</head>
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+      }
 
-<body>
+      th {
+        background-color: #0b125f;
+        color: #ffffff;
+        padding: 12px 14px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
 
-  <!-- MAIN CONTAINER -->
-  <main>
-    <div class="upload-card">
-      <h2 class="page-title">Import Bibliography Entries</h2>
+      td {
+        padding: 12px 14px;
+        border-bottom: 1px solid #e5e7eb;
+        color: #374151;
+        white-space: nowrap;
+      }
 
-      <form id="importForm" method="post" enctype="multipart/form-data" action="{% url 'encoding_import_page' %}">
-        {% csrf_token %}
+      tbody tr:nth-child(even) {
+        background-color: #f9fafb;
+      }
 
-        <div class="file-input-group">
-          {{ form.as_p }}
+      tbody tr:hover {
+        background-color: #f3f4f6;
+      }
+
+      /* LOADING OVERLAY */
+      .loading-overlay {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(2, 6, 44, 0.75);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: #fff;
+      }
+
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: #D19D1C;
+        animation: spin 1s ease-in-out infinite;
+        margin-bottom: 15px;
+      }
+
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 20px;
+        color: #0b125f;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+      }
+
+      .back-btn:hover {
+        opacity: 0.7;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      /* FOOTER */
+      footer {
+        background: #0b125f;
+        color: #fff;
+        text-align: center;
+        padding: 18px 15px;
+        font-size: 0.95rem;
+        font-weight: 400;
+      }
+    </style>
+  </head>
+
+  <body>
+
+    <!-- MAIN CONTAINER -->
+    <main>
+      <div class="upload-card">
+        <h2 class="page-title">Import Bibliography Entries</h2>
+
+        <form id="importForm" method="post" enctype="multipart/form-data" action="{% url 'encoding_import_page' %}">
+          {% csrf_token %}
+
+          <div class="file-input-group">
+            {{ form.as_p }}
+          </div>
+
+          {% if filename %}
+            <p class="file-info"><strong>Uploaded file:</strong> {{ filename }}</p>
+          {% endif %}
+
+          <div class="action-bar">
+            <button type="submit" name="action" value="preview" class="btn-submit">Upload &amp; Preview</button>
+            
+            <div class="action-save-cancel">
+              <button type="submit" name="action" value="cancel" class="cancel-btn">Cancel</button>
+              <button type="submit" name="action" value="confirm" class="save-btn">Save</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- PREVIEW POP-UP MODAL -->
+    {% if preview %}
+    <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+      <div class="modal-box">
+        <div class="modal-header">
+          <div>
+            <h3 id="previewModalTitle">Preview Bibliography Entries</h3>
+            {% if filename %}
+              <p class="modal-subtitle">File: <strong>{{ filename }}</strong></p>
+            {% endif %}
+          </div>
+          <button type="button" class="modal-close-btn" onclick="closePreviewModal()" aria-label="Close preview">&times;</button>
         </div>
 
-        {% if filename %}
-          <p class="file-info"><strong>Uploaded file:</strong> {{ filename }}</p>
-        {% endif %}
-
-        <div class="action-bar">
-          <button type="submit" name="action" value="preview" class="btn-submit">Upload &amp; Preview</button>
-          
-          <div class="action-save-cancel">
-            <button type="submit" name="action" value="cancel" class="btn-cancel">Cancel</button>
-            <button type="submit" name="action" value="confirm" class="btn-save">Save</button>
+        <div class="modal-body">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Accession Number</th>
+                  <th>Call Number</th>
+                  <th>Author</th>
+                  <th>Title</th>
+                  <th>Edition</th>
+                  <th>Volume</th>
+                  <th>Publisher</th>
+                  <th>Year</th>
+                  <th>ISBN</th>
+                  <th>Department</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for entry in preview %}
+                <tr>
+                  <td>{{ entry.accession_number }}</td>
+                  <td>{{ entry.call_number }}</td>
+                  <td>{{ entry.author }}</td>
+                  <td>{{ entry.title }}</td>
+                  <td>{{ entry.edition }}</td>
+                  <td>{{ entry.volume }}</td>
+                  <td>{{ entry.publisher }}</td>
+                  <td>{{ entry.year }}</td>
+                  <td>{{ entry.isbn }}</td>
+                  <td>{{ entry.department }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
           </div>
         </div>
-      </form>
-    </div>
-  </main>
 
-  <!-- PREVIEW POP-UP MODAL -->
-  {% if preview %}
-  <div id="previewModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
-    <div class="modal-box">
-      <div class="modal-header">
-        <div>
-          <h3 id="previewModalTitle">Preview Bibliography Entries</h3>
-          {% if filename %}
-            <p class="modal-subtitle">File: <strong>{{ filename }}</strong></p>
-          {% endif %}
-        </div>
-        <button type="button" class="modal-close-btn" onclick="closePreviewModal()" aria-label="Close preview">&times;</button>
-      </div>
-
-      <div class="modal-body">
-        <div class="table-wrapper">
-          <table>
-            <thead>
-              <tr>
-                <th>Accession Number</th>
-                <th>Call Number</th>
-                <th>Author</th>
-                <th>Title</th>
-                <th>Edition</th>
-                <th>Volume</th>
-                <th>Publisher</th>
-                <th>Year</th>
-                <th>ISBN</th>
-                <th>Department</th>
-              </tr>
-            </thead>
-            <tbody>
-              {% for entry in preview %}
-              <tr>
-                <td>{{ entry.accession_number }}</td>
-                <td>{{ entry.call_number }}</td>
-                <td>{{ entry.author }}</td>
-                <td>{{ entry.title }}</td>
-                <td>{{ entry.edition }}</td>
-                <td>{{ entry.volume }}</td>
-                <td>{{ entry.publisher }}</td>
-                <td>{{ entry.year }}</td>
-                <td>{{ entry.isbn }}</td>
-                <td>{{ entry.department }}</td>
-              </tr>
-              {% endfor %}
-            </tbody>
-          </table>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closePreviewModal()">Close Pop-up</button>
+          <button type="submit" form="importForm" name="action" value="cancel" class="cancel-btn">Cancel Import</button>
+          <button type="submit" form="importForm" name="action" value="confirm" class="save-btn">Confirm &amp; Save</button>
         </div>
       </div>
-
-      <div class="modal-footer">
-        <button type="button" class="btn-secondary" onclick="closePreviewModal()">Close Pop-up</button>
-        <button type="submit" form="importForm" name="action" value="cancel" class="btn-cancel">Cancel Import</button>
-        <button type="submit" form="importForm" name="action" value="confirm" class="btn-save">Confirm &amp; Save</button>
-      </div>
     </div>
-  </div>
-  {% endif %}
+    {% endif %}
 
-  <!-- FOOTER -->
-  <footer>
-    © 2026 Henry Luce III Library, All Rights Reserved
-  </footer>
+    <!-- FOOTER -->
+    <footer>
+      © 2026 Henry Luce III Library, All Rights Reserved
+    </footer>
 
-  <!-- LOADING OVERLAY -->
-  <div id="loadingOverlay" class="loading-overlay">
-    <div class="spinner"></div>
-    <p>Processing request, please wait...</p>
-  </div>
+    <!-- LOADING OVERLAY -->
+    <div id="loadingOverlay" class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Processing request, please wait...</p>
+    </div>
 
-  <!-- SCRIPTS -->
-  <script>
-    function showLoading() {
-      const loadingOverlay = document.getElementById("loadingOverlay");
-      if (loadingOverlay) {
-        loadingOverlay.style.display = "flex";
-      }
-    }
-
-    function closePreviewModal() {
-      const modal = document.getElementById("previewModal");
-      if (modal) {
-        modal.style.display = "none";
-      }
-    }
-    
-
-    document.addEventListener("DOMContentLoaded", function() {
-      {% if redirect_to_search %}
-        window.top.location.href = "{{ search_url }}";
-        return;
-      {% endif %}
-
-      // Hide footer when rendered inside an iframe / pop-up modal
-      if (window.self !== window.top) {
-        const footer = document.querySelector("footer");
-        if (footer) {
-          footer.style.display = "none";
+    <!-- SCRIPTS -->
+    <script>
+      function showLoading() {
+        const loadingOverlay = document.getElementById("loadingOverlay");
+        if (loadingOverlay) {
+          loadingOverlay.style.display = "flex";
         }
+      }
+
+      function closePreviewModal() {
+        const modal = document.getElementById("previewModal");
+        if (modal) {
+          modal.style.display = "none";
+        }
+      }
       
-        const uploadPreviewBtn = document.querySelector(".btn-submit");
-        if (uploadPreviewBtn) {
-          uploadPreviewBtn.style.display = "none";
-        }
-      }
 
-      const importForm = document.getElementById("importForm");
+      document.addEventListener("DOMContentLoaded", function() {
+        {% if redirect_to_search %}
+          window.top.location.href = "{{ search_url }}";
+          return;
+        {% endif %}
 
-      if (importForm) {
-        importForm.addEventListener("submit", function(event) {
-          const submitter = event.submitter;
-          // Show loading overlay for Save or Cancel, or if submitted without a specific button
-          if (!submitter || submitter.value === "confirm" || submitter.value === "cancel") {
-            showLoading();
+        // Hide footer when rendered inside an iframe / pop-up modal
+        if (window.self !== window.top) {
+          const footer = document.querySelector("footer");
+          if (footer) {
+            footer.style.display = "none";
           }
-        });
-      }
-
-      // Close pop-up on Escape key
-      document.addEventListener("keydown", function(event) {
-        if (event.key === "Escape") {
-          closePreviewModal();
+        
+          const uploadPreviewBtn = document.querySelector(".btn-submit");
+          if (uploadPreviewBtn) {
+            uploadPreviewBtn.style.display = "none";
+          }
         }
-      });
 
-      // Close pop-up when clicking outside the modal box
-      const modal = document.getElementById("previewModal");
-      if (modal) {
-        modal.addEventListener("click", function(event) {
-          if (event.target === modal) {
+        const importForm = document.getElementById("importForm");
+
+        if (importForm) {
+          importForm.addEventListener("submit", function(event) {
+            const submitter = event.submitter;
+            // Show loading overlay for Save or Cancel, or if submitted without a specific button
+            if (!submitter || submitter.value === "confirm" || submitter.value === "cancel") {
+              showLoading();
+            }
+          });
+        }
+
+        // Close pop-up on Escape key
+        document.addEventListener("keydown", function(event) {
+          if (event.key === "Escape") {
             closePreviewModal();
           }
         });
-      }
-    });
-  </script>
+
+        // Close pop-up when clicking outside the modal box
+        const modal = document.getElementById("previewModal");
+        if (modal) {
+          modal.addEventListener("click", function(event) {
+            if (event.target === modal) {
+              closePreviewModal();
+            }
+          });
+        }
+      });
+    </script>
 
 
-</body>
-</html>
+  </body>
+  </html>
 
 
 
