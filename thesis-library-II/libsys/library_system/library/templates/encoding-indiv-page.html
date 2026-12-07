@@ -184,14 +184,13 @@
       flex-wrap: wrap;
     }
 
-    .import-btn,
-    .save-btn{
+    .import-btn{
       background: #0b125f;
       color:#fff;
       font-family:'Poppins', sans-serif;
       border:none;
       margin-top: 10px;
-      padding:12px 28px;
+      padding: 12px 28px;
       border-radius:10px;
       font-size:0.8rem;
       font-weight:600;
@@ -199,6 +198,32 @@
       transition:0.3s;
       text-decoration: none;
     }
+
+    .import-btn:hover {
+      background: #0e1a80;
+      transform: translateY(-1px);
+    }
+
+    .save-btn{
+      background: #E5B43B;
+      color: #0b125f;
+      font-family:'Poppins', sans-serif;
+      border: solid 2px #E5B43B;
+      margin-top: 10px;
+      padding: 10px 26px;
+      border-radius:10px;
+      font-size:0.8rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      text-decoration: none;
+    }
+
+    .save-btn:hover{
+      background:#D19D1C;
+      transform: translateY(1px);
+    }
+
 
     .clear-btn{
       background: #ffffff;
@@ -215,24 +240,11 @@
       text-decoration: none;
     }
 
-    .import-btn:hover {
-      background: #0e1a80;
-      transform: translateY(-1px);
-    }
-
-    .save-btn{
-      background: #D19D1C;
-      color: #0b125f;
-    }
-
-    .save-btn:hover{
-      background:#E5B43B;
-      transform: translateY(-1px);
-    }
-
     .clear-btn:hover {
       background: #c8d1e4;
-      transform: translateY(-1px);
+      padding: 10px 26px;
+      border: solid 2px #0b125fab;
+      transform: translateY(1px);
     }
 
     /* RESPONSIVE */
