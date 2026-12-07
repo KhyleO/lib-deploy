@@ -1,473 +1,700 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Library Reporting System</title>
-  
-  <!-- Google Font -->
+  <title>Library Reporting System - Henry Luce III Library</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
-    
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: 'Poppins', sans-serif;
-      background: #F7F7F7;
+      background: #EEF1F6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      color: #0b125f;
     }
 
     main {
       flex: 1;
-      padding: 20px;
+      padding: 24px 20px 40px;
       display: flex;
       flex-direction: column;
-      align-items: center; /* Centers container contents horizontally */
+      align-items: center;
+      gap: 20px;
+    }
+
+    /* TOP CONTROL TOOLBAR */
+    .report-controls {
+      width: 8.5in;
+      max-width: 100%;
+      background: #ffffff;
+      padding: 16px 22px;
+      box-shadow: 0 4px 14px rgba(11, 18, 95, 0.08);
+      border-radius: 12px;
+      border-top: 4px solid #D19D1C;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .export-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
     .back-btn {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
       color: #0b125f;
       text-decoration: none;
-      font-weight: 500;
-      transition: 0.3s;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: opacity 0.2s ease;
     }
 
-    .header-spacer {
-      width: 350px;
-    }
+    .back-btn:hover { opacity: 0.7; }
 
-    /* Export Header Panel */
-    .report-controls {
-      width: 8.5in;
-      margin: 0 auto 20px auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #ffffff;
-      padding: 12px 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      border-radius: 10px;
-      border-top: 4px solid #D19D1C;
-    }
-
-    .top-action-btns {
+    .style-controls {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      width: 100%;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.8rem;
     }
 
-    .nav-toggle-btn {
-      display: inline-flex;
+    .control-group {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      background-color: #0b125f;
-      color: #ffffff;
-      border: none;
-      padding: 10px 18px;
+      gap: 6px;
+    }
+
+    .control-group label {
+      font-weight: 600;
+      color: #0b125f;
+    }
+
+    .style-select, .header-input {
+      padding: 6px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
       font-family: 'Poppins', sans-serif;
-      font-weight: 500;
-      font-size: 0.85rem;
-      cursor: pointer;
-      border-radius: 30px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
-      transition: all 0.3s ease;
-      margin-top: 15px;
+      font-size: 0.78rem;
+      color: #0b125f;
+      background: #fff;
     }
 
-    .nav-toggle-btn:hover {
-      background-color: #0b145f;
-      transform: translateY(-2px);
-    }
-
-    .nav-toggle-btn.hidden {
-      display: none !important;
+    .style-select:focus, .header-input:focus {
+      outline: none;
+      border-color: #0b125f;
     }
 
     .btn-export {
-      padding: 7px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 15px;
       border: none;
-      color: white;
+      color: #fff;
       font-family: 'Poppins', sans-serif;
-      font-weight: 500;
-      font-size: 0.75rem;
+      font-weight: 600;
+      font-size: 0.78rem;
       cursor: pointer;
-      border-radius: 6px;
-      transition: opacity 0.3s ease;
+      border-radius: 8px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
     .btn-export:hover {
-      opacity: 0.88;
+      transform: translateY(-1px);
+      opacity: 0.92;
     }
 
-    .btn-pdf { background-color: #dc3545; }
-    .btn-xlsx { background-color: #198754; }
-    .btn-csv { background-color: #0d6efd; }
+    .btn-download { background-color: #0b125f; }
+    .btn-print { background-color: #475569; }
 
-    /* Report Container strictly centered */
+    /* VISIBLE PAPER SHEETS */
     .report-container {
       width: 8.5in;
-      margin: 0 auto;
+      max-width: 100%;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      gap: 28px;
     }
 
-    /* Page View Dimensions & Alignment */
+    .page-label-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      margin-bottom: -20px;
+    }
+
     .page-view {
       width: 8.5in;
+      max-width: 100%;
       min-height: 11in;
-      padding: 0.4in 0.5in; /* Optimized paper margin */
-      margin: 0 auto;
+      padding: 0.55in 0.5in;
       background: #ffffff;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      box-sizing: border-box;
-      display: none;
-    }
-
-    .page-view.active {
-      display: block; 
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      color: #000000;
       font-size: 11px;
     }
 
     .biblio-header, .summary-header {
       text-align: center;
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    
+
     .year-header {
       background-color: #92D050;
-      padding: 3px 12px;
+      padding: 4px 12px;
       text-align: center;
       font-weight: 600;
-      font-size: 1rem;
-      color: black;
-      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #000;
+      margin-top: 12px;
+      break-after: avoid;
+      page-break-after: avoid;
     }
-    
+
     .semester-header {
       background-color: #FFFF00;
-      padding: 2px 5px;
+      padding: 3px 8px;
       font-weight: 600;
-      color: black;
-      text-align: left;
+      color: #000;
+      break-after: avoid;
+      page-break-after: avoid;
     }
 
     .course-header {
       background-color: #00B0F0;
-      padding: 2px 5px;
+      padding: 3px 8px;
       font-weight: 600;
-      color: black;
-      text-align: left;
+      color: #000;
+      break-after: avoid;
+      page-break-after: avoid;
     }
-    
+
     .years-range {
       background-color: #5B9BD5;
       padding: 2px 12px;
       text-align: center;
       font-weight: 600;
       font-size: 0.85em;
-      color: black;
-      margin-bottom: 6px;
+      color: #000;
+      margin-bottom: 8px;
+      break-after: avoid;
+      page-break-after: avoid;
     }
-    
+
+    .course-block {
+      margin-bottom: 8px;
+    }
+
     .biblio-list {
       list-style-type: none;
-      padding-left: 5px;
-      text-align: left;
+      padding-left: 4px;
     }
-      
+
     .biblio-list li {
-      margin-bottom: 5px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 9.5px;
-      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 10px;
+      line-height: 1.45;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
-    /* COMPACT SUMMARY TABLE STYLING */
+    .print-checkbox {
+      flex: 0 0 14px;
+      width: 14px;
+      font-size: 12px;
+      line-height: 1.35;
+      color: #000000;
+      user-select: none;
+    }
+
+    .citation-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    /* SUMMARY TABLE */
     .summary-table {
-      width: 100%;
+      width: 85%;
       max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
       border-collapse: collapse;
-      margin-top: 8px;
-      margin-bottom: 10px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 8.5pt; /* Scaled down for print-fit */
+      margin-top: 10px;
+      margin-bottom: 12px;
+      font-size: 8.5pt;
       table-layout: fixed;
-      word-wrap: break-word;
-      color: #000000 !important;
     }
 
-    .summary-table th, 
-    .summary-table td,
-    .summary-table tr,
-    .summary-table strong,
-    .summary-table span {
+    .summary-table tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .summary-table th, .summary-table td {
       border: 1px solid #000000;
-      padding: 2px 5px; /* Compact cell padding */
+      padding: 3px 6px;
       vertical-align: middle;
-      color: #000000 !important;
+      color: #000000;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
 
-    .summary-table .year-header {
-      background-color: #92D050;
-      font-weight: 600;
-      font-size: 9.5pt;
-      text-align: center;
-      padding: 3px;
-      color: #000000 !important;
-    }
-
-    .summary-table .semester-header {
-      background-color: #FFFF00;
-      font-weight: 600;
-      text-align: left;
-      padding: 3px 5px;
-      color: #000000 !important;
-    }
-
-    .summary-table .recency-header {
-      background-color: #FFC000;
-      font-weight: 600;
-      text-align: center;
-      font-size: 8pt;
-      padding: 3px 5px;
-      color: #000000 !important;
-    }
-
-    .summary-table .col-header th {
-      background-color: #f2f2f2;
-      font-weight: 600;
-      text-align: center;
-      color: #000000 !important;
-    }
-
-    .summary-table .total-row td, 
-    .summary-table .total-row th {
-      background-color: #e9ecef;
-      font-weight: bold;
-      color: #000000 !important;
-    }
+    .summary-table .year-header { background-color: #92D050; font-size: 9.5pt; margin-top: 0; }
+    .summary-table .semester-header { background-color: #FFFF00; }
+    .summary-table .recency-header { background-color: #FFC000; text-align: center; font-size: 8pt; font-weight: 600; }
+    .summary-table .col-header th { background-color: #f2f2f2; text-align: center; font-weight: 600; }
+    .summary-table .total-row td, .summary-table .total-row th { background-color: #e9ecef; font-weight: 700; }
 
     .text-center { text-align: center; }
     .text-right { text-align: right; }
     .text-left { text-align: left; }
 
-    /* FOOTER */
+    /* PDF export helper overrides to prevent flex/canvas slicing overlap */
+    /* Keep flex column alignment during PDF export so wrapped lines don't slide under ☐ */
+    .is-pdf-exporting .biblio-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .is-pdf-exporting .print-checkbox {
+      flex: 0 0 14px;
+      width: 14px;
+    }
+
+    .is-pdf-exporting .citation-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
     footer {
-      background:#0b125f;
-      color:#fff;
-      text-align:center;
-      padding:18px 15px;
-      font-size:0.95rem;
-      font-weight:400;
-      margin-top: 30px;
+      background: #0b125f;
+      color: #fff;
+      text-align: center;
+      padding: 18px 15px;
+      font-size: 0.95rem;
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0.55in 0.5in;
+    }
+
+    @page summary {
+      size: letter portrait;
+      margin: 0.5in 0.5in;
+    }
+
+    /* EXACT ON-SCREEN PDF PRINT RENDERING WITH PROPER PAGE MARGINS */
+    @media print {
+      #page-summary {
+        page: summary;
+      }
+
+      body {
+        background: #ffffff !important;
+        display: block !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      main {
+        display: block !important;
+        padding: 0 !important;
+      }
+
+      .report-controls, .page-label-badge, footer {
+        display: none !important;
+      }
+
+      .report-container {
+        display: block !important;
+        width: 100% !important;
+      }
+
+      .year-header,
+      .semester-header,
+      .course-header,
+      .years-range {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .biblio-list li,
+      .summary-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .page-view {
+        padding: 0 !important;
+        min-height: auto !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        break-after: page;
+        page-break-after: always;
+      }
+
+      .page-view:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
     }
   </style>
 </head>
 <body>
 
   <main>
+    <!-- REPORT CONTROLS & STYLE SELECTOR -->
     <div class="report-controls">
-      <div class="top-action-btns">
-          <a href="{% if is_batch_mode %}{% url 'acquisition_batch_search' %}{% else %}{% url 'acquisition_search' %}{% if query %}?q={{ query|urlencode }}{% endif %}{% endif %}" class="back-btn">
-            <i class="fas fa-arrow-left"></i>
-            <span>Back</span>
-          </a>
+      <div class="controls-row">
+        <a href="{% if is_batch_mode %}{% url 'acquisition_batch_search' %}{% else %}{% url 'acquisition_search' %}{% if query %}?q={{ query|urlencode }}{% endif %}{% endif %}" class="back-btn">
+          <i class="fas fa-arrow-left"></i>
+          <span>Back to Search</span>
+        </a>
 
-          {% if is_librarian_or_admin%}
-            <form id="exportForm" method="POST" action="{% url 'export_file' %}">
-                {% csrf_token %}
-                <input type="hidden" name="export_type" id="exportType" value="pdf">
-                <input type="hidden" name="target_page" id="targetPage" value="all">
+        <div class="export-actions">
+          <div class="control-group">
+            <label for="downloadFormatSelect">Format:</label>
+            <select id="downloadFormatSelect" class="style-select">
+              <option value="pdf" selected>PDF (.pdf)</option>
+              {% if is_librarian_or_admin %}
+                <option value="docx">Word Document (.docx)</option>
+                <option value="xlsx">Excel Workbook (.xlsx)</option>
+                <option value="csv">CSV File (.csv)</option>
+              {% endif %}
+            </select>
+          </div>
 
-                <!-- Include selected entry payloads -->
-                {% for item in raw_selected %}
-                    <input type="hidden" name="selected_entries" value="{{ item }}">
-                {% endfor %}
+          <button type="button" class="btn-export btn-download" onclick="handleDownload()">
+            <i class="fas fa-download"></i> Download
+          </button>
 
-                <button type="button" class="btn-export btn-pdf" onclick="triggerExport('pdf')">Export PDF</button>
-                <button type="button" class="btn-export btn-xlsx" onclick="triggerExport('xlsx')">Export Excel</button>
-                <button type="button" class="btn-export btn-csv" onclick="triggerExport('csv')">Export CSV</button>
+          <button type="button" class="btn-export btn-print" onclick="window.print()">
+            <i class="fas fa-print"></i> Print
+          </button>
+
+          {% if is_librarian_or_admin %}
+            <form id="exportForm" method="POST" action="{% url 'export_file' %}" style="display: none;">
+              {% csrf_token %}
+              <input type="hidden" name="export_type" id="exportType" value="docx">
+              <input type="hidden" name="citation_style" id="exportStyleInput" value="apa">
+              <input type="hidden" name="college_name" id="exportCollegeInput" value="{{ college_name }}">
+              <div id="entriesInputs"></div>
             </form>
           {% endif %}
+        </div>
+      </div>
+
+      <!-- REFERENCING STYLE & HEADER BAR -->
+      <div class="style-controls">
+        <div class="control-group">
+          <label for="citationStyleSelect">Referencing Style:</label>
+          <select id="citationStyleSelect" class="style-select" onchange="updateCitationStyle()">
+            <option value="apa" selected>APA 7th Edition</option>
+            <option value="mla">MLA 9th Edition</option>
+            <option value="chicago">Chicago (Notes &amp; Bibliography)</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="collegeInput">College:</label>
+          <input type="text" id="collegeInput" class="header-input" value="{{ college_name }}" oninput="syncHeaders()">
+        </div>
       </div>
     </div>
 
-    <div class="report-container">
-        <!-- PAGE 1: BIBLIOGRAPHY VIEW -->
-        <div class="page-view active" id="page-biblio">
-            <div class="biblio-header">
-                COLLEGE OF {% if college_name %}
-                <!-- <h3>{{ college_name|upper }}</h3>{% endif %} -->
-                <p>Central Philippine University<br>Jaro, Iloilo City, Philippines</p>
-                <br>
-                <!-- {% if program_name %}<h3>{{ program_name|upper }}</h3>{% endif %} -->
-                {% if curriculum_ay or cmo_info %}
-                    <p>
-                        {% if curriculum_ay %}{{ curriculum_ay }}<br>{% endif %}
-                        {% if cmo_info %}{{ cmo_info }}{% endif %}
-                    </p>
-                {% endif %}
-                <h3>(BIBLIOGRAPHY)</h3>
-            </div>
+    <!-- VISIBLE MULTI-PAGE PREVIEW -->
+    <div class="report-container" id="reportContainer">
+      <div class="page-label-badge">Page 1 Preview — Bibliography</div>
 
-            {% for year, semesters in grouped_data.items %}
-                <div class="year-header">{{ year|upper }}</div>
-                {% for semester, courses in semesters.items %}
-                    <div class="semester-header">{{ semester }}</div>
-                    {% for course_name, group in courses.items %}
-                        <div class="course-header">{{ course_name }}</div>
-                        <div class="years-range">{{ group.year_range }}</div>
-                        <ul class="biblio-list">
-                            {% for entry in group.entries %}
-                            <li>
-                                {{ entry.author }} ({{ entry.year }}). <em>{{ entry.title }}</em>.
-                                {% if entry.edition %}({{ entry.edition }}).{% endif %}
-                                {% if entry.place_of_publication %}{{ entry.place_of_publication }}:{% endif %}
-                                {% if entry.publisher %}{{ entry.publisher }}.{% endif %}
-                                {% if entry.call_number %}{{ entry.call_number }}.{% endif %}
-                                {% if entry.copies %}{{ entry.copies }} {% if entry.copies == 1 %}copy{% else %}copies{% endif %}.{% endif %}
-                            </li>
-                            {% endfor %}
-                        </ul>
-                    {% endfor %}
+      <!-- PAGE 1: BIBLIOGRAPHY VIEW -->
+      <div class="page-view" id="page-biblio">
+        <div class="biblio-header">
+          <h3>COLLEGE OF <span class="live-college-name">{{ college_name|upper }}</span></h3>
+          <p>Central Philippine University<br>Jaro, Iloilo City, Philippines</p>
+          <br>
+          <h3>(BIBLIOGRAPHY)</h3>
+        </div>
+
+        {% for year, semesters in grouped_data.items %}
+          <div class="year-header">{{ year|upper }}</div>
+          {% for semester, courses in semesters.items %}
+            <div class="semester-header">{{ semester }}</div>
+            {% for course_name, group in courses.items %}
+              <div class="course-block" data-course="{{ course_name }}">
+                <div class="course-header">{{ course_name }}</div>
+                <div class="years-range">{{ group.year_range }}</div>
+                <ul class="biblio-list">
+                  {% for entry in group.entries %}
+                    <li class="biblio-entry-item"
+                        data-id="{{ entry.id }}"
+                        data-course="{{ course_name }}"
+                        data-author="{{ entry.author|default:'Unknown Author' }}"
+                        data-year="{{ entry.year|default:'n.d.' }}"
+                        data-title="{{ entry.title }}"
+                        data-edition="{{ entry.edition|default:'' }}"
+                        data-place="{{ entry.place_of_publication|default:'' }}"
+                        data-publisher="{{ entry.publisher|default:'' }}"
+                        data-call="{{ entry.call_number|default:'' }}">
+                      <span class="print-checkbox" aria-hidden="true">&#9744;</span>
+                      <span class="citation-text"></span>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endfor %}
+          {% endfor %}
+        {% empty %}
+          <p class="text-center">No records selected for bibliography.</p>
+        {% endfor %}
+      </div>
+
+      <div class="page-label-badge">Page 2 Preview — Summary Table</div>
+
+      <div class="page-view" id="page-summary">
+        <div class="summary-header text-center">
+          <h3>COLLEGE OF <span class="live-college-name">{{ college_name|upper }}</span></h3>
+          <p>Central Philippine University<br>Jaro, Iloilo City, Philippines</p>
+          <br>
+          <h3>(SUMMARY)</h3>
+          {% if not is_batch_mode and search_query %}
+            <p><strong>Search Query:</strong> "{{ search_query }}"</p>
+          {% endif %}
+        </div>
+
+        {% for year_level, semesters in summary_data.items %}
+          <table class="summary-table">
+            <thead>
+              <tr><th colspan="4" class="year-header">{{ year_level }}</th></tr>
+            </thead>
+            {% for semester, data in semesters.items %}
+              <tbody>
+                <tr>
+                  <td colspan="2" class="semester-header">{{ semester }}</td>
+                  <td colspan="2" class="recency-header">{{ data.year_range }}</td>
+                </tr>
+                <tr class="col-header">
+                  <th style="width: 20%;">Course Code</th>
+                  <th style="width: 60%;">Course Title</th>
+                  <th style="width: 10%;">T</th>
+                  <th style="width: 10%;">V</th>
+                </tr>
+                {% for course in data.courses %}
+                  <tr class="summary-course-row" data-course="{{ course.course_title }}">
+                    <td class="text-center"><strong>{{ course.course_code }}</strong></td>
+                    <td class="text-left">{{ course.course_title }}</td>
+                    <td class="text-center course-t-cell">{{ course.t_count }}</td>
+                    <td class="text-center course-v-cell">{{ course.v_count }}</td>
+                  </tr>
                 {% endfor %}
-            {% empty %}
-                <p class="text-center">No records selected for bibliography.</p>
+                <tr class="total-row">
+                  <td colspan="2" class="text-right">Total</td>
+                  <td class="text-center sem-t-cell">{{ data.sem_total_t }}</td>
+                  <td class="text-center sem-v-cell">{{ data.sem_total_v }}</td>
+                </tr>
+              </tbody>
             {% endfor %}
-        </div>
+          </table>
+        {% endfor %}
 
-        <!-- PAGE 2: SUMMARY VIEW -->
-        <div class="page-view" id="page-summary">
-            <div class="summary-header text-center">
-                COLLEGE OF {% if college_name %}
-                <!-- <h3>{{ college_name|upper }}</h3>{% endif %} -->
-                <p>Central Philippine University<br>
-                Jaro, Iloilo City, Philippines</p>
-                <br>
-                <!-- <h3>{{ program_name|upper }}</h3> -->
-                <!-- <p>{{ curriculum_ay }}</p> -->
-                <h3>(SUMMARY)</h3>
-                {% if not is_batch_mode and search_query %}
-                    <p><strong>Search Query:</strong> "{{ search_query }}"</p>
-                {% endif %}
-            </div>
-
-            {% for year_level, semesters in summary_data.items %}
-                <table class="summary-table">
-                    <thead>
-                        <tr>
-                            <th colspan="4" class="year-header">{{ year_level }}</th>
-                        </tr>
-                    </thead>
-                    {% for semester, data in semesters.items %}
-                        <tbody>
-                            <tr>
-                                <td colspan="2" class="semester-header">{{ semester }}</td>
-                                <td colspan="2" class="recency-header">{{ data.year_range }}</td>
-                            </tr>
-                            <tr class="col-header">
-                                <th style="width: 20%;">Course Code</th>
-                                <th style="width: 60%;">Course Title</th>
-                                <th style="width: 10%;">T</th>
-                                <th style="width: 10%;">V</th>
-                            </tr>
-                            {% for course in data.courses %}
-                                <tr>
-                                    <td class="text-center"><strong>{{ course.course_code }}</strong></td>
-                                    <td class="text-left">{{ course.course_title }}</td>
-                                    <td class="text-center">{{ course.t_count }}</td>
-                                    <td class="text-center">{{ course.v_count }}</td>
-                                </tr>
-                            {% endfor %}
-                            <tr class="total-row">
-                                <td colspan="2" class="text-right">Total</td>
-                                <td class="text-center">{{ data.sem_total_t }}</td>
-                                <td class="text-center">{{ data.sem_total_v }}</td>
-                            </tr>
-                        </tbody>
-                    {% endfor %}
-                </table>
-            {% endfor %}
-
-            <table class="summary-table">
-                <thead>
-                    <tr class="total-row">
-                        <th style="width: 80%;" class="text-right">GRAND TOTAL</th>
-                        <th style="width: 10%;" class="text-center">T = {{ grand_total_t }}</th>
-                        <th style="width: 10%;" class="text-center">V = {{ grand_total_v }}</th>
-                    </tr>
-                    <tr>
-                        <td colspan="3" class="text-center">
-                            <strong>Overall Publication Date Range:</strong> {{ overall_range }}
-                        </td>
-                    </tr>
-                </thead>
-            </table>
-        </div>
-
-        <div class="biblio-summ-btns">
-          <button id="btn-to-summary" class="nav-toggle-btn" onclick="switchPage('summary')">Summary</button>
-          <button id="btn-to-biblio" class="nav-toggle-btn hidden" onclick="switchPage('biblio')">Bibliography</button>
-        </div>
+        <table class="summary-table">
+          <thead>
+            <tr class="total-row">
+              <th style="width: 80%;" class="text-right">GRAND TOTAL</th>
+              <th style="width: 10%;" class="text-center" id="grandTotalT">T = {{ grand_total_t }}</th>
+              <th style="width: 10%;" class="text-center" id="grandTotalV">V = {{ grand_total_v }}</th>
+            </tr>
+            <tr>
+              <td colspan="3" class="text-center">
+                <strong>Overall Publication Date Range:</strong> {{ overall_range }}
+              </td>
+            </tr>
+          </thead>
+        </table>
+      </div>
     </div>
   </main>
-  
-  <!-- FOOTER -->
+
   <footer>
     © 2026 Henry Luce III Library, All Rights Reserved
   </footer>
 
-  <!-- SCRIPT -->
   <script>
-      let currentActivePage = 'biblio';
+    function formatCitation(item, style) {
+      const author = item.dataset.author;
+      const year = item.dataset.year;
+      const title = item.dataset.title;
+      const edition = item.dataset.edition ? `(${item.dataset.edition}). ` : "";
+      const place = item.dataset.place ? `${item.dataset.place}: ` : "";
+      const publisher = item.dataset.publisher ? `${item.dataset.publisher}. ` : "";
+      const callNum = item.dataset.call ? `[${item.dataset.call}]` : "";
 
-      function switchPage(targetPage) {
-          currentActivePage = targetPage;
-          
-          // Toggle active views
-          document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
-          document.getElementById('page-' + targetPage).classList.add('active');
-
-          // Toggle action buttons
-          const toSummaryBtn = document.getElementById('btn-to-summary');
-          const toBiblioBtn = document.getElementById('btn-to-biblio');
-
-          if (targetPage === 'biblio') {
-              toSummaryBtn.classList.remove('hidden');
-              toBiblioBtn.classList.add('hidden');
-          } else {
-              toSummaryBtn.classList.add('hidden');
-              toBiblioBtn.classList.remove('hidden');
-          }
-
-          // Scroll smoothly back to top on page switch
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (style === "mla") {
+        const edMla = item.dataset.edition ? `${item.dataset.edition}, ` : "";
+        const pubMla = item.dataset.publisher ? `${item.dataset.publisher}, ` : "";
+        return `${author}. <em>${title}</em>. ${edMla}${pubMla}${year}. ${callNum}`;
       }
 
-      function triggerExport(format) {
-          document.getElementById('exportType').value = format;
-          document.getElementById('targetPage').value = currentActivePage; 
-          document.getElementById('exportForm').submit();
+      if (style === "chicago") {
+        const pubChicago = item.dataset.publisher ? `${item.dataset.publisher}, ` : "";
+        return `${author}. <em>${title}</em>. ${edition}${place}${pubChicago}${year}. ${callNum}`;
       }
+
+      return `${author} (${year}). <em>${title}</em> ${edition}${publisher}${callNum}`;
+    }
+
+    function updateCitationStyle() {
+      const style = document.getElementById("citationStyleSelect").value;
+      const styleInput = document.getElementById("exportStyleInput");
+      if (styleInput) styleInput.value = style;
+
+      document.querySelectorAll(".biblio-entry-item").forEach(item => {
+        const textSpan = item.querySelector(".citation-text");
+        if (textSpan) {
+          textSpan.innerHTML = formatCitation(item, style);
+        }
+      });
+    }
+
+    function syncHeaders() {
+      const rawVal = document.getElementById("collegeInput").value;
+      const val = rawVal.toUpperCase();
+      document.querySelectorAll(".live-college-name").forEach(el => {
+        el.textContent = val;
+      });
+      const exportCollegeInput = document.getElementById("exportCollegeInput");
+      if (exportCollegeInput) exportCollegeInput.value = rawVal;
+    }
+
+    function handleDownload() {
+      const format = document.getElementById("downloadFormatSelect").value;
+      if (format === "pdf") {
+        downloadDirectPDF();
+      } else {
+        triggerDataExport(format);
+      }
+    }
+
+    function triggerDataExport(format) {
+      const items = document.querySelectorAll(".biblio-entry-item");
+      if (items.length === 0) {
+        alert("No entries available to export.");
+        return;
+      }
+
+      const form = document.getElementById("exportForm");
+      if (!form) {
+        alert("Server export is only available for authorized staff accounts.");
+        return;
+      }
+
+      const container = document.getElementById("entriesInputs");
+      container.innerHTML = "";
+      items.forEach(item => {
+        const input = document.createElement("input");
+        input.type = "hidden";
+        input.name = "selected_entries";
+        input.value = item.dataset.id;
+        container.appendChild(input);
+      });
+
+      document.getElementById("exportType").value = format;
+      form.submit();
+    }
+
+    async function downloadDirectPDF() {
+      const items = document.querySelectorAll(".biblio-entry-item");
+      if (items.length === 0) {
+        alert("No entries available to download.");
+        return;
+      }
+
+      const reportElement = document.getElementById("reportContainer");
+      const badges = document.querySelectorAll(".page-label-badge");
+      const pages = document.querySelectorAll(".page-view");
+
+      reportElement.classList.add("is-pdf-exporting");
+      badges.forEach(b => b.style.display = "none");
+      pages.forEach(p => {
+        p.style.boxShadow = "none";
+        p.style.minHeight = "auto";
+        p.style.padding = "0";
+        p.style.width = "100%";
+      });
+
+      const opt = {
+        margin: [0.55, 0.5, 0.55, 0.5],
+        filename: "Bibliography_Report.pdf",
+        image: { type: "jpeg", quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+        jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
+        pagebreak: {
+          mode: ["css", "legacy"],
+          after: "#page-biblio",
+          avoid: [".biblio-entry-item", ".summary-table tr"]
+        }
+      };
+
+      try {
+        await html2pdf().set(opt).from(reportElement).save();
+      } finally {
+        reportElement.classList.remove("is-pdf-exporting");
+        badges.forEach(b => b.style.display = "");
+        pages.forEach(p => {
+          p.style.boxShadow = "";
+          p.style.minHeight = "";
+          p.style.padding = "";
+          p.style.width = "";
+        });
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+      updateCitationStyle();
+    });
   </script>
 
 </body>
 </html>
+
+
+
+
+
+

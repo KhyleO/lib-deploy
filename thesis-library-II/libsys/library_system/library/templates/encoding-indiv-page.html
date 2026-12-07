@@ -791,7 +791,6 @@
       });
     });
 
-  
   </script>
     <div id="importFloatingModal" class="import-modal-backdrop" style="display: none;" role="dialog" aria-modal="true" aria-label="Import Bibliography Entries">
       <div class="import-modal-window">
@@ -809,6 +808,45 @@
         </div>
       </div>
     </div>
+
+
+  <script>
+    (function() {
+      // 1. Replace POST history state with clean GET URL so refreshing clears all form errors
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+
+      document.addEventListener("DOMContentLoaded", function() {
+        // 2. Clear sessionStorage when clicking any top navigation link
+        document.querySelectorAll("header nav a").forEach(function(link) {
+          link.addEventListener("click", function() {
+            sessionStorage.clear();
+          });
+        });
+
+        // 3. Make the "Clear" button also wipe error messages & reset inputs cleanly
+        const clearBtn = document.querySelector(".clear-btn[type='reset']");
+        const encodingForm = document.getElementById("encodingForm");
+        if (clearBtn && encodingForm) {
+          clearBtn.addEventListener("click", function(e) {
+            e.preventDefault();
+            encodingForm.querySelectorAll("input, select").forEach(function(field) {
+              if (field.type !== "hidden") {
+                field.value = "";
+              }
+            });
+            encodingForm.querySelectorAll(".error-text").forEach(function(err) {
+              err.remove();
+            });
+            const notif = document.getElementById("notif");
+            if (notif) notif.remove();
+          });
+        }
+      });
+    })();
+  </script>
+
 </body>
 </html>
 

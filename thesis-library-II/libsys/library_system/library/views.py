@@ -655,11 +655,32 @@ def encoding_page(request):
             message = "Entry successfully added"
             is_success = True
         else:
-            message = "Please make sure all necessary fields are properly filled."
+            error_reasons = []
+            for field_name, errors in form.errors.items():
+                label = field_name.replace("_", " ").title()
+                for err in errors:
+                    err_lower = err.lower()
+                    if "required" in err_lower:
+                        error_reasons.append(f"{label} is required")
+                    elif "unique" in err_lower or "already exists" in err_lower:
+                        error_reasons.append(f"{label} already exists")
+                    elif field_name == "year":
+                        error_reasons.append("Year must be a whole number (e.g., 2024)")
+                    elif field_name == "price":
+                        error_reasons.append("Price must be a valid decimal number (e.g., 1250.00)")
+                    elif field_name == "date_received":
+                        error_reasons.append("Date Received must be a valid date")
+                    elif "at most" in err_lower or "characters" in err_lower:
+                        error_reasons.append(f"{label}: {err}")
+                    else:
+                        error_reasons.append(f"{label}: {err}")
+
+            unique_reasons = list(dict.fromkeys(error_reasons))
+            message = "Unable to save entry: " + "; ".join(unique_reasons) + "."
     else:
         form = BibliographyEntryForm()
 
-    is_librarian_or_admin= request.user.groups.filter(name="Librarian").exists()
+    is_librarian_or_admin = request.user.groups.filter(name="Librarian").exists()
     return render(
         request,
         "encoding-indiv-page.html",
@@ -669,6 +690,7 @@ def encoding_page(request):
             "is_librarian_or_admin": is_librarian_or_admin,
         },
     )
+    
 
 
 def acquisition_search_page(request):
