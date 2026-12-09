@@ -13,19 +13,19 @@
 
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   <style>
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    body{
-      font-family:'Poppins', sans-serif;
-      background:#F7F7F7;
-      min-height:100vh;
-      display:flex;
-      flex-direction:column;
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #EEF1F6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #0b125f;
     }
 
     /* HEADER */
@@ -33,8 +33,9 @@
       background: #D19D1C;
       padding: 16px 40px;
       display: flex;
-      justify-content: space-between; /* logo left, nav center, spacer right */
+      justify-content: space-between;
       align-items: center;
+      gap: 15px;
     }
 
     .logo img {
@@ -44,9 +45,9 @@
     }
 
     nav {
-      flex: 1;                  /* stretch to fill middle space */
+      flex: 1;
       display: flex;
-      justify-content: center;  /* center the h2 horizontally */
+      justify-content: center;
       align-items: center;
     }
 
@@ -61,6 +62,95 @@
       width: 80px;
     }
 
+    /* MAIN CONTENT */
+    main {
+      flex: 1;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      padding: 28px 32px;
+      border-radius: 12px;
+      border-top: 4px solid #D19D1C;
+      box-shadow: 0 4px 14px rgba(11, 18, 95, 0.08);
+    }
+
+    .login-container h2 {
+      margin-bottom: 16px;
+      font-size: 1.4rem;
+      text-align: center;
+    }
+
+    .login-container form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      color: #0b125f;
+    }
+
+    .login-container input:focus {
+      outline: none;
+      border-color: #0b125f;
+    }
+
+    .login-container button {
+      background: #0b125f;
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-container button:hover {
+      background: #0e1a80;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(2, 6, 44, 0.2);
+    }
+
+    .error {
+      color: #b91c1c;
+      background: #fef2f2;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    main > p {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0b125f;
+      color: #fff;
+      text-align: center;
+      padding: 18px 15px;
+      font-size: 15px;
+    }
   </style>
 </head>
 
@@ -76,7 +166,6 @@
     </nav>
 
     <div class="header-spacer"></div>
-
   </header>
 
   <!-- MAIN CONTENT -->
@@ -85,9 +174,6 @@
       {% if user.is_authenticated %}
         <h2>Welcome back, {{ user.username }}!</h2>
         <p>You have successfully logged in. You may navigate above.</p>
-      {% else %}
-        <!-- <h2>Welcome to the Henry Luce III Library Bibliography App</h2> -->
-        
       {% endif %}
     </section>
 
@@ -105,16 +191,11 @@
     </div>
 
     <p>Login to proceed.</p>
-
   </main>
 
   <!-- FOOTER -->
   <footer>
     © 2026 Henry Luce III Library, All Rights Reserved
   </footer>
-  
 </body>
 </html>
-
-
-

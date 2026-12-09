@@ -12,33 +12,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-  
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   <style>
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    body{
-      font-family:'Poppins', sans-serif;
-      background:#F7F7F7;
-      min-height:100vh;
-      display:flex;
-      flex-direction:column;
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #EEF1F6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #0b125f;
     }
 
     /* HEADER */
-    header{
-      background:#D19D1C;
-      padding:16px 40px;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:15px;
+    header {
+      background: #D19D1C;
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
     }
 
     .logo img {
@@ -47,35 +46,35 @@
       margin: -15px 20px;
     }
 
-
-
-    nav{
-      display:flex;
-      gap:35px;
+    nav {
+      display: flex;
+      gap: 35px;
+      flex-wrap: wrap;
     }
 
-    nav a{
-      text-decoration:none;
-      color:#0b125f;
-      font-size:1rem;
-      font-weight:500;
-      transition:0.3s;
+    nav a {
+      text-decoration: none;
+      color: #0b125f;
+      font-size: 1rem;
+      font-weight: 500;
+      transition: 0.3s;
     }
 
-    nav a:hover{
-      opacity:0.7;
+    nav a:hover {
+      opacity: 0.7;
     }
 
-    .login-btn{
-      background:#0b125f;
-      color:#fff;
-      border:none;
-      padding:10px 22px;
-      border-radius:8px;
-      font-size:0.95rem;
-      font-weight:500;
-      cursor:pointer;
-      transition:0.3s;
+    .login-btn {
+      background: #0b125f;
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.3s;
     }
 
     .login-btn:hover {
@@ -84,6 +83,80 @@
       box-shadow: 0 4px 10px rgba(2, 6, 44, 0.2);
     }
 
+    /* SIDEBAR */
+    .sidebar {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      top: 0;
+      right: 0;
+      background: #ffffff;
+      box-shadow: -4px 0 16px rgba(11, 18, 95, 0.12);
+      overflow-x: hidden;
+      transition: 0.25s;
+      padding-top: 60px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar a {
+      padding: 12px 24px;
+      text-decoration: none;
+      color: #0b125f;
+      font-weight: 500;
+    }
+
+    .sidebar a:hover {
+      background: #EEF1F6;
+    }
+
+    .sidebar .closebtn {
+      position: absolute;
+      top: 14px;
+      right: 20px;
+      font-size: 28px;
+      cursor: pointer;
+      color: #0b125f;
+    }
+
+    /* MAIN CONTENT */
+    main {
+      flex: 1;
+      padding: 36px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    main section {
+      width: 100%;
+      max-width: 640px;
+      background: #ffffff;
+      padding: 28px 32px;
+      border-radius: 12px;
+      border-top: 4px solid #D19D1C;
+      box-shadow: 0 4px 14px rgba(11, 18, 95, 0.08);
+      text-align: center;
+    }
+
+    main section h2 {
+      margin-bottom: 8px;
+      font-size: 1.4rem;
+    }
+
+    main section p {
+      color: #475569;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0b125f;
+      color: #fff;
+      text-align: center;
+      padding: 18px 15px;
+      font-size: 15px;
+    }
   </style>
 </head>
 <body>
@@ -110,19 +183,15 @@
         {{ user.username }}
       </button>
     {% else %}
-    <button class="login-btn" onclick="window.location.href='{% url 'login' %}'">Login</button>    
+      <button class="login-btn" onclick="window.location.href='{% url 'login' %}'">Login</button>
     {% endif %}
-
   </header>
-
 
   <div id="sidebarMenu" class="sidebar">
     <span class="closebtn" onclick="closeSidebar()">&times;</span>
     <a href="{% url 'profile' %}">Profile</a>
     <a href="{% url 'logout' %}">Logout</a>
   </div>
-
-
 
   <!-- MAIN CONTENT -->
   <main>
@@ -134,8 +203,8 @@
         <h2>Welcome to the Henry Luce III Library Bibliography App</h2>
         <p>Click Login to proceed.</p>
       {% endif %}
-      </section>
-    </main>
+    </section>
+  </main>
 
   <!-- FOOTER -->
   <footer>
@@ -143,19 +212,14 @@
   </footer>
 
   <script>
-  function openSidebar() {
-    document.getElementById("sidebarMenu").style.width = "250px";
-  }
+    function openSidebar() {
+      document.getElementById("sidebarMenu").style.width = "250px";
+    }
 
-  function closeSidebar() {
-    document.getElementById("sidebarMenu").style.width = "0";
-  }
-</script>
+    function closeSidebar() {
+      document.getElementById("sidebarMenu").style.width = "0";
+    }
+  </script>
 
 </body>
 </html>
-
-
-
-
-
