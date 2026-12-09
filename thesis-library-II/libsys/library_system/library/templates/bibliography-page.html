@@ -22,6 +22,7 @@
       display: flex;
       flex-direction: column;
       color: #0b125f;
+      font-size: 14px;
     }
 
     main {
@@ -37,6 +38,8 @@
     .report-controls {
       width: 8.5in;
       max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
       background: #ffffff;
       padding: 16px 22px;
       box-shadow: 0 4px 14px rgba(11, 18, 95, 0.08);
@@ -69,7 +72,7 @@
       color: #0b125f;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 14px;
       transition: opacity 0.2s ease;
     }
 
@@ -82,7 +85,7 @@
       flex-wrap: wrap;
       padding-top: 10px;
       border-top: 1px solid #e2e8f0;
-      font-size: 0.8rem;
+      font-size: 13px;
     }
 
     .control-group {
@@ -94,6 +97,7 @@
     .control-group label {
       font-weight: 600;
       color: #0b125f;
+      font-size: 13px;
     }
 
     .style-select {
@@ -101,7 +105,7 @@
       border: 1.5px solid #cbd5e1;
       border-radius: 8px;
       font-family: 'Poppins', sans-serif;
-      font-size: 0.78rem;
+      font-size: 12px;
       color: #0b125f;
       background: #fff;
     }
@@ -120,7 +124,7 @@
       color: #fff;
       font-family: 'Poppins', sans-serif;
       font-weight: 600;
-      font-size: 0.78rem;
+      font-size: 12px;
       cursor: pointer;
       border-radius: 8px;
       transition: transform 0.15s ease, opacity 0.2s ease;
@@ -138,23 +142,30 @@
     .report-container {
       width: 8.5in;
       max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: 28px;
     }
 
     .page-label-badge {
-      font-size: 0.72rem;
+      width: 100%;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.9px;
       color: #64748b;
       margin-bottom: -20px;
     }
 
     .page-view {
+      position: relative;
       width: 8.5in;
       max-width: 100%;
+      margin-left: auto;
+      margin-right: auto;
       min-height: 11in;
       padding: 0.55in 0.5in;
       background: #ffffff;
@@ -163,10 +174,43 @@
       font-size: 11px;
     }
 
+    /* POSSIBLE PAGE BREAK INDICATOR (SCREEN PREVIEW ONLY) */
+    .page-break-marker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      color: #b45309;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      user-select: none;
+    }
+
+    .page-break-marker::before,
+    .page-break-marker::after {
+      content: "";
+      flex: 1;
+      border-top: 1.5px dashed #f59e0b;
+    }
+
     .biblio-header, .summary-header {
       text-align: center;
       font-weight: 600;
       margin-bottom: 14px;
+    }
+
+    .biblio-header h3,
+    .summary-header h3 {
+      font-size: 15px;
+      line-height: 19px;
+    }
+
+    .biblio-header p,
+    .summary-header p {
+      font-size: 12px;
+      line-height: 16px;
+      font-weight: 500;
     }
 
     .year-header {
@@ -174,17 +218,22 @@
       padding: 4px 12px;
       text-align: center;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 12px;
       color: #000;
       margin-top: 12px;
       break-after: avoid;
       page-break-after: avoid;
     }
 
+    .year-header:first-child {
+      margin-top: 0;
+    }
+
     .semester-header {
       background-color: #FFFF00;
       padding: 3px 8px;
       font-weight: 600;
+      font-size: 11px;
       color: #000;
       break-after: avoid;
       page-break-after: avoid;
@@ -194,6 +243,7 @@
       background-color: #00B0F0;
       padding: 3px 8px;
       font-weight: 600;
+      font-size: 11px;
       color: #000;
       break-after: avoid;
       page-break-after: avoid;
@@ -204,7 +254,7 @@
       padding: 2px 12px;
       text-align: center;
       font-weight: 600;
-      font-size: 0.85em;
+      font-size: 10px;
       color: #000;
       margin-bottom: 8px;
       break-after: avoid;
@@ -226,7 +276,7 @@
       gap: 8px;
       margin-bottom: 6px;
       font-size: 10px;
-      line-height: 1.45;
+      line-height: 14.5px;
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -235,7 +285,7 @@
       flex: 0 0 14px;
       width: 14px;
       font-size: 12px;
-      line-height: 1.35;
+      line-height: 14px;
       color: #000000;
       user-select: none;
     }
@@ -247,16 +297,17 @@
       word-break: break-word;
     }
 
-    /* SUMMARY TABLE */
+    /* SUMMARY TABLE — EXCEL-ALIGNED LAYOUT */
     .summary-table {
-      width: 85%;
-      max-width: 100%;
+      width: 92%;
+      max-width: 92%;
       margin-left: auto;
       margin-right: auto;
       border-collapse: collapse;
-      margin-top: 10px;
-      margin-bottom: 12px;
-      font-size: 8.5pt;
+      margin-top: 0;
+      margin-bottom: 0;
+      font-size: 10px;
+      line-height: 13px;
       table-layout: fixed;
     }
 
@@ -265,20 +316,82 @@
       page-break-inside: avoid;
     }
 
-    .summary-table th, .summary-table td {
+    .summary-table th,
+    .summary-table td {
       border: 1px solid #000000;
-      padding: 3px 6px;
+      padding: 2px 5px;
       vertical-align: middle;
       color: #000000;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
 
-    .summary-table .year-header { background-color: #92D050; font-size: 9.5pt; margin-top: 0; }
-    .summary-table .semester-header { background-color: #FFFF00; }
-    .summary-table .recency-header { background-color: #FFC000; text-align: center; font-size: 8pt; font-weight: 600; }
-    .summary-table .col-header th { background-color: #f2f2f2; text-align: center; font-weight: 600; }
-    .summary-table .total-row td, .summary-table .total-row th { background-color: #e9ecef; font-weight: 700; }
+    .summary-table .year-row th {
+      background-color: #92D050;
+      text-align: center;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 6px;
+      text-transform: uppercase;
+      margin-top: 0;
+    }
+
+    .summary-table .sem-banner td.sem-cell {
+      background-color: #FFFF00;
+      text-align: center;
+      font-weight: 600;
+      font-size: 10px;
+    }
+
+    .summary-table .sem-banner td.spacer-cell {
+      background-color: #FFFF00;
+    }
+
+    .summary-table .sem-banner td.recency-cell {
+      background-color: #FFC000;
+      text-align: center;
+      font-weight: 600;
+      font-size: 9px;
+      line-height: 11px;
+    }
+
+    .summary-table .col-header th {
+      background-color: #ffffff;
+      text-align: center;
+      font-weight: 600;
+      font-size: 10px;
+    }
+
+    .summary-table .col-header th.spacer-cell {
+      background-color: #ffffff;
+    }
+
+    .summary-table .summary-course-row td {
+      font-weight: 400;
+      font-size: 10px;
+    }
+
+    .summary-table .total-row td.total-label {
+      background-color: #ffffff;
+      border-left: none;
+      border-bottom: none;
+      text-align: right;
+      font-weight: 700;
+      font-size: 10px;
+      padding-right: 8px;
+    }
+
+    .summary-table .total-row td.total-val {
+      background-color: #e9ecef;
+      text-align: center;
+      font-weight: 700;
+      font-size: 10px;
+    }
+
+    .summary-grand-total-table th,
+    .summary-grand-total-table td {
+      font-size: 10px;
+    }
 
     .text-center { text-align: center; }
     .text-right { text-align: right; }
@@ -300,12 +413,16 @@
       min-width: 0;
     }
 
+    .is-pdf-exporting .page-break-marker {
+      display: none !important;
+    }
+
     footer {
       background: #0b125f;
       color: #fff;
       text-align: center;
       padding: 18px 15px;
-      font-size: 0.95rem;
+      font-size: 15px;
     }
 
     @page {
@@ -335,13 +452,17 @@
         padding: 0 !important;
       }
 
-      .report-controls, .page-label-badge, footer {
+      .report-controls,
+      .page-label-badge,
+      .page-break-marker,
+      footer {
         display: none !important;
       }
 
       .report-container {
         display: block !important;
         width: 100% !important;
+        margin: 0 auto !important;
       }
 
       .year-header,
@@ -362,6 +483,7 @@
         padding: 0 !important;
         min-height: auto !important;
         width: 100% !important;
+        margin: 0 auto !important;
         box-shadow: none !important;
         break-after: page;
         page-break-after: always;
@@ -442,51 +564,53 @@
       <!-- PAGE 1: BIBLIOGRAPHY VIEW -->
       <div class="page-view" id="page-biblio">
         <div class="biblio-header">
-          <h3>COLLEGE OF <span class="live-college-name">{{ request.user.get_full_name|default:college_name|upper }}</span></h3>
+          <h3><span class="live-college-name">{{ request.user.get_full_name|default:college_name|upper }}</span></h3>
           <p>Central Philippine University<br>Jaro, Iloilo City, Philippines</p>
           <br>
           <h3>(BIBLIOGRAPHY)</h3>
         </div>
 
-        {% for year, semesters in grouped_data.items %}
-          <div class="year-header raw-year-label">{{ year }}</div>
-          {% for semester, courses in semesters.items %}
-            <div class="semester-header raw-semester-label">{{ semester }}</div>
-            {% for course_name, group in courses.items %}
-              <div class="course-block" data-course="{{ course_name }}">
-                <div class="course-header raw-course-label" data-course-code="{{ group.course_code|default:'' }}">{{ course_name }}</div>
-                <div class="years-range">{{ group.year_range }}</div>
-                <ul class="biblio-list">
-                  {% for entry in group.entries %}
-                    <li class="biblio-entry-item"
-                        data-id="{{ entry.id }}"
-                        data-index="{{ forloop.counter }}"
-                        data-course="{{ course_name }}"
-                        data-author="{{ entry.author|default:'Unknown Author' }}"
-                        data-year="{{ entry.year|default:'n.d.' }}"
-                        data-title="{{ entry.title }}"
-                        data-edition="{{ entry.edition|default:'' }}"
-                        data-place="{{ entry.place_of_publication|default:'' }}"
-                        data-publisher="{{ entry.publisher|default:'' }}"
-                        data-call="{{ entry.call_number|default:'' }}">
-                      <span class="print-checkbox" aria-hidden="true">&#9744;</span>
-                      <span class="citation-text"></span>
-                    </li>
-                  {% endfor %}
-                </ul>
-              </div>
+        <div id="biblioContentBody">
+          {% for year, semesters in grouped_data.items %}
+            <div class="year-header raw-year-label">{{ year }}</div>
+            {% for semester, courses in semesters.items %}
+              <div class="semester-header raw-semester-label">{{ semester }}</div>
+              {% for course_name, group in courses.items %}
+                <div class="course-block" data-course="{{ course_name }}">
+                  <div class="course-header raw-course-label" data-course-code="{{ group.course_code|default:'' }}">{{ course_name }}</div>
+                  <div class="years-range">{{ group.year_range }}</div>
+                  <ul class="biblio-list">
+                    {% for entry in group.entries %}
+                      <li class="biblio-entry-item"
+                          data-id="{{ entry.id }}"
+                          data-index="{{ forloop.counter }}"
+                          data-course="{{ course_name }}"
+                          data-author="{{ entry.author|default:'Unknown Author' }}"
+                          data-year="{{ entry.year|default:'n.d.' }}"
+                          data-title="{{ entry.title }}"
+                          data-edition="{{ entry.edition|default:'' }}"
+                          data-place="{{ entry.place_of_publication|default:'' }}"
+                          data-publisher="{{ entry.publisher|default:'' }}"
+                          data-call="{{ entry.call_number|default:'' }}">
+                        <span class="print-checkbox" aria-hidden="true">&#9744;</span>
+                        <span class="citation-text"></span>
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              {% endfor %}
             {% endfor %}
+          {% empty %}
+            <p class="text-center">No records selected for bibliography.</p>
           {% endfor %}
-        {% empty %}
-          <p class="text-center">No records selected for bibliography.</p>
-        {% endfor %}
+        </div>
       </div>
 
       <div class="page-label-badge">Page 2 Preview — Summary Table</div>
 
       <div class="page-view" id="page-summary">
         <div class="summary-header text-center">
-          <h3>COLLEGE OF <span class="live-college-name">{{ request.user.get_full_name|default:college_name|upper }}</span></h3>
+          <h3><span class="live-college-name">{{ request.user.get_full_name|default:college_name|upper }}</span></h3>
           <p>Central Philippine University<br>Jaro, Iloilo City, Philippines</p>
           <br>
           <h3>(SUMMARY)</h3>
@@ -497,50 +621,72 @@
 
         {% for year_level, semesters in summary_data.items %}
           <table class="summary-table">
+            <colgroup>
+              <col style="width: 14%;">
+              <col style="width: 56%;">
+              <col style="width: 10%;">
+              <col style="width: 10%;">
+              <col style="width: 10%;">
+            </colgroup>
             <thead>
-              <tr><th colspan="4" class="year-header raw-year-label">{{ year_level }}</th></tr>
+              <tr class="year-row">
+                <th colspan="5" class="raw-year-label">{{ year_level }}</th>
+              </tr>
             </thead>
             {% for semester, data in semesters.items %}
               <tbody>
-                <tr>
-                  <td colspan="2" class="semester-header raw-semester-label">{{ semester }}</td>
-                  <td colspan="2" class="recency-header">{{ data.year_range }}</td>
+                <tr class="sem-banner">
+                  <td colspan="2" class="sem-cell raw-semester-label">{{ semester }}</td>
+                  <td class="spacer-cell"></td>
+                  <td colspan="2" class="recency-cell">
+                    {% if data.year_range %}
+                      {{ data.year_range }}<br>(5 years recency)
+                    {% endif %}
+                  </td>
                 </tr>
                 <tr class="col-header">
-                  <th style="width: 20%;">Course Code</th>
-                  <th style="width: 60%;">Course Title</th>
-                  <th style="width: 10%;">T</th>
-                  <th style="width: 10%;">V</th>
+                  <th>Course Code</th>
+                  <th>Course Title</th>
+                  <th class="spacer-cell"></th>
+                  <th>T</th>
+                  <th>V</th>
                 </tr>
                 {% for course in data.courses %}
                   <tr class="summary-course-row"
                       data-course-code="{{ course.course_code }}"
                       data-course-title="{{ course.course_title }}">
-                    <td class="text-center"><strong>{{ course.course_code }}</strong></td>
+                    <td class="text-left">{{ course.course_code }}</td>
                     <td class="text-left">{{ course.course_title }}</td>
+                    <td class="spacer-cell"></td>
                     <td class="text-center course-t-cell">{{ course.t_count }}</td>
                     <td class="text-center course-v-cell">{{ course.v_count }}</td>
                   </tr>
                 {% endfor %}
                 <tr class="total-row">
-                  <td colspan="2" class="text-right">Total</td>
-                  <td class="text-center sem-t-cell">{{ data.sem_total_t }}</td>
-                  <td class="text-center sem-v-cell">{{ data.sem_total_v }}</td>
+                  <td colspan="3" class="total-label">Total</td>
+                  <td class="total-val sem-t-cell">{{ data.sem_total_t }}</td>
+                  <td class="total-val sem-v-cell">{{ data.sem_total_v }}</td>
                 </tr>
               </tbody>
             {% endfor %}
           </table>
         {% endfor %}
 
-        <table class="summary-table">
+        <table class="summary-table summary-grand-total-table" style="margin-top: 10px;">
+          <colgroup>
+            <col style="width: 70%;">
+            <col style="width: 10%;">
+            <col style="width: 10%;">
+            <col style="width: 10%;">
+          </colgroup>
           <thead>
             <tr class="total-row">
-              <th style="width: 80%;" class="text-right">GRAND TOTAL</th>
-              <th style="width: 10%;" class="text-center" id="grandTotalT">T = {{ grand_total_t }}</th>
-              <th style="width: 10%;" class="text-center" id="grandTotalV">V = {{ grand_total_v }}</th>
+              <th colspan="2" class="text-right" style="background: #e9ecef;">GRAND TOTAL</th>
+              <th class="text-center" style="background: #e9ecef;" id="grandTotalT">T = {{ grand_total_t }}</th>
+              <th class="text-center" style="background: #e9ecef;" id="grandTotalV">V = {{ grand_total_v }}</th>
             </tr>
             <tr>
-              <td colspan="3" class="text-center">
+              <td colspan="4" class="text-center">
                 <strong>Overall Publication Date Range:</strong> {{ overall_range }}
               </td>
             </tr>
@@ -555,42 +701,185 @@
   </footer>
 
   <script>
+    const PAGE_BREAK_HEIGHT_PX = 980;
+    const PAGE_BREAK_OFFSET_PX = 0;
+
     const WORD_YEAR_MAP = {
+      // First Year
       "1": "First Year",
       "1st": "First Year",
+      "1st yr": "First Year",
+      "1st Yr": "First Year",
       "1st year": "First Year",
+      "1st Year": "First Year",
       "first": "First Year",
+      "First": "First Year",
+      "first yr": "First Year",
+      "First Yr": "First Year",
       "first year": "First Year",
+      "First Year": "First Year",
+      "fisrt": "First Year",
+      "Fisrt": "First Year",
+      "fisrt year": "First Year",
+      "Fisrt Year": "First Year",
+      "firt": "First Year",
+      "Firt": "First Year",
+      "firt year": "First Year",
+      "Firt Year": "First Year",
+      "frst": "First Year",
+      "Frst": "First Year",
+      "frst year": "First Year",
+      "Frst Year": "First Year",
+      "y1": "First Year",
+      "Y1": "First Year",
       "yr 1": "First Year",
+      "Yr 1": "First Year",
+      "yr. 1": "First Year",
+      "Yr. 1": "First Year",
+      "yr1": "First Year",
+      "Yr1": "First Year",
       "year 1": "First Year",
+      "Year 1": "First Year",
+      "year1": "First Year",
+      "Year1": "First Year",
+      "i": "First Year",
+      "I": "First Year",
+      "level 1": "First Year",
+      "Level 1": "First Year",
+
+      // Second Year
       "2": "Second Year",
       "2nd": "Second Year",
+      "2nd yr": "Second Year",
+      "2nd Yr": "Second Year",
       "2nd year": "Second Year",
+      "2nd Year": "Second Year",
       "second": "Second Year",
+      "Second": "Second Year",
+      "second yr": "Second Year",
+      "Second Yr": "Second Year",
       "second year": "Second Year",
+      "Second Year": "Second Year",
+      "secod": "Second Year",
+      "Secod": "Second Year",
+      "secnd": "Second Year",
+      "Secnd": "Second Year",
+      "y2": "Second Year",
+      "Y2": "Second Year",
       "yr 2": "Second Year",
+      "Yr 2": "Second Year",
+      "yr. 2": "Second Year",
+      "Yr. 2": "Second Year",
+      "yr2": "Second Year",
+      "Yr2": "Second Year",
       "year 2": "Second Year",
+      "Year 2": "Second Year",
+      "year2": "Second Year",
+      "Year2": "Second Year",
+      "ii": "Second Year",
+      "II": "Second Year",
+      "level 2": "Second Year",
+      "Level 2": "Second Year",
+
+      // Third Year
       "3": "Third Year",
       "3rd": "Third Year",
+      "3rd yr": "Third Year",
+      "3rd Yr": "Third Year",
       "3rd year": "Third Year",
+      "3rd Year": "Third Year",
       "third": "Third Year",
+      "Third": "Third Year",
+      "third yr": "Third Year",
+      "Third Yr": "Third Year",
       "third year": "Third Year",
+      "Third Year": "Third Year",
+      "thrid": "Third Year",
+      "Thrid": "Third Year",
+      "thrd": "Third Year",
+      "Thrd": "Third Year",
+      "y3": "Third Year",
+      "Y3": "Third Year",
       "yr 3": "Third Year",
+      "Yr 3": "Third Year",
+      "yr. 3": "Third Year",
+      "Yr. 3": "Third Year",
+      "yr3": "Third Year",
+      "Yr3": "Third Year",
       "year 3": "Third Year",
+      "Year 3": "Third Year",
+      "year3": "Third Year",
+      "Year3": "Third Year",
+      "iii": "Third Year",
+      "III": "Third Year",
+      "level 3": "Third Year",
+      "Level 3": "Third Year",
+
+      // Fourth Year
       "4": "Fourth Year",
       "4th": "Fourth Year",
+      "4th yr": "Fourth Year",
+      "4th Yr": "Fourth Year",
       "4th year": "Fourth Year",
+      "4th Year": "Fourth Year",
       "fourth": "Fourth Year",
+      "Fourth": "Fourth Year",
+      "fourth yr": "Fourth Year",
+      "Fourth Yr": "Fourth Year",
       "fourth year": "Fourth Year",
+      "Fourth Year": "Fourth Year",
+      "fouth": "Fourth Year",
+      "Fouth": "Fourth Year",
+      "forth": "Fourth Year",
+      "Forth": "Fourth Year",
+      "y4": "Fourth Year",
+      "Y4": "Fourth Year",
       "yr 4": "Fourth Year",
+      "Yr 4": "Fourth Year",
+      "yr. 4": "Fourth Year",
+      "Yr. 4": "Fourth Year",
+      "yr4": "Fourth Year",
+      "Yr4": "Fourth Year",
       "year 4": "Fourth Year",
+      "Year 4": "Fourth Year",
+      "year4": "Fourth Year",
+      "Year4": "Fourth Year",
+      "iv": "Fourth Year",
+      "IV": "Fourth Year",
+      "level 4": "Fourth Year",
+      "Level 4": "Fourth Year",
+
+      // Fifth Year
       "5": "Fifth Year",
       "5th": "Fifth Year",
+      "5th yr": "Fifth Year",
+      "5th Yr": "Fifth Year",
       "5th year": "Fifth Year",
+      "5th Year": "Fifth Year",
       "fifth": "Fifth Year",
+      "Fifth": "Fifth Year",
+      "fifth yr": "Fifth Year",
+      "Fifth Yr": "Fifth Year",
       "fifth year": "Fifth Year",
+      "Fifth Year": "Fifth Year",
+      "fith": "Fifth Year",
+      "Fith": "Fifth Year",
+      "y5": "Fifth Year",
+      "Y5": "Fifth Year",
       "yr 5": "Fifth Year",
-      "year 5": "Fifth Year"
+      "Yr 5": "Fifth Year",
+      "yr. 5": "Fifth Year",
+      "Yr. 5": "Fifth Year",
+      "yr5": "Fifth Year",
+      "Yr5": "Fifth Year",
+      "year 5": "Fifth Year",
+      "Year 5": "Fifth Year",
+      "year5": "Fifth Year",
+      "Year5": "Fifth Year",
+      "v": "Fifth Year",
+      "V": "Fifth Year",
+      "level 5": "Fifth Year",
+      "Level 5": "Fifth Year"
     };
 
     function parseYearToWords(rawText) {
@@ -667,6 +956,70 @@
       normalizeCourseHeaders();
     }
 
+    function groupSummaryByYearAndSemester() {
+      const pageSummary = document.getElementById("page-summary");
+      if (!pageSummary) return;
+
+      const tables = Array.from(
+        pageSummary.querySelectorAll("table.summary-table:not(.summary-grand-total-table)")
+      );
+      const seenBuckets = new Map();
+
+      tables.forEach(table => {
+        const yearEl = table.querySelector(".year-row .raw-year-label");
+        const yearKey = (yearEl ? yearEl.textContent : "").trim().toLowerCase();
+
+        const tbodies = Array.from(table.tBodies);
+        tbodies.forEach(tbody => {
+          const semEl = tbody.querySelector(".sem-banner .raw-semester-label");
+          const semKey = (semEl ? semEl.textContent : "").trim().toLowerCase();
+          const bucketKey = `${yearKey}||${semKey}`;
+
+          const courseRows = Array.from(tbody.querySelectorAll("tr.summary-course-row"));
+          const totalRow = tbody.querySelector("tr.total-row");
+          const semTCell = totalRow ? totalRow.querySelector(".sem-t-cell") : null;
+          const semVCell = totalRow ? totalRow.querySelector(".sem-v-cell") : null;
+
+          if (!seenBuckets.has(bucketKey)) {
+            seenBuckets.set(bucketKey, {
+              tbody,
+              semTCell,
+              semVCell,
+              totalT: 0,
+              totalV: 0
+            });
+          }
+
+          const target = seenBuckets.get(bucketKey);
+
+          courseRows.forEach(row => {
+            const tVal = parseInt((row.querySelector(".course-t-cell")?.textContent || "0").trim(), 10) || 0;
+            const vVal = parseInt((row.querySelector(".course-v-cell")?.textContent || "0").trim(), 10) || 0;
+            target.totalT += tVal;
+            target.totalV += vVal;
+
+            if (tbody !== target.tbody && target.totalRow) {
+              target.tbody.insertBefore(row, target.totalRow);
+            } else if (tbody !== target.tbody && target.semTCell) {
+              const anchorRow = target.semTCell.closest("tr");
+              target.tbody.insertBefore(row, anchorRow);
+            }
+          });
+
+          if (target.semTCell) target.semTCell.textContent = String(target.totalT);
+          if (target.semVCell) target.semVCell.textContent = String(target.totalV);
+
+          if (tbody !== target.tbody) {
+            tbody.remove();
+          }
+        });
+
+        if (!table.querySelector("tr.summary-course-row")) {
+          table.remove();
+        }
+      });
+    }
+
     function formatCitation(item, style) {
       const idx = item.dataset.index || "1";
       const author = item.dataset.author;
@@ -711,6 +1064,36 @@
       return `${author} (${year}). <em>${title}</em> ${edition}${publisher}${callNum}`;
     }
 
+    function renderPageBreakIndicators() {
+      const pageBiblio = document.getElementById("page-biblio");
+      const contentBody = document.getElementById("biblioContentBody");
+      if (!pageBiblio || !contentBody) return;
+
+      contentBody.querySelectorAll(".page-break-marker").forEach(el => el.remove());
+
+      const pageRect = pageBiblio.getBoundingClientRect();
+      if (!pageRect.height) return;
+
+      let nextBreakThreshold = PAGE_BREAK_HEIGHT_PX + PAGE_BREAK_OFFSET_PX;
+      let pageCounter = 2;
+
+      const items = Array.from(contentBody.querySelectorAll(".biblio-entry-item"));
+      items.forEach(item => {
+        const itemRect = item.getBoundingClientRect();
+        const relativeBottom = itemRect.bottom - pageRect.top;
+
+        if (relativeBottom >= nextBreakThreshold) {
+          const marker = document.createElement("div");
+          marker.className = "page-break-marker";
+          marker.textContent = `Possible Page Break — Page ${pageCounter}`;
+          item.insertAdjacentElement("afterend", marker);
+
+          pageCounter += 1;
+          nextBreakThreshold = relativeBottom + PAGE_BREAK_HEIGHT_PX;
+        }
+      });
+    }
+
     function updateCitationStyle() {
       const style = document.getElementById("citationStyleSelect").value;
       const styleInput = document.getElementById("exportStyleInput");
@@ -722,6 +1105,8 @@
           textSpan.innerHTML = formatCitation(item, style);
         }
       });
+
+      requestAnimationFrame(renderPageBreakIndicators);
     }
 
     function handleDownload() {
@@ -744,6 +1129,12 @@
       if (!form) {
         alert("Server export is only available for authorized staff accounts.");
         return;
+      }
+
+      const styleSelect = document.getElementById("citationStyleSelect");
+      const styleInput = document.getElementById("exportStyleInput");
+      if (styleSelect && styleInput) {
+        styleInput.value = styleSelect.value;
       }
 
       const container = document.getElementById("entriesInputs");
@@ -778,6 +1169,7 @@
         p.style.minHeight = "auto";
         p.style.padding = "0";
         p.style.width = "100%";
+        p.style.margin = "0 auto";
       });
 
       const opt = {
@@ -803,21 +1195,67 @@
           p.style.minHeight = "";
           p.style.padding = "";
           p.style.width = "";
+          p.style.margin = "";
         });
       }
     }
 
+    function refreshPageSession() {
+      // Clear any report-specific session/local storage keys if used
+      try {
+        Object.keys(sessionStorage).forEach(key => {
+          if (key.startsWith("biblio_") || key.startsWith("report_")) {
+            sessionStorage.removeItem(key);
+          }
+        });
+      } catch (e) {
+        // Ignore storage access errors in restricted contexts
+      }
+
+      // Reset visible controls on this page before leaving
+      const styleSelect = document.getElementById("citationStyleSelect");
+      if (styleSelect) styleSelect.value = "apa";
+
+      const formatSelect = document.getElementById("downloadFormatSelect");
+      if (formatSelect) formatSelect.value = "pdf";
+
+      const entriesInputs = document.getElementById("entriesInputs");
+      if (entriesInputs) entriesInputs.innerHTML = "";
+    }
+
+    function handleReturnClick(event, anchorEl) {
+      event.preventDefault();
+      refreshPageSession();
+
+      const targetUrl = new URL(anchorEl.href, window.location.origin);
+      targetUrl.searchParams.set("_refresh", Date.now().toString());
+      window.location.replace(targetUrl.toString());
+    }
+
     document.addEventListener("DOMContentLoaded", function() {
+      const backBtn = document.querySelector(".back-btn");
+      if (backBtn) {
+        backBtn.addEventListener("click", function(e) {
+          handleReturnClick(e, this);
+        });
+      }
+
       normalizeLabels();
+      groupSummaryByYearAndSemester();
       updateCitationStyle();
+    });
+
+    window.addEventListener("pageshow", function(event) {
+      if (event.persisted) {
+        normalizeLabels();
+        groupSummaryByYearAndSemester();
+        updateCitationStyle();
+      }
     });
   </script>
 
 </body>
 </html>
-
-
-
 
 
 
