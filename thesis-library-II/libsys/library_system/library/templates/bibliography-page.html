@@ -96,7 +96,7 @@
       color: #0b125f;
     }
 
-    .style-select, .header-input {
+    .style-select {
       padding: 6px 10px;
       border: 1.5px solid #cbd5e1;
       border-radius: 8px;
@@ -106,7 +106,7 @@
       background: #fff;
     }
 
-    .style-select:focus, .header-input:focus {
+    .style-select:focus {
       outline: none;
       border-color: #0b125f;
     }
@@ -284,8 +284,6 @@
     .text-right { text-align: right; }
     .text-left { text-align: left; }
 
-    /* PDF export helper overrides to prevent flex/canvas slicing overlap */
-    /* Keep flex column alignment during PDF export so wrapped lines don't slide under ☐ */
     .is-pdf-exporting .biblio-list li {
       display: flex;
       align-items: flex-start;
@@ -320,7 +318,6 @@
       margin: 0.5in 0.5in;
     }
 
-    /* EXACT ON-SCREEN PDF PRINT RENDERING WITH PROPER PAGE MARGINS */
     @media print {
       #page-summary {
         page: summary;
@@ -377,7 +374,7 @@
     }
   </style>
 </head>
-<body>
+<body data-department-name="{{ request.user.get_full_name|default:college_name }}">
 
   <main>
     <!-- REPORT CONTROLS & STYLE SELECTOR -->
@@ -414,14 +411,14 @@
               {% csrf_token %}
               <input type="hidden" name="export_type" id="exportType" value="docx">
               <input type="hidden" name="citation_style" id="exportStyleInput" value="apa">
-              <input type="hidden" name="college_name" id="exportCollegeInput" value="{{ college_name }}">
+              <input type="hidden" name="college_name" id="exportCollegeInput" value="{{ request.user.get_full_name|default:college_name }}">
               <div id="entriesInputs"></div>
             </form>
           {% endif %}
         </div>
       </div>
 
-      <!-- REFERENCING STYLE & HEADER BAR -->
+      <!-- REFERENCING STYLE BAR -->
       <div class="style-controls">
         <div class="control-group">
           <label for="citationStyleSelect">Referencing Style:</label>
@@ -429,12 +426,11 @@
             <option value="apa" selected>APA 7th Edition</option>
             <option value="mla">MLA 9th Edition</option>
             <option value="chicago">Chicago (Notes &amp; Bibliography)</option>
+            <option value="harvard">Harvard</option>
+            <option value="ieee">IEEE</option>
+            <option value="acm">ACM</option>
+            <option value="ama">AMA 11th Edition</option>
           </select>
-        </div>
-
-        <div class="control-group">
-          <label for="collegeInput">College:</label>
-          <input type="text" id="collegeInput" class="header-input" value="{{ college_name }}" oninput="syncHeaders()">
         </div>
       </div>
     </div>
@@ -446,24 +442,25 @@
       <!-- PAGE 1: BIBLIOGRAPHY VIEW -->
       <div class="page-view" id="page-biblio">
         <div class="biblio-header">
-          <h3>COLLEGE OF <span class="live-college-name">{{ college_name|upper }}</span></h3>
+          <h3>COLLEGE OF <span class="live-college-name">{{ request.user.get_full_name|default:college_name|upper }}</span></h3>
           <p>Central Philippine University<br>Jaro, Iloilo City, Philippines</p>
           <br>
           <h3>(BIBLIOGRAPHY)</h3>
         </div>
 
         {% for year, semesters in grouped_data.items %}
-          <div class="year-header">{{ year|upper }}</div>
+          <div class="year-header raw-year-label">{{ year }}</div>
           {% for semester, courses in semesters.items %}
-            <div class="semester-header">{{ semester }}</div>
+            <div class="semester-header raw-semester-label">{{ semester }}</div>
             {% for course_name, group in courses.items %}
               <div class="course-block" data-course="{{ course_name }}">
-                <div class="course-header">{{ course_name }}</div>
+                <div class="course-header raw-course-label" data-course-code="{{ group.course_code|default:'' }}">{{ course_name }}</div>
                 <div class="years-range">{{ group.year_range }}</div>
                 <ul class="biblio-list">
                   {% for entry in group.entries %}
                     <li class="biblio-entry-item"
                         data-id="{{ entry.id }}"
+                        data-index="{{ forloop.counter }}"
                         data-course="{{ course_name }}"
                         data-author="{{ entry.author|default:'Unknown Author' }}"
                         data-year="{{ entry.year|default:'n.d.' }}"
@@ -489,7 +486,7 @@
 
       <div class="page-view" id="page-summary">
         <div class="summary-header text-center">
-          <h3>COLLEGE OF <span class="live-college-name">{{ college_name|upper }}</span></h3>
+          <h3>COLLEGE OF <span class="live-college-name">{{ request.user.get_full_name|default:college_name|upper }}</span></h3>
           <p>Central Philippine University<br>Jaro, Iloilo City, Philippines</p>
           <br>
           <h3>(SUMMARY)</h3>
@@ -501,12 +498,12 @@
         {% for year_level, semesters in summary_data.items %}
           <table class="summary-table">
             <thead>
-              <tr><th colspan="4" class="year-header">{{ year_level }}</th></tr>
+              <tr><th colspan="4" class="year-header raw-year-label">{{ year_level }}</th></tr>
             </thead>
             {% for semester, data in semesters.items %}
               <tbody>
                 <tr>
-                  <td colspan="2" class="semester-header">{{ semester }}</td>
+                  <td colspan="2" class="semester-header raw-semester-label">{{ semester }}</td>
                   <td colspan="2" class="recency-header">{{ data.year_range }}</td>
                 </tr>
                 <tr class="col-header">
@@ -516,7 +513,9 @@
                   <th style="width: 10%;">V</th>
                 </tr>
                 {% for course in data.courses %}
-                  <tr class="summary-course-row" data-course="{{ course.course_title }}">
+                  <tr class="summary-course-row"
+                      data-course-code="{{ course.course_code }}"
+                      data-course-title="{{ course.course_title }}">
                     <td class="text-center"><strong>{{ course.course_code }}</strong></td>
                     <td class="text-left">{{ course.course_title }}</td>
                     <td class="text-center course-t-cell">{{ course.t_count }}</td>
@@ -556,7 +555,120 @@
   </footer>
 
   <script>
+    const WORD_YEAR_MAP = {
+      "1": "First Year",
+      "1st": "First Year",
+      "1st year": "First Year",
+      "first": "First Year",
+      "first year": "First Year",
+      "yr 1": "First Year",
+      "year 1": "First Year",
+      "2": "Second Year",
+      "2nd": "Second Year",
+      "2nd year": "Second Year",
+      "second": "Second Year",
+      "second year": "Second Year",
+      "yr 2": "Second Year",
+      "year 2": "Second Year",
+      "3": "Third Year",
+      "3rd": "Third Year",
+      "3rd year": "Third Year",
+      "third": "Third Year",
+      "third year": "Third Year",
+      "yr 3": "Third Year",
+      "year 3": "Third Year",
+      "4": "Fourth Year",
+      "4th": "Fourth Year",
+      "4th year": "Fourth Year",
+      "fourth": "Fourth Year",
+      "fourth year": "Fourth Year",
+      "yr 4": "Fourth Year",
+      "year 4": "Fourth Year",
+      "5": "Fifth Year",
+      "5th": "Fifth Year",
+      "5th year": "Fifth Year",
+      "fifth": "Fifth Year",
+      "fifth year": "Fifth Year",
+      "yr 5": "Fifth Year",
+      "year 5": "Fifth Year"
+    };
+
+    function parseYearToWords(rawText) {
+      const cleaned = (rawText || "").trim().toLowerCase().replace(/\s+/g, " ");
+      if (WORD_YEAR_MAP[cleaned]) return WORD_YEAR_MAP[cleaned];
+
+      const ordinalMatch = cleaned.match(/\b(1|2|3|4|5)(st|nd|rd|th)?\b/);
+      if (ordinalMatch) {
+        return WORD_YEAR_MAP[ordinalMatch[1]] || rawText.trim();
+      }
+
+      const wordMatch = cleaned.match(/\b(first|second|third|fourth|fifth)\b/);
+      if (wordMatch) {
+        return `${wordMatch[1][0].toUpperCase()}${wordMatch[1].slice(1)} Year`;
+      }
+
+      return rawText.trim();
+    }
+
+    function parseSemesterLabel(rawText) {
+      const cleaned = (rawText || "").trim().toLowerCase().replace(/\s+/g, " ");
+      if (
+        cleaned.startsWith("1") ||
+        cleaned.includes("first") ||
+        cleaned.includes("1st")
+      ) {
+        return "First Semester";
+      }
+      if (
+        cleaned.startsWith("2") ||
+        cleaned.includes("second") ||
+        cleaned.includes("2nd")
+      ) {
+        return "Second Semester";
+      }
+      return rawText.trim();
+    }
+
+    function normalizeCourseHeaders() {
+      const codeByTitle = {};
+      document.querySelectorAll(".summary-course-row").forEach(row => {
+        const code = (row.dataset.courseCode || "").trim();
+        const title = (row.dataset.courseTitle || "").trim();
+        if (code && title) {
+          codeByTitle[title.toLowerCase()] = code;
+        }
+      });
+
+      document.querySelectorAll(".raw-course-label").forEach(el => {
+        const rawText = (el.textContent || "").trim();
+        const explicitCode = (el.dataset.courseCode || "").trim();
+
+        if (explicitCode && !rawText.toUpperCase().startsWith(explicitCode.toUpperCase())) {
+          el.textContent = `${explicitCode} — ${rawText}`;
+          return;
+        }
+
+        const matchedCode = codeByTitle[rawText.toLowerCase()];
+        if (matchedCode && !rawText.toUpperCase().startsWith(matchedCode.toUpperCase())) {
+          el.textContent = `${matchedCode} — ${rawText}`;
+        }
+      });
+    }
+
+    function normalizeLabels() {
+      document.querySelectorAll(".raw-year-label").forEach(el => {
+        el.textContent = parseYearToWords(el.textContent);
+      });
+
+      document.querySelectorAll(".raw-semester-label").forEach(el => {
+        el.textContent = parseSemesterLabel(el.textContent);
+      });
+
+      normalizeCourseHeaders();
+    }
+
     function formatCitation(item, style) {
+      const idx = item.dataset.index || "1";
       const author = item.dataset.author;
       const year = item.dataset.year;
       const title = item.dataset.title;
@@ -576,6 +688,26 @@
         return `${author}. <em>${title}</em>. ${edition}${place}${pubChicago}${year}. ${callNum}`;
       }
 
+      if (style === "harvard") {
+        const pubHarv = item.dataset.publisher ? `${item.dataset.publisher}, ` : "";
+        return `${author} (${year}) <em>${title}</em>. ${edition}${place}${pubHarv}${callNum}`;
+      }
+
+      if (style === "ieee") {
+        const pubIeee = item.dataset.publisher ? `${item.dataset.publisher}, ` : "";
+        return `[${idx}] ${author}, <em>${title}</em>, ${edition}${pubIeee}${year}. ${callNum}`;
+      }
+
+      if (style === "acm") {
+        const pubAcm = item.dataset.publisher ? `${item.dataset.publisher}, ` : "";
+        return `[${idx}] ${author}. ${year}. <em>${title}</em>. ${edition}${pubAcm}${callNum}`;
+      }
+
+      if (style === "ama") {
+        const pubAma = item.dataset.publisher ? `${item.dataset.publisher}; ` : "";
+        return `${author}. <em>${title}</em>. ${edition}${pubAma}${year}. ${callNum}`;
+      }
+
       return `${author} (${year}). <em>${title}</em> ${edition}${publisher}${callNum}`;
     }
 
@@ -590,16 +722,6 @@
           textSpan.innerHTML = formatCitation(item, style);
         }
       });
-    }
-
-    function syncHeaders() {
-      const rawVal = document.getElementById("collegeInput").value;
-      const val = rawVal.toUpperCase();
-      document.querySelectorAll(".live-college-name").forEach(el => {
-        el.textContent = val;
-      });
-      const exportCollegeInput = document.getElementById("exportCollegeInput");
-      if (exportCollegeInput) exportCollegeInput.value = rawVal;
     }
 
     function handleDownload() {
@@ -686,12 +808,14 @@
     }
 
     document.addEventListener("DOMContentLoaded", function() {
+      normalizeLabels();
       updateCitationStyle();
     });
   </script>
 
 </body>
 </html>
+
 
 
 
