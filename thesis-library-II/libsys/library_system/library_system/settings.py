@@ -29,14 +29,14 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
     '192.168.0.17'
-    '172.31.0.254'
+    '172.31.4.149'
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     'http://127.0.0.1:8000',
     'http://localhost:8000',
     'http://192.168.0.17:8000',
-    'http://172.31.0.254:8000',
+    'http://172.31.4.149:8000',
 ]
 
 # Application definition
