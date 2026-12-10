@@ -700,7 +700,7 @@ def acquisition_search_page(request):
     selected_departments = request.GET.getlist("department")
     selected_sections = request.GET.getlist("section")
     sort_field = request.GET.get("sort_field")
-    sort_order = request.GET.get("sort_order", "asc")
+    sort_order = request.GET.get("sort_order", "desc")
 
     is_librarian_or_admin= (
         request.user.groups.filter(name="Librarian").exists()
@@ -744,7 +744,7 @@ def acquisition_search_page(request):
         if sort_field:
             entries = sort_entries(entries, sort_field, sort_order, has_auto_dept=bool(auto_departments))
         else:
-            entries = entries.order_by("dept_priority", "-id") if auto_departments else entries.order_by("-id")
+            entries = entries.order_by("dept_priority", "-year") if auto_departments else entries.order_by("-id")
 
         display_list = [{"entry": e, "jaccard_sbert": 0.0} for e in entries]
 

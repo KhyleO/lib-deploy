@@ -28,8 +28,8 @@ DEBUG = True
 ALLOWED_HOSTS = [
     '127.0.0.1',
     'localhost',
-    '192.168.0.17'
-    '172.31.4.149'
+    '192.168.0.17',
+    '172.31.4.149',
 ]
 
 CSRF_TRUSTED_ORIGINS = [
