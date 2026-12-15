@@ -239,6 +239,7 @@
       color: white;
       border-bottom: solid 1px rgba(0, 0, 0, 0.45);
       padding: 3px 8px;
+      text-align: center;
       font-weight: 600;
       font-size: 11px;
       break-after: avoid;
@@ -286,7 +287,7 @@
       display: flex;
       align-items: flex-start;
       gap: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 3px;
       font-size: 9px;
       line-height: 14.5px;
       break-inside: avoid;
@@ -922,7 +923,7 @@
   <script>
     const TOP_MARGIN_IN = 0.6;
     const BOTTOM_MARGIN_IN = 0.6;
-    const CSS_PX_PER_IN = 98;
+    const CSS_PX_PER_IN = 96;
 
     const PAGE_SIZES = {
       letter: {
@@ -1478,6 +1479,102 @@
       }
     }
 
+    function pushHeadersPastPdfPageBreaks(containerEl, sizeCfg) {
+      if (!containerEl) return [];
+
+      containerEl.querySelectorAll(".pdf-header-break-spacer").forEach(el => el.remove());
+
+      const printableHeightIn = sizeCfg.heightIn - TOP_MARGIN_IN - BOTTOM_MARGIN_IN;
+      const printableHeightPx = printableHeightIn * CSS_PX_PER_IN;
+      if (!printableHeightPx) return [];
+
+      const containerRect = containerEl.getBoundingClientRect();
+      if (!containerRect.height) return [];
+
+      const safetyBufferPx = 8;
+      const headerSelector = ".year-header, .semester-header, .course-header, .years-range";
+      const headerSet = new Set(containerEl.querySelectorAll(headerSelector));
+      const insertedSpacers = [];
+
+      // Helper to find the next element in document flow (even across wrapper boundaries like .course-block)
+      function getNextFlowElement(el, rootEl) {
+        if (!el) return null;
+        if (el.nextElementSibling) return el.nextElementSibling;
+        let parent = el.parentElement;
+        while (parent && parent !== rootEl) {
+          if (parent.nextElementSibling) return parent.nextElementSibling;
+          parent = parent.parentElement;
+        }
+        return null;
+      }
+
+      // Walk through elements in order so pushing a top-level header (like .year-header)
+      // shifts any nested headers (.semester-header, .course-header, .years-range) with it
+      const allElements = Array.from(containerEl.querySelectorAll("*"));
+      const processedHeaders = new Set();
+
+      allElements.forEach(el => {
+        if (!headerSet.has(el) || processedHeaders.has(el)) return;
+
+        // Collect the full contiguous chain of headers starting at `el`
+        const chain = [el];
+        let cursor = getNextFlowElement(el, containerEl);
+        while (cursor) {
+          if (headerSet.has(cursor)) {
+            chain.push(cursor);
+            processedHeaders.add(cursor);
+            cursor = getNextFlowElement(cursor, containerEl);
+          } else if (cursor.matches(".course-block")) {
+            const innerHeader = cursor.querySelector(headerSelector);
+            if (innerHeader && headerSet.has(innerHeader)) {
+              chain.push(innerHeader);
+              processedHeaders.add(innerHeader);
+              cursor = getNextFlowElement(innerHeader, containerEl);
+            } else {
+              break;
+            }
+          } else {
+            break;
+          }
+        }
+        processedHeaders.add(el);
+
+        // Include the first book entry after the header chain so a header stack isn't orphaned
+        let groupBottomEl = chain[chain.length - 1];
+        if (cursor) {
+          const firstEntry = cursor.matches(".biblio-entry-item")
+            ? cursor
+            : cursor.querySelector?.(".biblio-entry-item");
+          if (firstEntry) {
+            groupBottomEl = firstEntry;
+          }
+        }
+
+        const chainTopRel = el.getBoundingClientRect().top - containerRect.top;
+        const groupBottomRel = groupBottomEl.getBoundingClientRect().bottom - containerRect.top + safetyBufferPx;
+
+        const startPageIdx = Math.floor(chainTopRel / printableHeightPx);
+        const endPageIdx = Math.floor((groupBottomRel - 1) / printableHeightPx);
+
+        if (endPageIdx > startPageIdx) {
+          const nextPageTopRel = endPageIdx * printableHeightPx;
+          const spacerHeightPx = Math.max(0, Math.ceil(nextPageTopRel - chainTopRel));
+
+          if (spacerHeightPx > 0) {
+            const spacer = document.createElement("div");
+            spacer.className = "pdf-header-break-spacer";
+            spacer.setAttribute("aria-hidden", "true");
+            spacer.style.width = "100%";
+            spacer.style.height = `${spacerHeightPx}px`;
+            el.insertAdjacentElement("beforebegin", spacer);
+            insertedSpacers.push(spacer);
+          }
+        }
+      });
+
+      return insertedSpacers;
+    }
+
     async function downloadDirectPDF() {
       const items = document.querySelectorAll(".biblio-entry-item");
       if (items.length === 0) {
@@ -1539,6 +1636,11 @@
 
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
+      const headerSpacers = pushHeadersPastPdfPageBreaks(biblioEl, sizeCfg);
+      if (headerSpacers.length > 0) {
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }
+
       try {
         const worker = html2pdf().set(opt).from(biblioEl).toPdf();
         const pdf = await worker.get("pdf");
@@ -1549,6 +1651,7 @@
 
         pdf.save("Bibliography_Report_TEST.pdf");
       } finally {
+        headerSpacers.forEach(spacer => spacer.remove());
         if (mainEl) {
           mainEl.style.display = prevMainDisplay;
           mainEl.style.padding = prevMainPadding;
