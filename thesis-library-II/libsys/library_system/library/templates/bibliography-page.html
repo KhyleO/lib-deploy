@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-  <style>
+<style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
@@ -40,7 +40,7 @@
       max-width: 100%;
       margin-left: auto;
       margin-right: auto;
-      background: #ffffff;
+      background: white;
       padding: 16px 22px;
       box-shadow: 0 4px 14px rgba(11, 18, 95, 0.08);
       border-radius: 12px;
@@ -103,11 +103,11 @@
     .style-select {
       padding: 6px 10px;
       border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
+      border-radius: 10px;
       font-family: 'Poppins', sans-serif;
       font-size: 12px;
       color: #0b125f;
-      background: #fff;
+      background: white;
     }
 
     .style-select:focus {
@@ -121,12 +121,12 @@
       gap: 6px;
       padding: 8px 15px;
       border: none;
-      color: #fff;
+      color: white;
       font-family: 'Poppins', sans-serif;
       font-weight: 600;
       font-size: 12px;
       cursor: pointer;
-      border-radius: 8px;
+      border-radius: 10px;
       transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
@@ -152,7 +152,7 @@
 
     .page-label-badge {
       width: 100%;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.9px;
@@ -168,19 +168,19 @@
       margin-right: auto;
       min-height: 11in;
       padding: 0.55in 0.5in;
-      background: #ffffff;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-      color: #000000;
-      font-size: 11px;
+      background: white;
+      color: black;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      font-size: 10px;
     }
 
     /* POSSIBLE PAGE BREAK INDICATOR (SCREEN PREVIEW ONLY) */
     .page-break-marker {
+      color: #b45309;
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 14px 0;
-      color: #b45309;
+      /* margin: 20px 0 10px; */
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.4px;
@@ -202,24 +202,24 @@
 
     .biblio-header h3,
     .summary-header h3 {
-      font-size: 15px;
+      font-size: 14px;
       line-height: 19px;
     }
 
     .biblio-header p,
     .summary-header p {
-      font-size: 12px;
+      font-size: 11px;
       line-height: 16px;
       font-weight: 500;
     }
 
     .year-header {
-      background-color: #92D050;
-      padding: 4px 12px;
+      background-color: #0e1a80;
+      color: white;
+      padding: 3px 12px;
       text-align: center;
       font-weight: 600;
-      font-size: 12px;
-      color: #000;
+      font-size: 11px;
       margin-top: 12px;
       break-after: avoid;
       page-break-after: avoid;
@@ -230,32 +230,44 @@
     }
 
     .semester-header {
-      background-color: #FFFF00;
+      background-color: #FFC000;
+      background-color: blue;
+      background-color: #0e1a80;
+
+      /* background-color: #e9ecef; */
+      /* color: black; */
+      color: white;
+      border-bottom: solid 1px rgba(0, 0, 0, 0.45);
       padding: 3px 8px;
       font-weight: 600;
       font-size: 11px;
-      color: #000;
       break-after: avoid;
       page-break-after: avoid;
     }
 
     .course-header {
-      background-color: #00B0F0;
+      background-color: #FFC000;
+      /* background-color: blue; */
+      /* background-color: #e9ecef; */
+      color: black;
+      /* color: white; */
+      border-bottom: solid 1px rgba(0, 0, 0, 0.3);
       padding: 3px 8px;
       font-weight: 600;
-      font-size: 11px;
-      color: #000;
+      font-size: 10px;
       break-after: avoid;
       page-break-after: avoid;
     }
 
     .years-range {
-      background-color: #5B9BD5;
+      background-color: #e9ecef;
+      /* background-color: blue; */
+      color: black;
+      /* color: white; */
       padding: 2px 12px;
       text-align: center;
       font-weight: 600;
-      font-size: 10px;
-      color: #000;
+      font-size: 9px;
       margin-bottom: 8px;
       break-after: avoid;
       page-break-after: avoid;
@@ -275,7 +287,7 @@
       align-items: flex-start;
       gap: 8px;
       margin-bottom: 6px;
-      font-size: 10px;
+      font-size: 9px;
       line-height: 14.5px;
       break-inside: avoid;
       page-break-inside: avoid;
@@ -286,7 +298,7 @@
       width: 14px;
       font-size: 12px;
       line-height: 14px;
-      color: #000000;
+      color: black;
       user-select: none;
     }
 
@@ -297,18 +309,29 @@
       word-break: break-word;
     }
 
-    /* SUMMARY TABLE — EXCEL-ALIGNED LAYOUT */
+    /* SUMMARY TABLE - EXCEL-ALIGNED LAYOUT */
     .summary-table {
-      width: 92%;
-      max-width: 92%;
+      width: 95%;
+      max-width: 100%;
       margin-left: auto;
       margin-right: auto;
-      border-collapse: collapse;
+      border-collapse: separate;
+      border-spacing: 0;
       margin-top: 0;
-      margin-bottom: 0;
-      font-size: 10px;
+      margin-bottom: 10px;
+      font-size: 9px;
       line-height: 13px;
       table-layout: fixed;
+    }
+
+    .summary-table.summary-grand-total-table {
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+
+    .summary-table.summary-grand-total-table .grand-total-cell {
+      background: #e9ecef;
+      border-bottom: 1px solid black;
     }
 
     .summary-table tr {
@@ -318,66 +341,128 @@
 
     .summary-table th,
     .summary-table td {
-      border: 1px solid #000000;
+      border: none;
       padding: 2px 5px;
       vertical-align: middle;
-      color: #000000;
+      color: black;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
 
+    /* Outer left/right frame on summary rows */
+    .summary-table tr th:first-child,
+    .summary-table tr td:first-child {
+      border-left: 1px solid black;
+    }
+
+    .summary-table tr th:last-child,
+    .summary-table tr td:last-child {
+      border-right: 1px solid black;
+    }
+
+    /* Vertical column dividers between cells */
+    .summary-table .col-header th:not(:first-child),
+    .summary-table .summary-course-row td:not(:first-child),
+    .summary-table .total-row td:not(:first-child):not(.blank-total-spacer),
+    .summary-table.summary-grand-total-table .total-row th:not(:first-child) {
+      border-left: 1px solid black;
+      border-bottom: solid 1px black;
+    }
+
+    /* Top border on the first row of each table */
+    .summary-table thead tr:first-child th,
+    .summary-table thead tr:first-child td {
+      border-top: 1px solid black;
+    }
+
+    /* Horizontal dividers between rows (skipping bottom border on course spacer-cell) */
+    .summary-table .col-header th,
+    .summary-table .summary-course-row td:not(.spacer-cell),
+    .summary-table .total-row td {
+      border-bottom: 1px solid black;
+    }
+
+    /* Bottom frame on the last row of each table */
+    .summary-table tbody:last-child tr:last-child td,
+    .summary-table thead tr:last-child td {
+      border-bottom: 1px solid black;
+    }
+
     .summary-table .year-row th {
-      background-color: #92D050;
+      background-color: #0e1a80;
+      color: white;
       text-align: center;
       font-weight: 700;
-      font-size: 11px;
+      font-size: 10px;
       padding: 3px 6px;
       text-transform: uppercase;
       margin-top: 0;
     }
 
     .summary-table .sem-banner td.sem-cell {
-      background-color: #FFFF00;
-      text-align: center;
-      font-weight: 600;
-      font-size: 10px;
-    }
-
-    .summary-table .sem-banner td.spacer-cell {
-      background-color: #FFFF00;
-    }
-
-    .summary-table .sem-banner td.recency-cell {
       background-color: #FFC000;
+      border-bottom: 1px solid black;
       text-align: center;
       font-weight: 600;
       font-size: 9px;
+    }
+
+    /* === CHANGED: Vertical dividers on semester banner spacer cell === */
+    .summary-table .sem-banner td.spacer-cell {
+      background-color: #FFC000;
+      border-left: 1px solid black;
+      border-right: 1px solid black;
+      border-bottom: 1px solid black;
+    }
+
+    .summary-table .sem-banner td.recency-cell {
+      background-color: blue;
+      color: white;
+      text-align: center;
+      font-weight: 600;
+      font-size: 8px;
       line-height: 11px;
     }
 
     .summary-table .col-header th {
-      background-color: #ffffff;
+      background-color: white;
       text-align: center;
       font-weight: 600;
-      font-size: 10px;
+      font-size: 9px;
     }
 
+    /* === CHANGED: Vertical dividers on header spacer cell (th.spacer-cell) === */
     .summary-table .col-header th.spacer-cell {
-      background-color: #ffffff;
+      background-color: white;
+      border-left: 1px solid black;
+      border-bottom: 1px solid black;
+    }
+
+    /* === CHANGED: Vertical dividers on course row spacer cell (td.spacer-cell) === */
+    .summary-table .summary-course-row td.spacer-cell {
+      border-left: 1px solid black;
+      border-bottom: 1px solid black;
     }
 
     .summary-table .summary-course-row td {
       font-weight: 400;
-      font-size: 10px;
+      font-size: 9px;
+    }
+
+    .summary-table .total-row.blank-before-total td {
+      background-color: white;
+      height: 12px;
+    }
+
+    .summary-table .total-row td.blank-total-spacer {
+      background-color: white;
     }
 
     .summary-table .total-row td.total-label {
-      background-color: #ffffff;
-      border-left: none;
-      border-bottom: none;
+      background-color: white;
       text-align: right;
       font-weight: 700;
-      font-size: 10px;
+      font-size: 9px;
       padding-right: 8px;
     }
 
@@ -385,12 +470,12 @@
       background-color: #e9ecef;
       text-align: center;
       font-weight: 700;
-      font-size: 10px;
+      font-size: 9px;
     }
 
     .summary-grand-total-table th,
     .summary-grand-total-table td {
-      font-size: 10px;
+      font-size: 9px;
     }
 
     .text-center { text-align: center; }
@@ -413,13 +498,73 @@
       min-width: 0;
     }
 
-    .is-pdf-exporting .page-break-marker {
-      display: none !important;
+    .is-pdf-exporting .page-break-marker,
+    .is-pdf-exporting .page-break-marker::before,
+    .is-pdf-exporting .page-break-marker::after {
+      visibility: hidden !important;
+      opacity: 0 !important;
+      color: transparent !important;
+      border-color: transparent !important;
+      background: transparent !important;
+    }
+
+    .is-pdf-exporting .page-break-marker::before,
+    .is-pdf-exporting .page-break-marker::after {
+      border-top: 1.5px solid #ffffff !important;
+      border-top-color: #ffffff !important;
+      border-color: #ffffff !important;
+      background: #ffffff !important;
+    }
+    
+    /* === CONSISTENT CENTERING & SIDE SPACE DIVISION ACROSS PDF & PRINT === */
+    .is-pdf-exporting {
+      width: 7.5in !important;
+      max-width: 7.5in !important;
+      margin: 0 auto !important;
+      gap: 0 !important;
+    }
+
+    .is-pdf-exporting .page-view {
+      width: 7.5in !important;
+      max-width: 7.5in !important;
+      margin: 0 auto !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      min-height: auto !important;
+    }
+
+    .is-pdf-exporting #page-summary {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .is-pdf-exporting .summary-table {
+      width: 95% !important;
+      margin: 0 auto 10px !important;
+    }
+
+    .page-break-before {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .is-pdf-exporting .year-header,
+    .is-pdf-exporting .semester-header,
+    .is-pdf-exporting .course-header,
+    .is-pdf-exporting .years-range {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .is-pdf-exporting .biblio-entry-item,
+    .is-pdf-exporting .summary-table tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     footer {
       background: #0b125f;
-      color: #fff;
+      color: white;
       text-align: center;
       padding: 18px 15px;
       font-size: 15px;
@@ -427,12 +572,24 @@
 
     @page {
       size: letter portrait;
-      margin: 0.55in 0.5in;
+      margin: 0.6in 0.5in 0.6in 0.5in;
     }
 
     @page summary {
       size: letter portrait;
-      margin: 0.5in 0.5in;
+      margin: 0.6in 0.5in 0.6in 0.5in;
+    }
+
+    #page-summary .summary-header {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .section-end-spacer {
+      height: 18px;
+      width: 100%;
     }
 
     @media print {
@@ -441,7 +598,7 @@
       }
 
       body {
-        background: #ffffff !important;
+        background: white !important;
         display: block !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
@@ -455,6 +612,7 @@
       .report-controls,
       .page-label-badge,
       .page-break-marker,
+      .elevator,
       footer {
         display: none !important;
       }
@@ -463,20 +621,6 @@
         display: block !important;
         width: 100% !important;
         margin: 0 auto !important;
-      }
-
-      .year-header,
-      .semester-header,
-      .course-header,
-      .years-range {
-        break-after: avoid;
-        page-break-after: avoid;
-      }
-
-      .biblio-list li,
-      .summary-table tr {
-        break-inside: avoid;
-        page-break-inside: avoid;
       }
 
       .page-view {
@@ -493,8 +637,58 @@
         break-after: auto;
         page-break-after: auto;
       }
+
+      .section-end-spacer {
+        display: none !important;
+      }
+    }
+
+
+
+
+
+    /* FLOATING SCROLL TO TOP / BOTTOM CONTROLS */
+    .elevator {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .scroll-nav-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #D19D1C;
+      background-color: #0b125f;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(11, 18, 95, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .scroll-nav-btn:hover {
+      background-color: #16229c;
+      transform: translateY(-2px);
+    }
+
+    .scroll-nav-btn:active {
+      transform: translateY(0);
+    }
+
+    .is-pdf-exporting .elevator {
+      display: none !important;
     }
   </style>
+
+  
 </head>
 <body data-department-name="{{ request.user.get_full_name|default:college_name }}">
 
@@ -553,13 +747,18 @@
             <option value="acm">ACM</option>
             <option value="ama">AMA 11th Edition</option>
           </select>
+          <label for="pageSizeSelect">Paper Size:</label>
+          <select id="pageSizeSelect" class="style-select" onchange="updatePageSize()">
+            <option value="letter" selected>Short/Letter (8.5" × 11")</option>
+            <option value="long">Long (8.5" × 13")</option>
+          </select>
         </div>
       </div>
     </div>
 
     <!-- VISIBLE MULTI-PAGE PREVIEW -->
     <div class="report-container" id="reportContainer">
-      <div class="page-label-badge">Page 1 Preview — Bibliography</div>
+      <div class="page-label-badge">Bibliography Page Preview</div>
 
       <!-- PAGE 1: BIBLIOGRAPHY VIEW -->
       <div class="page-view" id="page-biblio">
@@ -592,7 +791,7 @@
                           data-place="{{ entry.place_of_publication|default:'' }}"
                           data-publisher="{{ entry.publisher|default:'' }}"
                           data-call="{{ entry.call_number|default:'' }}">
-                        <span class="print-checkbox" aria-hidden="true">&#9744;</span>
+                        <!-- <span class="print-checkbox" aria-hidden="true">&#9744;</span> -->
                         <span class="citation-text"></span>
                       </li>
                     {% endfor %}
@@ -606,7 +805,7 @@
         </div>
       </div>
 
-      <div class="page-label-badge">Page 2 Preview — Summary Table</div>
+      <div class="page-label-badge">Summary Page Preview</div>
 
       <div class="page-view" id="page-summary">
         <div class="summary-header text-center">
@@ -672,7 +871,8 @@
           </table>
         {% endfor %}
 
-        <table class="summary-table summary-grand-total-table" style="margin-top: 10px;">
+
+        <table class="summary-table summary-grand-total-table">
           <colgroup>
             <col style="width: 70%;">
             <col style="width: 10%;">
@@ -681,9 +881,9 @@
           </colgroup>
           <thead>
             <tr class="total-row">
-              <th colspan="2" class="text-right" style="background: #e9ecef;">GRAND TOTAL</th>
-              <th class="text-center" style="background: #e9ecef;" id="grandTotalT">T = {{ grand_total_t }}</th>
-              <th class="text-center" style="background: #e9ecef;" id="grandTotalV">V = {{ grand_total_v }}</th>
+              <th colspan="2" class="text-right grand-total-cell">GRAND TOTAL</th>
+              <th class="text-center grand-total-cell" id="grandTotalT">T = {{ grand_total_t }}</th>
+              <th class="text-center grand-total-cell" id="grandTotalV">V = {{ grand_total_v }}</th>
             </tr>
             <tr>
               <td colspan="4" class="text-center">
@@ -696,226 +896,189 @@
     </div>
   </main>
 
+  <div class="elevator" aria-label="Page scroll controls">
+    <button type="button"
+            class="scroll-nav-btn"
+            id="scrollTopBtn"
+            title="Scroll to top"
+            aria-label="Scroll to top"
+            onclick="scrollToPageEdge('top')">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+    <button type="button"
+            class="scroll-nav-btn"
+            id="scrollBottomBtn"
+            title="Scroll to bottom"
+            aria-label="Scroll to bottom"
+            onclick="scrollToPageEdge('bottom')">
+      <i class="fas fa-arrow-down"></i>
+    </button>
+  </div>
+
   <footer>
     © 2026 Henry Luce III Library, All Rights Reserved
   </footer>
 
   <script>
-    const PAGE_BREAK_HEIGHT_PX = 980;
+    const TOP_MARGIN_IN = 0.6;
+    const BOTTOM_MARGIN_IN = 0.6;
+    const CSS_PX_PER_IN = 98;
+
+    const PAGE_SIZES = {
+      letter: {
+        widthIn: 8.5,
+        heightIn: 11,
+        breakHeightPx: Math.round((11 - TOP_MARGIN_IN - BOTTOM_MARGIN_IN) * CSS_PX_PER_IN)
+      },
+      long: {
+        widthIn: 8.5,
+        heightIn: 13,
+        breakHeightPx: Math.round((13 - TOP_MARGIN_IN - BOTTOM_MARGIN_IN) * CSS_PX_PER_IN)
+      }
+    };
+
+    let PAGE_BREAK_HEIGHT_PX = PAGE_SIZES.letter.breakHeightPx;
     const PAGE_BREAK_OFFSET_PX = 0;
 
-    const WORD_YEAR_MAP = {
+    function getSelectedPageSize() {
+      const key = document.getElementById("pageSizeSelect")?.value || "letter";
+      return PAGE_SIZES[key] || PAGE_SIZES.letter;
+    }
+
+    function syncPrintPageRule(sizeCfg) {
+      let styleTag = document.getElementById("dynamicPageSizeStyle");
+      if (!styleTag) {
+        styleTag = document.createElement("style");
+        styleTag.id = "dynamicPageSizeStyle";
+        document.head.appendChild(styleTag);
+      }
+      styleTag.textContent = `
+        @page {
+          size: ${sizeCfg.widthIn}in ${sizeCfg.heightIn}in portrait;
+          margin: 0.6in 0.5in 0.6in 0.5in;
+        }
+        @page summary {
+          size: ${sizeCfg.widthIn}in ${sizeCfg.heightIn}in portrait;
+          margin: 0.6in 0.5in 0.6in 0.5in;
+        }
+      `;
+    }
+
+    function updatePageSize() {
+      const sizeCfg = getSelectedPageSize();
+      const printableHeightIn = sizeCfg.heightIn - TOP_MARGIN_IN - BOTTOM_MARGIN_IN;
+      PAGE_BREAK_HEIGHT_PX = Math.round(printableHeightIn * CSS_PX_PER_IN);
+
+      document.querySelectorAll(".page-view").forEach(page => {
+        page.style.minHeight = `${sizeCfg.heightIn}in`;
+      });
+
+      syncPrintPageRule(sizeCfg);
+      requestAnimationFrame(renderPageBreakIndicators);
+    }
+
+
+    const YEAR_ALIASES = {
       // First Year
-      "1": "First Year",
-      "1st": "First Year",
-      "1st yr": "First Year",
-      "1st Yr": "First Year",
-      "1st year": "First Year",
-      "1st Year": "First Year",
-      "first": "First Year",
-      "First": "First Year",
-      "first yr": "First Year",
-      "First Yr": "First Year",
-      "first year": "First Year",
-      "First Year": "First Year",
-      "fisrt": "First Year",
-      "Fisrt": "First Year",
-      "fisrt year": "First Year",
-      "Fisrt Year": "First Year",
-      "firt": "First Year",
-      "Firt": "First Year",
-      "firt year": "First Year",
-      "Firt Year": "First Year",
-      "frst": "First Year",
-      "Frst": "First Year",
-      "frst year": "First Year",
-      "Frst Year": "First Year",
-      "y1": "First Year",
-      "Y1": "First Year",
-      "yr 1": "First Year",
-      "Yr 1": "First Year",
-      "yr. 1": "First Year",
-      "Yr. 1": "First Year",
-      "yr1": "First Year",
-      "Yr1": "First Year",
-      "year 1": "First Year",
-      "Year 1": "First Year",
-      "year1": "First Year",
-      "Year1": "First Year",
-      "i": "First Year",
-      "I": "First Year",
-      "level 1": "First Year",
-      "Level 1": "First Year",
+      "1": "First Year", "1st": "First Year", "1st year": "First Year", "first": "First Year",
+      "first year": "First Year", "fisrt": "First Year", "firt": "First Year", "frst": "First Year",
+      "y1": "First Year", "yr1": "First Year", "year1": "First Year", "i": "First Year",
 
       // Second Year
-      "2": "Second Year",
-      "2nd": "Second Year",
-      "2nd yr": "Second Year",
-      "2nd Yr": "Second Year",
-      "2nd year": "Second Year",
-      "2nd Year": "Second Year",
-      "second": "Second Year",
-      "Second": "Second Year",
-      "second yr": "Second Year",
-      "Second Yr": "Second Year",
-      "second year": "Second Year",
-      "Second Year": "Second Year",
-      "secod": "Second Year",
-      "Secod": "Second Year",
-      "secnd": "Second Year",
-      "Secnd": "Second Year",
-      "y2": "Second Year",
-      "Y2": "Second Year",
-      "yr 2": "Second Year",
-      "Yr 2": "Second Year",
-      "yr. 2": "Second Year",
-      "Yr. 2": "Second Year",
-      "yr2": "Second Year",
-      "Yr2": "Second Year",
-      "year 2": "Second Year",
-      "Year 2": "Second Year",
-      "year2": "Second Year",
-      "Year2": "Second Year",
-      "ii": "Second Year",
-      "II": "Second Year",
-      "level 2": "Second Year",
-      "Level 2": "Second Year",
+      "2": "Second Year", "2nd": "Second Year", "2nd year": "Second Year", "second": "Second Year",
+      "second year": "Second Year", "secod": "Second Year", "secnd": "Second Year",
+      "y2": "Second Year", "yr2": "Second Year", "year2": "Second Year", "ii": "Second Year",
 
       // Third Year
-      "3": "Third Year",
-      "3rd": "Third Year",
-      "3rd yr": "Third Year",
-      "3rd Yr": "Third Year",
-      "3rd year": "Third Year",
-      "3rd Year": "Third Year",
-      "third": "Third Year",
-      "Third": "Third Year",
-      "third yr": "Third Year",
-      "Third Yr": "Third Year",
-      "third year": "Third Year",
-      "Third Year": "Third Year",
-      "thrid": "Third Year",
-      "Thrid": "Third Year",
-      "thrd": "Third Year",
-      "Thrd": "Third Year",
-      "y3": "Third Year",
-      "Y3": "Third Year",
-      "yr 3": "Third Year",
-      "Yr 3": "Third Year",
-      "yr. 3": "Third Year",
-      "Yr. 3": "Third Year",
-      "yr3": "Third Year",
-      "Yr3": "Third Year",
-      "year 3": "Third Year",
-      "Year 3": "Third Year",
-      "year3": "Third Year",
-      "Year3": "Third Year",
-      "iii": "Third Year",
-      "III": "Third Year",
-      "level 3": "Third Year",
-      "Level 3": "Third Year",
+      "3": "Third Year", "3rd": "Third Year", "3rd year": "Third Year", "third": "Third Year",
+      "third year": "Third Year", "thrid": "Third Year", "thrd": "Third Year",
+      "y3": "Third Year", "yr3": "Third Year", "year3": "Third Year", "iii": "Third Year",
 
       // Fourth Year
-      "4": "Fourth Year",
-      "4th": "Fourth Year",
-      "4th yr": "Fourth Year",
-      "4th Yr": "Fourth Year",
-      "4th year": "Fourth Year",
-      "4th Year": "Fourth Year",
-      "fourth": "Fourth Year",
-      "Fourth": "Fourth Year",
-      "fourth yr": "Fourth Year",
-      "Fourth Yr": "Fourth Year",
-      "fourth year": "Fourth Year",
-      "Fourth Year": "Fourth Year",
-      "fouth": "Fourth Year",
-      "Fouth": "Fourth Year",
-      "forth": "Fourth Year",
-      "Forth": "Fourth Year",
-      "y4": "Fourth Year",
-      "Y4": "Fourth Year",
-      "yr 4": "Fourth Year",
-      "Yr 4": "Fourth Year",
-      "yr. 4": "Fourth Year",
-      "Yr. 4": "Fourth Year",
-      "yr4": "Fourth Year",
-      "Yr4": "Fourth Year",
-      "year 4": "Fourth Year",
-      "Year 4": "Fourth Year",
-      "year4": "Fourth Year",
-      "Year4": "Fourth Year",
-      "iv": "Fourth Year",
-      "IV": "Fourth Year",
-      "level 4": "Fourth Year",
-      "Level 4": "Fourth Year",
+      "4": "Fourth Year", "4th": "Fourth Year", "4th year": "Fourth Year", "fourth": "Fourth Year",
+      "fourth year": "Fourth Year", "fouth": "Fourth Year", "forth": "Fourth Year",
+      "y4": "Fourth Year", "yr4": "Fourth Year", "year4": "Fourth Year", "iv": "Fourth Year",
 
       // Fifth Year
-      "5": "Fifth Year",
-      "5th": "Fifth Year",
-      "5th yr": "Fifth Year",
-      "5th Yr": "Fifth Year",
-      "5th year": "Fifth Year",
-      "5th Year": "Fifth Year",
-      "fifth": "Fifth Year",
-      "Fifth": "Fifth Year",
-      "fifth yr": "Fifth Year",
-      "Fifth Yr": "Fifth Year",
-      "fifth year": "Fifth Year",
-      "Fifth Year": "Fifth Year",
-      "fith": "Fifth Year",
-      "Fith": "Fifth Year",
-      "y5": "Fifth Year",
-      "Y5": "Fifth Year",
-      "yr 5": "Fifth Year",
-      "Yr 5": "Fifth Year",
-      "yr. 5": "Fifth Year",
-      "Yr. 5": "Fifth Year",
-      "yr5": "Fifth Year",
-      "Yr5": "Fifth Year",
-      "year 5": "Fifth Year",
-      "Year 5": "Fifth Year",
-      "year5": "Fifth Year",
-      "Year5": "Fifth Year",
-      "v": "Fifth Year",
-      "V": "Fifth Year",
-      "level 5": "Fifth Year",
-      "Level 5": "Fifth Year"
+      "5": "Fifth Year", "5th": "Fifth Year", "5th year": "Fifth Year", "fifth": "Fifth Year",
+      "fifth year": "Fifth Year", "fith": "Fifth Year",
+      "y5": "Fifth Year", "yr5": "Fifth Year", "year5": "Fifth Year", "v": "Fifth Year"
+    };
+
+    const YEAR_NAMES = {
+      1: "First Year",
+      2: "Second Year",
+      3: "Third Year",
+      4: "Fourth Year",
+      5: "Fifth Year"
+    };
+
+    const SEMESTER_ALIASES = {
+      // First Semester
+      "1": "First Semester", "1st": "First Semester", "first": "First Semester",
+      "1st sem": "First Semester", "1st semester": "First Semester", "1st term": "First Semester",
+      "first sem": "First Semester", "first semester": "First Semester", "first term": "First Semester",
+      "sem 1": "First Semester", "semester 1": "First Semester", "i": "First Semester",
+
+      // Second Semester
+      "2": "Second Semester", "2nd": "Second Semester", "second": "Second Semester",
+      "2nd sem": "Second Semester", "2nd semester": "Second Semester", "2nd term": "Second Semester",
+      "second sem": "Second Semester", "second semester": "Second Semester", "second term": "Second Semester",
+      "sem 2": "Second Semester", "semester 2": "Second Semester", "ii": "Second Semester",
+
+      // Summer / Midyear
+      "3": "Summer", "3rd": "Summer", "summer": "Summer", "summer": "Summer",
+      "midyear": "Summer", "mid-year": "Summer", "mid year": "Summer"
     };
 
     function parseYearToWords(rawText) {
-      const cleaned = (rawText || "").trim().toLowerCase().replace(/\s+/g, " ");
-      if (WORD_YEAR_MAP[cleaned]) return WORD_YEAR_MAP[cleaned];
+      const original = (rawText || "").trim();
+      if (!original) return "";
 
-      const ordinalMatch = cleaned.match(/\b(1|2|3|4|5)(st|nd|rd|th)?\b/);
-      if (ordinalMatch) {
-        return WORD_YEAR_MAP[ordinalMatch[1]] || rawText.trim();
-      }
+      const cleaned = original.toLowerCase().replace(/\./g, "").replace(/\s+/g, " ");
+      if (YEAR_ALIASES[cleaned]) return YEAR_ALIASES[cleaned];
 
-      const wordMatch = cleaned.match(/\b(first|second|third|fourth|fifth)\b/);
+      const compact = cleaned.replace(/\s+/g, "");
+      if (YEAR_ALIASES[compact]) return YEAR_ALIASES[compact];
+
+      const numMatch = cleaned.match(/(?:^|\b)(?:yr|year|level|y)?\s*([1-5])(?:st|nd|rd|th)?(?:\s+(?:yr|year|level))?(?:$|\b)/);
+      if (numMatch) return YEAR_NAMES[Number(numMatch[1])];
+
+      const wordMatch = cleaned.match(/(?:^|\b)(first|second|third|fourth|fifth)(?:\s+(?:yr|year|level))?(?:$|\b)/);
       if (wordMatch) {
         return `${wordMatch[1][0].toUpperCase()}${wordMatch[1].slice(1)} Year`;
       }
 
-      return rawText.trim();
+      return original;
     }
 
     function parseSemesterLabel(rawText) {
-      const cleaned = (rawText || "").trim().toLowerCase().replace(/\s+/g, " ");
+      const original = (rawText || "").trim();
+      if (!original) return "";
+
+      const cleaned = original.toLowerCase().replace(/\./g, "").replace(/\s+/g, " ");
+      if (SEMESTER_ALIASES[cleaned]) return SEMESTER_ALIASES[cleaned];
+
+      const compact = cleaned.replace(/\s+/g, "");
+      if (SEMESTER_ALIASES[compact]) return SEMESTER_ALIASES[compact];
+
       if (
-        cleaned.startsWith("1") ||
-        cleaned.includes("first") ||
-        cleaned.includes("1st")
+        /(?:^|\b)(?:1st|first|1|i)(?:\s*(?:st|nd|rd|th)?\s*(?:sem|semester|term))?(?:$|\b)/.test(cleaned)
       ) {
         return "First Semester";
       }
+
       if (
-        cleaned.startsWith("2") ||
-        cleaned.includes("second") ||
-        cleaned.includes("2nd")
+        /(?:^|\b)(?:2nd|second|2|ii)(?:\s*(?:st|nd|rd|th)?\s*(?:sem|semester|term))?(?:$|\b)/.test(cleaned)
       ) {
         return "Second Semester";
       }
-      return rawText.trim();
+
+      if (/(?:^|\b)(?:midyear|mid-year|mid year|summer|3rd|3)(?:$|\b)/.test(cleaned)) {
+        return "Summer";
+      }
+
+      return original;
     }
 
     function normalizeCourseHeaders() {
@@ -933,13 +1096,22 @@
         const explicitCode = (el.dataset.courseCode || "").trim();
 
         if (explicitCode && !rawText.toUpperCase().startsWith(explicitCode.toUpperCase())) {
-          el.textContent = `${explicitCode} — ${rawText}`;
+          el.textContent = `${explicitCode} - ${rawText}`;
           return;
         }
 
         const matchedCode = codeByTitle[rawText.toLowerCase()];
         if (matchedCode && !rawText.toUpperCase().startsWith(matchedCode.toUpperCase())) {
-          el.textContent = `${matchedCode} — ${rawText}`;
+          el.textContent = `${matchedCode} - ${rawText}`;
+        }
+      });
+    }
+
+    function applyYearBreakBefore(targetYearLower = "second year") {
+      document.querySelectorAll("#page-biblio .raw-year-label").forEach((header, idx) => {
+        header.classList.remove("page-break-before");
+        if (idx > 0 && (header.textContent || "").trim().toLowerCase() === targetYearLower) {
+          header.classList.add("page-break-before");
         }
       });
     }
@@ -956,9 +1128,97 @@
       normalizeCourseHeaders();
     }
 
+    function getYearSortOrder(label) {
+      const cleaned = (label || "").trim().toLowerCase();
+      if (cleaned === "first year") return 1;
+      if (cleaned === "second year") return 2;
+      if (cleaned === "third year") return 3;
+      if (cleaned === "fourth year") return 4;
+      if (cleaned === "fifth year") return 5;
+      return 99;
+    }
+
+    function getSemesterSortOrder(label) {
+      const cleaned = (label || "").trim().toLowerCase();
+      if (cleaned === "first semester") return 1;
+      if (cleaned === "second semester") return 2;
+      if (cleaned === "summer") return 3;
+      return 99;
+    }
+
+    function extractRecencyYears(recencyCell) {
+      if (!recencyCell) return [];
+      const matches = (recencyCell.textContent || "").match(/\b(19|20)\d{2}\b/g);
+      return matches ? matches.map(Number) : [];
+    }
+
+    function updateRecencyCell(recencyCell, years) {
+      if (!recencyCell || !years.length) return;
+      const minYear = Math.min(...years);
+      const maxYear = Math.max(...years);
+      const rangeText = minYear !== maxYear ? `Copyright ${minYear} - ${maxYear}` : `Copyright ${minYear}`;
+      recencyCell.innerHTML = `${rangeText}<br>(5 years recency)`;
+    }
+
+    function mergeDuplicateYearTables(pageSummary) {
+      const tables = Array.from(
+        pageSummary.querySelectorAll("table.summary-table:not(.summary-grand-total-table)")
+      );
+      const primaryTableByYear = new Map();
+
+      tables.forEach(table => {
+        const yearEl = table.querySelector(".year-row .raw-year-label");
+        const yearKey = (yearEl ? yearEl.textContent : "").trim().toLowerCase();
+        if (!yearKey) return;
+
+        if (!primaryTableByYear.has(yearKey)) {
+          primaryTableByYear.set(yearKey, table);
+          return;
+        }
+
+        const targetTable = primaryTableByYear.get(yearKey);
+        Array.from(table.tBodies).forEach(tbody => {
+          targetTable.appendChild(tbody);
+        });
+        table.remove();
+      });
+    }
+
+    function sortSummaryHierarchy(pageSummary) {
+      const summaryTables = Array.from(
+        pageSummary.querySelectorAll("table.summary-table:not(.summary-grand-total-table)")
+      );
+
+      summaryTables.forEach(table => {
+        const orderedBodies = Array.from(table.tBodies).sort((a, b) => {
+          const semA = a.querySelector(".sem-banner .raw-semester-label")?.textContent || "";
+          const semB = b.querySelector(".sem-banner .raw-semester-label")?.textContent || "";
+          return getSemesterSortOrder(semA) - getSemesterSortOrder(semB);
+        });
+        orderedBodies.forEach(tbody => table.appendChild(tbody));
+      });
+
+      const grandTotalTable = pageSummary.querySelector(".summary-grand-total-table");
+      summaryTables.sort((a, b) => {
+        const yrA = a.querySelector(".year-row .raw-year-label")?.textContent || "";
+        const yrB = b.querySelector(".year-row .raw-year-label")?.textContent || "";
+        return getYearSortOrder(yrA) - getYearSortOrder(yrB);
+      });
+
+      summaryTables.forEach(table => {
+        if (grandTotalTable) {
+          pageSummary.insertBefore(table, grandTotalTable);
+        } else {
+          pageSummary.appendChild(table);
+        }
+      });
+    }
+
     function groupSummaryByYearAndSemester() {
       const pageSummary = document.getElementById("page-summary");
       if (!pageSummary) return;
+
+      mergeDuplicateYearTables(pageSummary);
 
       const tables = Array.from(
         pageSummary.querySelectorAll("table.summary-table:not(.summary-grand-total-table)")
@@ -969,8 +1229,7 @@
         const yearEl = table.querySelector(".year-row .raw-year-label");
         const yearKey = (yearEl ? yearEl.textContent : "").trim().toLowerCase();
 
-        const tbodies = Array.from(table.tBodies);
-        tbodies.forEach(tbody => {
+        Array.from(table.tBodies).forEach(tbody => {
           const semEl = tbody.querySelector(".sem-banner .raw-semester-label");
           const semKey = (semEl ? semEl.textContent : "").trim().toLowerCase();
           const bucketKey = `${yearKey}||${semKey}`;
@@ -979,18 +1238,23 @@
           const totalRow = tbody.querySelector("tr.total-row");
           const semTCell = totalRow ? totalRow.querySelector(".sem-t-cell") : null;
           const semVCell = totalRow ? totalRow.querySelector(".sem-v-cell") : null;
+          const recencyCell = tbody.querySelector(".sem-banner .recency-cell");
 
           if (!seenBuckets.has(bucketKey)) {
             seenBuckets.set(bucketKey, {
               tbody,
+              totalRow,
               semTCell,
               semVCell,
+              recencyCell,
+              years: extractRecencyYears(recencyCell),
               totalT: 0,
               totalV: 0
             });
           }
 
           const target = seenBuckets.get(bucketKey);
+          target.years.push(...extractRecencyYears(recencyCell));
 
           courseRows.forEach(row => {
             const tVal = parseInt((row.querySelector(".course-t-cell")?.textContent || "0").trim(), 10) || 0;
@@ -998,16 +1262,20 @@
             target.totalT += tVal;
             target.totalV += vVal;
 
-            if (tbody !== target.tbody && target.totalRow) {
-              target.tbody.insertBefore(row, target.totalRow);
-            } else if (tbody !== target.tbody && target.semTCell) {
-              const anchorRow = target.semTCell.closest("tr");
-              target.tbody.insertBefore(row, anchorRow);
+            if (tbody !== target.tbody) {
+              const insertBeforeRow =
+                target.tbody.querySelector("tr.blank-before-total") || target.totalRow;
+              if (insertBeforeRow) {
+                target.tbody.insertBefore(row, insertBeforeRow);
+              } else if (target.semTCell) {
+                target.tbody.insertBefore(row, target.semTCell.closest("tr"));
+              }
             }
           });
 
           if (target.semTCell) target.semTCell.textContent = String(target.totalT);
           if (target.semVCell) target.semVCell.textContent = String(target.totalV);
+          updateRecencyCell(target.recencyCell, target.years);
 
           if (tbody !== target.tbody) {
             tbody.remove();
@@ -1018,6 +1286,8 @@
           table.remove();
         }
       });
+
+      sortSummaryHierarchy(pageSummary);
     }
 
     function formatCitation(item, style) {
@@ -1064,20 +1334,18 @@
       return `${author} (${year}). <em>${title}</em> ${edition}${publisher}${callNum}`;
     }
 
-    function renderPageBreakIndicators() {
-      const pageBiblio = document.getElementById("page-biblio");
-      const contentBody = document.getElementById("biblioContentBody");
-      if (!pageBiblio || !contentBody) return;
+    function applyBreakMarkersToItems(containerEl, pageEl, itemSelector) {
+      if (!containerEl || !pageEl) return;
 
-      contentBody.querySelectorAll(".page-break-marker").forEach(el => el.remove());
+      containerEl.querySelectorAll(".page-break-marker").forEach(el => el.remove());
 
-      const pageRect = pageBiblio.getBoundingClientRect();
+      const pageRect = pageEl.getBoundingClientRect();
       if (!pageRect.height) return;
 
       let nextBreakThreshold = PAGE_BREAK_HEIGHT_PX + PAGE_BREAK_OFFSET_PX;
       let pageCounter = 2;
 
-      const items = Array.from(contentBody.querySelectorAll(".biblio-entry-item"));
+      const items = Array.from(containerEl.querySelectorAll(itemSelector));
       items.forEach(item => {
         const itemRect = item.getBoundingClientRect();
         const relativeBottom = itemRect.bottom - pageRect.top;
@@ -1085,13 +1353,26 @@
         if (relativeBottom >= nextBreakThreshold) {
           const marker = document.createElement("div");
           marker.className = "page-break-marker";
-          marker.textContent = `Possible Page Break — Page ${pageCounter}`;
+          marker.textContent = `Page Break - Page ${pageCounter}`;
           item.insertAdjacentElement("afterend", marker);
 
           pageCounter += 1;
           nextBreakThreshold = relativeBottom + PAGE_BREAK_HEIGHT_PX;
         }
       });
+    }
+
+    function renderPageBreakIndicators() {
+      const pageBiblio = document.getElementById("page-biblio");
+      const contentBody = document.getElementById("biblioContentBody");
+      applyBreakMarkersToItems(contentBody, pageBiblio, ".biblio-entry-item");
+
+      const pageSummary = document.getElementById("page-summary");
+      applyBreakMarkersToItems(
+        pageSummary,
+        pageSummary,
+        "table.summary-table:not(.summary-grand-total-table)"
+      );
     }
 
     function updateCitationStyle() {
@@ -1118,37 +1399,83 @@
       }
     }
 
-    function triggerDataExport(format) {
-      const items = document.querySelectorAll(".biblio-entry-item");
-      if (items.length === 0) {
-        alert("No entries available to export.");
-        return;
-      }
+    function insertBookToHeaderSpacers() {
+      const container = document.getElementById("biblioContentBody");
+      if (!container) return;
 
-      const form = document.getElementById("exportForm");
-      if (!form) {
-        alert("Server export is only available for authorized staff accounts.");
-        return;
-      }
+      container.querySelectorAll(".section-end-spacer").forEach(el => el.remove());
 
-      const styleSelect = document.getElementById("citationStyleSelect");
-      const styleInput = document.getElementById("exportStyleInput");
-      if (styleSelect && styleInput) {
-        styleInput.value = styleSelect.value;
-      }
+      container.querySelectorAll(".course-block .biblio-list").forEach(list => {
+        if (!list.querySelector(".biblio-entry-item")) return;
 
-      const container = document.getElementById("entriesInputs");
-      container.innerHTML = "";
-      items.forEach(item => {
-        const input = document.createElement("input");
-        input.type = "hidden";
-        input.name = "selected_entries";
-        input.value = item.dataset.id;
-        container.appendChild(input);
+        const block = list.closest(".course-block");
+        const nextInBlock = list.nextElementSibling;
+        const nextAfterBlock = block ? block.nextElementSibling : null;
+
+        const hasNextHeader =
+          (nextInBlock && nextInBlock.matches(".year-header, .semester-header, .course-header")) ||
+          (nextAfterBlock && nextAfterBlock.matches(".year-header, .semester-header, .course-header, .course-block"));
+
+        if (hasNextHeader) {
+          const spacer = document.createElement("div");
+          spacer.className = "section-end-spacer";
+          spacer.setAttribute("aria-hidden", "true");
+          list.insertAdjacentElement("afterend", spacer);
+        }
       });
+    }
 
-      document.getElementById("exportType").value = format;
-      form.submit();
+    async function appendElementPagesToPdf(pdf, el, sizeCfg, isFirstSection) {
+      const canvas = await html2pdf()
+        .from(el)
+        .set({
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "white",
+            scrollX: 0,
+            scrollY: 0
+          }
+        })
+        .toCanvas()
+        .get("canvas");
+
+      const printableWidthIn = sizeCfg.widthIn - 1.0; // 0.5in left + 0.5in right
+      const printableHeightIn = sizeCfg.heightIn - 0.6 - 0.6; // 0.6in top + 0.6in bottom
+      const pxPerIn = canvas.width / printableWidthIn;
+      const pageSliceHeightPx = Math.floor(printableHeightIn * pxPerIn);
+
+      let yOffsetPx = 0;
+      let pageIndex = 0;
+
+      while (yOffsetPx < canvas.height) {
+        const sliceH = Math.min(pageSliceHeightPx, canvas.height - yOffsetPx);
+        const pageCanvas = document.createElement("canvas");
+        pageCanvas.width = canvas.width;
+        pageCanvas.height = sliceH;
+
+        const ctx = pageCanvas.getContext("2d");
+        ctx.fillStyle = "white";
+        ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
+        ctx.drawImage(canvas, 0, yOffsetPx, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
+
+        if (!isFirstSection || pageIndex > 0) {
+          pdf.addPage([sizeCfg.widthIn, sizeCfg.heightIn], "portrait");
+        }
+
+        const imgHeightIn = sliceH / pxPerIn;
+        pdf.addImage(
+          pageCanvas.toDataURL("image/jpeg", 0.98),
+          "JPEG",
+          0.5,
+          0.6,
+          printableWidthIn,
+          imgHeightIn
+        );
+
+        yOffsetPx += sliceH;
+        pageIndex += 1;
+      }
     }
 
     async function downloadDirectPDF() {
@@ -1158,50 +1485,90 @@
         return;
       }
 
+      const sizeCfg = getSelectedPageSize();
       const reportElement = document.getElementById("reportContainer");
+      const biblioEl = document.getElementById("page-biblio");
+      const summaryEl = document.getElementById("page-summary");
       const badges = document.querySelectorAll(".page-label-badge");
       const pages = document.querySelectorAll(".page-view");
-
-      reportElement.classList.add("is-pdf-exporting");
-      badges.forEach(b => b.style.display = "none");
-      pages.forEach(p => {
-        p.style.boxShadow = "none";
-        p.style.minHeight = "auto";
-        p.style.padding = "0";
-        p.style.width = "100%";
-        p.style.margin = "0 auto";
-      });
+      const mainEl = document.querySelector("main");
+      const prevMainDisplay = mainEl ? mainEl.style.display : "";
+      const prevMainPadding = mainEl ? mainEl.style.padding : "";
 
       const opt = {
-        margin: [0.55, 0.5, 0.55, 0.5],
-        filename: "Bibliography_Report.pdf",
+        margin: [0.6, 0.5, 0.6, 0.5],
+        filename: "Bibliography_Report_TEST.pdf",
         image: { type: "jpeg", quality: 0.98 },
-        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
-        jsPDF: { unit: "in", format: "letter", orientation: "portrait" },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "white",
+          scrollX: 0,
+          scrollY: 0
+        },
+        jsPDF: {
+          unit: "in",
+          format: [sizeCfg.widthIn, sizeCfg.heightIn],
+          orientation: "portrait"
+        },
         pagebreak: {
           mode: ["css", "legacy"],
-          after: "#page-biblio",
           avoid: [".biblio-entry-item", ".summary-table tr"]
         }
       };
 
+      if (mainEl) {
+        mainEl.style.display = "block";
+        mainEl.style.padding = "0";
+      }
+
+      reportElement.classList.add("is-pdf-exporting");
+
+      // Remove page break indicators during export so neither text nor lines render
+      reportElement.querySelectorAll(".page-break-marker").forEach(el => el.remove());
+
+      badges.forEach(b => (b.style.display = "none"));
+      pages.forEach(p => {
+        p.style.boxShadow = "none";
+        p.style.minHeight = "auto";
+        p.style.padding = "0";
+        p.style.width = "7.5in";
+        p.style.maxWidth = "7.5in";
+        p.style.margin = "0 auto";
+      });
+
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
       try {
-        await html2pdf().set(opt).from(reportElement).save();
+        const worker = html2pdf().set(opt).from(biblioEl).toPdf();
+        const pdf = await worker.get("pdf");
+
+        if (summaryEl) {
+          await appendElementPagesToPdf(pdf, summaryEl, sizeCfg, false);
+        }
+
+        pdf.save("Bibliography_Report_TEST.pdf");
       } finally {
+        if (mainEl) {
+          mainEl.style.display = prevMainDisplay;
+          mainEl.style.padding = prevMainPadding;
+        }
         reportElement.classList.remove("is-pdf-exporting");
-        badges.forEach(b => b.style.display = "");
+        badges.forEach(b => (b.style.display = ""));
         pages.forEach(p => {
           p.style.boxShadow = "";
-          p.style.minHeight = "";
+          p.style.minHeight = `${sizeCfg.heightIn}in`;
           p.style.padding = "";
           p.style.width = "";
+          p.style.maxWidth = "";
           p.style.margin = "";
         });
+
+        requestAnimationFrame(renderPageBreakIndicators);
       }
     }
 
     function refreshPageSession() {
-      // Clear any report-specific session/local storage keys if used
       try {
         Object.keys(sessionStorage).forEach(key => {
           if (key.startsWith("biblio_") || key.startsWith("report_")) {
@@ -1209,10 +1576,8 @@
           }
         });
       } catch (e) {
-        // Ignore storage access errors in restricted contexts
       }
 
-      // Reset visible controls on this page before leaving
       const styleSelect = document.getElementById("citationStyleSelect");
       if (styleSelect) styleSelect.value = "apa";
 
@@ -1242,6 +1607,8 @@
 
       normalizeLabels();
       groupSummaryByYearAndSemester();
+      insertBookToHeaderSpacers();
+      updatePageSize();
       updateCitationStyle();
     });
 
@@ -1249,13 +1616,28 @@
       if (event.persisted) {
         normalizeLabels();
         groupSummaryByYearAndSemester();
+        insertBookToHeaderSpacers();
+        updatePageSize();
         updateCitationStyle();
       }
     });
+
+    
+    function scrollToPageEdge(target) {
+      const topPosition = target === "bottom"
+        ? Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)
+        : 0;
+
+      window.scrollTo({
+        top: topPosition,
+        behavior: "smooth"
+      });
+    }
   </script>
 
 </body>
 </html>
+
 
 
 
