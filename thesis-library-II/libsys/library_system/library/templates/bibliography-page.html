@@ -11,6 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
 
 <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -233,7 +236,6 @@
       background-color: #FFC000;
       background-color: blue;
       background-color: #0e1a80;
-
       /* background-color: #e9ecef; */
       /* color: black; */
       color: white;
@@ -241,7 +243,7 @@
       padding: 3px 8px;
       text-align: center;
       font-weight: 600;
-      font-size: 11px;
+      font-size: 10px;
       break-after: avoid;
       page-break-after: avoid;
     }
@@ -316,8 +318,7 @@
       max-width: 100%;
       margin-left: auto;
       margin-right: auto;
-      border-collapse: separate;
-      border-spacing: 0;
+      border-collapse: collapse;
       margin-top: 0;
       margin-bottom: 10px;
       font-size: 9px;
@@ -589,7 +590,7 @@
     }
 
     .section-end-spacer {
-      height: 18px;
+      /* height: 18px; */
       width: 100%;
     }
 
@@ -714,6 +715,14 @@
               {% endif %}
             </select>
           </div>
+
+          <button type="button" class="btn-export btn-print" onclick="testVectorPdf()">
+            <i class="fas fa-file-alt"></i> Test Text PDF
+          </button>
+
+          <button type="button" class="btn-export btn-print" onclick="testBiblioVectorPdf()">
+            <i class="fas fa-book"></i> Test Biblio Text PDF
+          </button>
 
           <button type="button" class="btn-export btn-download" onclick="handleDownload()">
             <i class="fas fa-download"></i> Download
@@ -1082,6 +1091,13 @@
       return original;
     }
 
+    function testVectorPdf() {
+      const doc = buildVectorTextTestPdf(getSelectedPageSize());
+      if (doc) {
+        doc.save("Vector_Text_Test.pdf");
+      }
+    }
+
     function normalizeCourseHeaders() {
       const codeByTitle = {};
       document.querySelectorAll(".summary-course-row").forEach(row => {
@@ -1427,6 +1443,27 @@
     }
 
     async function appendElementPagesToPdf(pdf, el, sizeCfg, isFirstSection) {
+      // Measure safe cut points from the live DOM (CSS px from the top of el)
+      const elRect = el.getBoundingClientRect();
+      const safeCutsCss = [];
+
+      // Cutting right before any table is fine
+      el.querySelectorAll("table.summary-table").forEach(table => {
+        safeCutsCss.push(table.getBoundingClientRect().top - elRect.top);
+      });
+
+      // Cutting after a course row or Total row is fine, except after the last
+      // course row (that would leave the Total row alone on the next page)
+      el.querySelectorAll(
+        "table.summary-table:not(.summary-grand-total-table) tr.summary-course-row, " +
+        "table.summary-table:not(.summary-grand-total-table) tr.total-row"
+      ).forEach(tr => {
+        const next = tr.nextElementSibling;
+        if (tr.classList.contains("summary-course-row") &&
+            next && next.classList.contains("total-row")) return;
+        safeCutsCss.push(tr.getBoundingClientRect().bottom - elRect.top);
+      });
+
       const canvas = await html2pdf()
         .from(el)
         .set({
@@ -1441,16 +1478,32 @@
         .toCanvas()
         .get("canvas");
 
-      const printableWidthIn = sizeCfg.widthIn - 1.0; // 0.5in left + 0.5in right
-      const printableHeightIn = sizeCfg.heightIn - 0.6 - 0.6; // 0.6in top + 0.6in bottom
+      const printableWidthIn = sizeCfg.widthIn - 1.0;
+      const printableHeightIn = sizeCfg.heightIn - 0.6 - 0.6;
       const pxPerIn = canvas.width / printableWidthIn;
       const pageSliceHeightPx = Math.floor(printableHeightIn * pxPerIn);
+
+      const canvasPerCss = canvas.width / elRect.width;
+      const cutsPx = safeCutsCss
+        .map(c => Math.round(c * canvasPerCss))
+        .sort((a, b) => a - b);
 
       let yOffsetPx = 0;
       let pageIndex = 0;
 
       while (yOffsetPx < canvas.height) {
-        const sliceH = Math.min(pageSliceHeightPx, canvas.height - yOffsetPx);
+        let endPx = Math.min(yOffsetPx + pageSliceHeightPx, canvas.height);
+
+        // If the page would end mid-content, end it at the last safe cut that fits
+        if (endPx < canvas.height) {
+          let best = 0;
+          for (const c of cutsPx) {
+            if (c > yOffsetPx + 40 && c <= endPx) best = c;
+          }
+          if (best) endPx = best;
+        }
+
+        const sliceH = endPx - yOffsetPx;
         const pageCanvas = document.createElement("canvas");
         pageCanvas.width = canvas.width;
         pageCanvas.height = sliceH;
@@ -1464,19 +1517,28 @@
           pdf.addPage([sizeCfg.widthIn, sizeCfg.heightIn], "portrait");
         }
 
-        const imgHeightIn = sliceH / pxPerIn;
         pdf.addImage(
           pageCanvas.toDataURL("image/jpeg", 0.98),
           "JPEG",
           0.5,
           0.6,
           printableWidthIn,
-          imgHeightIn
+          sliceH / pxPerIn
         );
 
-        yOffsetPx += sliceH;
+        yOffsetPx = endPx;
         pageIndex += 1;
       }
+      }
+
+
+    const PDF_EXPORT_WIDTH_IN = 7.5;
+
+    function getPdfPageHeightPx(sizeCfg) {
+      const printableWidthIn  = sizeCfg.widthIn - 1.0;
+      const printableHeightIn = sizeCfg.heightIn - TOP_MARGIN_IN - BOTTOM_MARGIN_IN;
+      const scale = printableWidthIn / PDF_EXPORT_WIDTH_IN;
+      return (printableHeightIn / scale) * CSS_PX_PER_IN;
     }
 
     function pushHeadersPastPdfPageBreaks(containerEl, sizeCfg) {
@@ -1484,8 +1546,7 @@
 
       containerEl.querySelectorAll(".pdf-header-break-spacer").forEach(el => el.remove());
 
-      const printableHeightIn = sizeCfg.heightIn - TOP_MARGIN_IN - BOTTOM_MARGIN_IN;
-      const printableHeightPx = printableHeightIn * CSS_PX_PER_IN;
+      const printableHeightPx = getPdfPageHeightPx(sizeCfg);   // CHANGED
       if (!printableHeightPx) return [];
 
       const containerRect = containerEl.getBoundingClientRect();
@@ -1575,6 +1636,73 @@
       return insertedSpacers;
     }
 
+    function pushSummaryRowsPastPdfPageBreaks(containerEl, sizeCfg) {
+      if (!containerEl) return [];
+
+      containerEl.querySelectorAll(".pdf-summary-break-spacer").forEach(el => el.remove());
+
+      const printableHeightPx = getPdfPageHeightPx(sizeCfg);
+      if (!printableHeightPx) return [];
+
+      const containerRect = containerEl.getBoundingClientRect();
+      if (!containerRect.height) return [];
+
+      const safetyBufferPx = 6;
+      const insertedSpacers = [];
+
+      const targets = Array.from(containerEl.querySelectorAll("table.summary-table"));
+
+      for (const table of targets) {
+        const rows = Array.from(table.querySelectorAll("tr"));
+
+        for (const row of rows) {
+          const rowRect = row.getBoundingClientRect();
+          if (!rowRect.height) continue;
+
+          const topRel = rowRect.top - containerRect.top;
+          const bottomRel = rowRect.bottom - containerRect.top + safetyBufferPx;
+
+          const startPageIdx = Math.floor(topRel / printableHeightPx);
+          const endPageIdx = Math.floor((bottomRel - 1) / printableHeightPx);
+
+          if (endPageIdx > startPageIdx) {
+            const nextPageTopRel = endPageIdx * printableHeightPx;
+            const spacerHeightPx = Math.max(0, Math.ceil(nextPageTopRel - topRel));
+
+            if (spacerHeightPx > 0) {
+              // CHANGED (2): everything from here to insertedSpacers.push(spacer)
+              // replaces the old <div> spacer block
+              const isFirstRowInTable = row === table.querySelector("tr");
+              let spacer;
+
+              if (isFirstRowInTable) {
+                // whole table moves down, so a div before the table is valid
+                spacer = document.createElement("div");
+                spacer.style.cssText = `width:100%;height:${spacerHeightPx}px`;
+                table.insertAdjacentElement("beforebegin", spacer);
+              } else {
+                // inside a table the spacer must be a real <tr><td>
+                const colCount = table.querySelectorAll("colgroup col").length || 5;
+                spacer = document.createElement("tr");
+                const td = document.createElement("td");
+                td.colSpan = colCount;
+                td.style.cssText =
+                  `height:${spacerHeightPx}px;padding:0;border:none;background:#fff`;
+                spacer.appendChild(td);
+                row.insertAdjacentElement("beforebegin", spacer);
+              }
+
+              spacer.className = "pdf-summary-break-spacer";
+              spacer.setAttribute("aria-hidden", "true");
+              insertedSpacers.push(spacer);
+            }
+          }
+        }
+      }
+
+      return insertedSpacers;
+    }
+
     async function downloadDirectPDF() {
       const items = document.querySelectorAll(".biblio-entry-item");
       if (items.length === 0) {
@@ -1652,6 +1780,7 @@
         pdf.save("Bibliography_Report_TEST.pdf");
       } finally {
         headerSpacers.forEach(spacer => spacer.remove());
+        // summarySpacers.forEach(spacer => spacer.remove());
         if (mainEl) {
           mainEl.style.display = prevMainDisplay;
           mainEl.style.padding = prevMainPadding;
@@ -1668,6 +1797,415 @@
         });
 
         requestAnimationFrame(renderPageBreakIndicators);
+      }
+    }
+
+
+    function buildVectorTextTestPdf(sizeCfg) {
+      const { jsPDF } = window.jspdf || {};
+      const PdfClass = jsPDF || window.jsPDF;
+      if (!PdfClass) {
+        alert("jsPDF constructor not found on window.");
+        return null;
+      }
+
+      const doc = new PdfClass({
+        unit: "in",
+        format: [sizeCfg.widthIn, sizeCfg.heightIn],
+        orientation: "portrait"
+      });
+
+      const leftMargin = 0.5;
+      const topMargin = 0.6;
+      const printableWidth = sizeCfg.widthIn - leftMargin * 2;
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(13);
+      doc.text("HENRY LUCE III LIBRARY", sizeCfg.widthIn / 2, topMargin + 0.15, {
+        align: "center"
+      });
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.text("Central Philippine University — Real Vector Text Prototype", sizeCfg.widthIn / 2, topMargin + 0.35, {
+        align: "center"
+      });
+
+      // Sample wrapped text block to check line wrapping & selectability
+      const sampleText =
+        "This is selectable PDF text rendered directly with jsPDF rather than rasterized via html2canvas.";
+      const wrappedLines = doc.splitTextToSize(sampleText, printableWidth);
+      doc.text(wrappedLines, leftMargin, topMargin + 0.7);
+
+      return doc;
+    }
+
+    function parseCitationSegments(htmlOrText) {
+      const container = document.createElement("div");
+      container.innerHTML = htmlOrText || "";
+      const segments = [];
+
+      function walk(node, isItalic) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.textContent;
+          if (text) {
+            segments.push({ text, italic: isItalic });
+          }
+          return;
+        }
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          const tag = node.tagName.toLowerCase();
+          const nextItalic = isItalic || tag === "em" || tag === "i";
+          Array.from(node.childNodes).forEach(child => walk(child, nextItalic));
+        }
+      }
+
+      Array.from(container.childNodes).forEach(child => walk(child, false));
+      return segments;
+    }
+
+    function drawRichTextLines(doc, segments, x, startY, maxWidth, fontSize, lineHeightIn) {
+      doc.setFontSize(fontSize);
+
+      // Tokenize into words preserving spaces so line wrapping matches real word boundaries
+      const tokens = [];
+      segments.forEach(seg => {
+        const parts = seg.text.split(/(\s+)/);
+        parts.forEach(part => {
+          if (!part) return;
+          tokens.push({
+            text: part,
+            italic: seg.italic,
+            width: doc.setFont("helvetica", seg.italic ? "italic" : "normal").getTextWidth(part)
+          });
+        });
+      });
+
+      const lines = [];
+      let currentLine = [];
+      let currentWidth = 0;
+
+      tokens.forEach(tok => {
+        const isSpace = /^\s+$/.test(tok.text);
+        if (currentLine.length === 0 && isSpace) {
+          return; // skip leading space at start of a line
+        }
+
+        if (currentWidth + tok.width > maxWidth && currentLine.length > 0) {
+          lines.push(currentLine);
+          currentLine = isSpace ? [] : [tok];
+          currentWidth = isSpace ? 0 : tok.width;
+        } else {
+          currentLine.push(tok);
+          currentWidth += tok.width;
+        }
+      });
+
+      if (currentLine.length > 0) {
+        lines.push(currentLine);
+      }
+
+      let y = startY;
+      lines.forEach(lineTokens => {
+        let cursorX = x;
+        lineTokens.forEach(tok => {
+          doc.setFont("helvetica", tok.italic ? "italic" : "normal");
+          doc.text(tok.text, cursorX, y);
+          cursorX += tok.width;
+        });
+        y += lineHeightIn;
+      });
+
+      return y;
+    }
+
+    function buildBibliographyVectorPdf(sizeCfg) {
+      const { jsPDF } = window.jspdf || {};
+      const PdfClass = jsPDF || window.jsPDF;
+      if (!PdfClass) {
+        alert("jsPDF constructor not found on window.");
+        return null;
+      }
+
+      const doc = new PdfClass({
+        unit: "in",
+        format: [sizeCfg.widthIn, sizeCfg.heightIn],
+        orientation: "portrait"
+      });
+
+      const leftMargin = 0.5;
+      const rightMargin = 0.5;
+      const topMargin = 0.6;
+      const bottomMargin = 0.6;
+      const printableWidth = sizeCfg.widthIn - leftMargin - rightMargin;
+      const maxY = sizeCfg.heightIn - bottomMargin;
+      const centerX = sizeCfg.widthIn / 2;
+
+      // CSS-matched dimensions (converted from px at ~96dpi to PDF pt/in)
+      const yearFontPt = 8.5;      // ~11px
+      const semFontPt = 7.75;      // ~10px
+      const courseFontPt = 7.75;   // ~10px
+      const rangeFontPt = 7.0;     // ~9px
+
+      const yearH = 0.21;
+      const semH = 0.19;
+      const courseH = 0.19;
+      const rangeH = 0.16;
+
+      const entryFontPt = 7.0;      // ~9px
+      const entryLineH = 0.09;     // breathing room between wrapped lines
+      const entryGapAfter = 0.0;  // light separation between entries
+      const entryIndent = 0.045;
+      const entryWidth = printableWidth - entryIndent;
+
+      let y = topMargin;
+
+      function ensureSpace(neededHeight) {
+        if (y + neededHeight > maxY) {
+          doc.addPage([sizeCfg.widthIn, sizeCfg.heightIn], "portrait");
+          y = topMargin;
+        }
+      }
+
+      function drawBanner(text, {
+        fillRgb,
+        textRgb,
+        fontSize,
+        heightIn,
+        bold = true,
+        align = "center",
+        borderBottomRgba = null
+      }) {
+        const cleanText = (text || "").trim();
+        if (!cleanText) return;
+
+        doc.setFillColor(...fillRgb);
+        doc.rect(leftMargin, y, printableWidth, heightIn, "F");
+
+        doc.setTextColor(...textRgb);
+        doc.setFont("helvetica", bold ? "bold" : "normal");
+        doc.setFontSize(fontSize);
+
+        const textY = y + heightIn * 0.68;
+        if (align === "left") {
+          doc.text(cleanText, leftMargin + 0.08, textY, { align: "left" });
+        } else {
+          doc.text(cleanText, centerX, textY, { align: "center" });
+        }
+
+        if (borderBottomRgba) {
+          doc.setDrawColor(...borderBottomRgba);
+          doc.setLineWidth(0.007);
+          doc.line(leftMargin, y + heightIn, leftMargin + printableWidth, y + heightIn);
+        }
+
+        doc.setTextColor(0, 0, 0);
+        y += heightIn;
+      }
+
+      function estimateEntryHeight(entry) {
+        if (!entry) return 0;
+        const citHtml = entry.querySelector(".citation-text")?.innerHTML || entry.textContent || "";
+        const segments = parseCitationSegments(citHtml);
+        doc.setFontSize(entryFontPt);
+        const plainText = segments.map(s => s.text).join("");
+        const estLines = Math.max(1, doc.splitTextToSize(plainText, entryWidth).length);
+        return estLines * entryLineH + entryGapAfter + 0.02;
+      }
+
+      function drawSingleEntry(entry) {
+        const citHtml = entry.querySelector(".citation-text")?.innerHTML || entry.textContent || "";
+        const segments = parseCitationSegments(citHtml);
+
+        doc.setFontSize(entryFontPt);
+        const plainText = segments.map(s => s.text).join("");
+        const estLines = Math.max(1, doc.splitTextToSize(plainText, entryWidth).length);
+        const neededHeight = estLines * entryLineH + entryGapAfter;
+
+        ensureSpace(neededHeight);
+        y = drawRichTextLines(
+          doc,
+          segments,
+          leftMargin + entryIndent,
+          y + 0.105,
+          entryWidth,
+          entryFontPt,
+          entryLineH
+        );
+        y += entryGapAfter;
+      }
+
+      function renderBannerItem(item) {
+        if (item.type === "year") {
+          drawBanner(item.text, {
+            fillRgb: [14, 26, 128],
+            textRgb: [255, 255, 255],
+            fontSize: yearFontPt,
+            heightIn: yearH,
+            bold: true,
+            align: "center"
+          });
+        } else if (item.type === "semester") {
+          drawBanner(item.text, {
+            fillRgb: [14, 26, 128],
+            textRgb: [255, 255, 255],
+            fontSize: semFontPt,
+            heightIn: semH,
+            bold: true,
+            align: "center",
+            borderBottomRgba: [115, 115, 115]
+          });
+        } else if (item.type === "course") {
+          drawBanner(item.text, {
+            fillRgb: [255, 192, 0],
+            textRgb: [0, 0, 0],
+            fontSize: courseFontPt,
+            heightIn: courseH,
+            bold: true,
+            align: "left",
+            borderBottomRgba: [178, 178, 178]
+          });
+        } else if (item.type === "range") {
+          drawBanner(item.text, {
+            fillRgb: [233, 236, 239],
+            textRgb: [0, 0, 0],
+            fontSize: rangeFontPt,
+            heightIn: rangeH,
+            bold: true,
+            align: "center"
+          });
+          y += 0.08; // ~8px margin-bottom on .years-range
+        }
+      }
+
+      // 1. Header block matching .biblio-header
+      const deptName = (
+        document.querySelector("#page-biblio .live-college-name")?.textContent ||
+        document.body.dataset.departmentName ||
+        "DEPARTMENT"
+      ).trim().toUpperCase();
+
+      doc.setTextColor(0, 0, 0);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5); // ~14px h3
+      const deptLines = doc.splitTextToSize(deptName, printableWidth);
+      doc.text(deptLines, centerX, y + 0.13, { align: "center" });
+      y += deptLines.length * 0.175; // ~19px line-height
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5); // ~11px p
+      doc.text("Central Philippine University", centerX, y + 0.11, { align: "center" });
+      y += 0.15; // ~16px line-height
+      doc.text("Jaro, Iloilo City, Philippines", centerX, y + 0.11, { align: "center" });
+      y += 0.23; // <br> + spacing before (BIBLIOGRAPHY)
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      doc.text("(BIBLIOGRAPHY)", centerX, y + 0.11, { align: "center" });
+      y += 0.22; // ~14px margin-bottom on .biblio-header
+
+      // 2. Walk #biblioContentBody and keep contiguous header chains + first entry together
+      const contentBody = document.getElementById("biblioContentBody");
+      if (!contentBody) return doc;
+
+      const nodes = Array.from(contentBody.children);
+      let i = 0;
+
+      while (i < nodes.length) {
+        const node = nodes[i];
+
+        if (node.matches(".year-header, .semester-header")) {
+          const headerChain = [];
+          let cursorIdx = i;
+          let topSpacing = node.matches(".year-header") && y > topMargin + 0.05 ? 0.12 : 0; // ~12px margin-top
+
+          while (cursorIdx < nodes.length && nodes[cursorIdx].matches(".year-header, .semester-header")) {
+            const hEl = nodes[cursorIdx];
+            headerChain.push({
+              type: hEl.matches(".year-header") ? "year" : "semester",
+              text: (hEl.textContent || "").trim()
+            });
+            cursorIdx += 1;
+          }
+
+          if (cursorIdx < nodes.length && nodes[cursorIdx].matches(".course-block")) {
+            const firstCourseBlock = nodes[cursorIdx];
+            const cTitle = (firstCourseBlock.querySelector(".course-header")?.textContent || "").trim();
+            const yRange = (firstCourseBlock.querySelector(".years-range")?.textContent || "").trim();
+            const firstEntry = firstCourseBlock.querySelector(".biblio-entry-item");
+
+            if (cTitle) headerChain.push({ type: "course", text: cTitle });
+            if (yRange) headerChain.push({ type: "range", text: yRange });
+
+            const chainHeight =
+              topSpacing +
+              headerChain.reduce((sum, item) => {
+                if (item.type === "year") return sum + yearH;
+                if (item.type === "semester") return sum + semH;
+                if (item.type === "course") return sum + courseH;
+                return sum + rangeH + 0.08;
+              }, 0) +
+              (firstEntry ? estimateEntryHeight(firstEntry) : 0);
+
+            ensureSpace(chainHeight);
+            if (y === topMargin) topSpacing = 0;
+            y += topSpacing;
+
+            headerChain.forEach(item => renderBannerItem(item));
+
+            const entries = Array.from(firstCourseBlock.querySelectorAll(".biblio-entry-item"));
+            entries.forEach(entry => drawSingleEntry(entry));
+            y += 0.08; // ~8px margin-bottom on .course-block
+
+            i = cursorIdx + 1;
+          } else {
+            const chainHeight =
+              topSpacing +
+              headerChain.reduce((sum, item) => sum + (item.type === "year" ? yearH : semH), 0);
+
+            ensureSpace(chainHeight);
+            if (y === topMargin) topSpacing = 0;
+            y += topSpacing;
+
+            headerChain.forEach(item => renderBannerItem(item));
+            i = cursorIdx;
+          }
+        } else if (node.matches(".course-block")) {
+          const courseTitle = (node.querySelector(".course-header")?.textContent || "").trim();
+          const yearRange = (node.querySelector(".years-range")?.textContent || "").trim();
+          const entries = Array.from(node.querySelectorAll(".biblio-entry-item"));
+          const firstEntry = entries[0];
+
+          const groupItems = [];
+          if (courseTitle) groupItems.push({ type: "course", text: courseTitle });
+          if (yearRange) groupItems.push({ type: "range", text: yearRange });
+
+          const groupHeight =
+            groupItems.reduce((sum, item) => {
+              if (item.type === "course") return sum + courseH;
+              return sum + rangeH + 0.08;
+            }, 0) +
+            (firstEntry ? estimateEntryHeight(firstEntry) : 0.16);
+
+          ensureSpace(groupHeight);
+
+          groupItems.forEach(item => renderBannerItem(item));
+
+          entries.forEach(entry => drawSingleEntry(entry));
+          y += 0.08;
+          i += 1;
+        } else {
+          i += 1;
+        }
+      }
+
+      return doc;
+    }
+
+    function testBiblioVectorPdf() {
+      const doc = buildBibliographyVectorPdf(getSelectedPageSize());
+      if (doc) {
+        doc.save("Bibliography_Vector_Test.pdf");
       }
     }
 

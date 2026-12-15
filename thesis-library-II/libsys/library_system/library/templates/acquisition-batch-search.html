@@ -743,6 +743,45 @@
     .score-low {
       border-bottom: 2px solid red;
     }
+
+
+    /* FLOATING SCROLL TO TOP / BOTTOM CONTROLS */
+    .elevator {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .scroll-nav-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid #D19D1C;
+      background-color: #0b125f;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(11, 18, 95, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .scroll-nav-btn:hover {
+      background-color: #16229c;
+      transform: translateY(-2px);
+    }
+
+    .scroll-nav-btn:active {
+      transform: translateY(0);
+    }
+
+
   </style>
 </head>
 
@@ -928,6 +967,25 @@
       </form>
     </div>
   </main>
+
+  <div class="elevator" aria-label="Page scroll controls">
+    <button type="button"
+            class="scroll-nav-btn"
+            id="scrollTopBtn"
+            title="Scroll to top"
+            aria-label="Scroll to top"
+            onclick="scrollToPageEdge('top')">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+    <button type="button"
+            class="scroll-nav-btn"
+            id="scrollBottomBtn"
+            title="Scroll to bottom"
+            aria-label="Scroll to bottom"
+            onclick="scrollToPageEdge('bottom')">
+      <i class="fas fa-arrow-down"></i>
+    </button>
+  </div>
 
   <!-- FOOTER -->
   <footer>
@@ -1690,6 +1748,22 @@
         });
       }
     });
+
+
+
+    
+    function scrollToPageEdge(target) {
+      const topPosition = target === "bottom"
+        ? Math.max(document.body.scrollHeight, document.documentElement.scrollHeight)
+        : 0;
+
+      window.scrollTo({
+        top: topPosition,
+        behavior: "smooth"
+      });
+    }
+
+
   </script>
 
 </body>
