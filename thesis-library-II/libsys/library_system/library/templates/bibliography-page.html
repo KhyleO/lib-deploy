@@ -11,7 +11,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 
@@ -138,15 +137,17 @@
       opacity: 0.92;
     }
 
-    .btn-download { background-color: #0b125f; }
-    .btn-print { background-color: #475569; }
+    .btn-download,
+    .btn-print {
+      background-color: #0b125f;
+    }
+
 
     /* VISIBLE PAPER SHEETS */
     .report-container {
       width: 8.5in;
       max-width: 100%;
-      margin-left: auto;
-      margin-right: auto;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -167,14 +168,22 @@
       position: relative;
       width: 8.5in;
       max-width: 100%;
-      margin-left: auto;
-      margin-right: auto;
       min-height: 11in;
+      margin: 0 auto;
       padding: 0.55in 0.5in;
       background: white;
       color: black;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
       font-size: 10px;
+    }
+
+    .page-break-before {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .section-end-spacer {
+      width: 100%;
     }
 
     /* POSSIBLE PAGE BREAK INDICATOR (SCREEN PREVIEW ONLY) */
@@ -183,7 +192,6 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      /* margin: 20px 0 10px; */
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.4px;
@@ -197,7 +205,9 @@
       border-top: 1.5px dashed #f59e0b;
     }
 
-    .biblio-header, .summary-header {
+    /* BIBLIOGRAPHY & SUMMARY HEADERS */
+    .biblio-header,
+    .summary-header {
       text-align: center;
       font-weight: 600;
       margin-bottom: 14px;
@@ -216,6 +226,28 @@
       font-weight: 500;
     }
 
+    #page-summary .summary-header {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* BIBLIOGRAPHY BANNERS & ENTRIES */
+    .year-header,
+    .semester-header,
+    .course-header,
+    .years-range {
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .year-header,
+    .semester-header,
+    .summary-table .sem-banner td.sem-cell {
+      text-transform: uppercase;
+    }
+
     .year-header {
       background-color: #0e1a80;
       color: white;
@@ -224,8 +256,6 @@
       font-weight: 600;
       font-size: 11px;
       margin-top: 12px;
-      break-after: avoid;
-      page-break-after: avoid;
     }
 
     .year-header:first-child {
@@ -233,47 +263,32 @@
     }
 
     .semester-header {
-      background-color: #FFC000;
-      background-color: blue;
       background-color: #0e1a80;
-      /* background-color: #e9ecef; */
-      /* color: black; */
       color: white;
-      border-bottom: solid 1px rgba(0, 0, 0, 0.45);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.45);
       padding: 3px 8px;
       text-align: center;
       font-weight: 600;
       font-size: 10px;
-      break-after: avoid;
-      page-break-after: avoid;
     }
 
     .course-header {
       background-color: #FFC000;
-      /* background-color: blue; */
-      /* background-color: #e9ecef; */
       color: black;
-      /* color: white; */
-      border-bottom: solid 1px rgba(0, 0, 0, 0.3);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.3);
       padding: 3px 8px;
       font-weight: 600;
       font-size: 10px;
-      break-after: avoid;
-      page-break-after: avoid;
     }
 
     .years-range {
       background-color: #e9ecef;
-      /* background-color: blue; */
       color: black;
-      /* color: white; */
       padding: 2px 12px;
       text-align: center;
       font-weight: 600;
       font-size: 9px;
       margin-bottom: 8px;
-      break-after: avoid;
-      page-break-after: avoid;
     }
 
     .course-block {
@@ -316,11 +331,8 @@
     .summary-table {
       width: 95%;
       max-width: 100%;
-      margin-left: auto;
-      margin-right: auto;
+      margin: 0 auto 10px;
       border-collapse: collapse;
-      margin-top: 0;
-      margin-bottom: 10px;
       font-size: 9px;
       line-height: 13px;
       table-layout: fixed;
@@ -351,7 +363,7 @@
       word-break: break-word;
     }
 
-    /* Outer left/right frame on summary rows */
+    /* Outer left/right & top/bottom table borders */
     .summary-table tr th:first-child,
     .summary-table tr td:first-child {
       border-left: 1px solid black;
@@ -362,34 +374,32 @@
       border-right: 1px solid black;
     }
 
-    /* Vertical column dividers between cells */
-    .summary-table .col-header th:not(:first-child),
-    .summary-table .summary-course-row td:not(:first-child),
-    .summary-table .total-row td:not(:first-child):not(.blank-total-spacer),
-    .summary-table.summary-grand-total-table .total-row th:not(:first-child) {
-      border-left: 1px solid black;
-      border-bottom: solid 1px black;
-    }
-
-    /* Top border on the first row of each table */
     .summary-table thead tr:first-child th,
     .summary-table thead tr:first-child td {
       border-top: 1px solid black;
     }
 
-    /* Horizontal dividers between rows (skipping bottom border on course spacer-cell) */
+    .summary-table tbody:last-child tr:last-child td,
+    .summary-table thead tr:last-child td {
+      border-bottom: 1px solid black;
+    }
+
+    /* Inner column & row dividers */
+    .summary-table .col-header th:not(:first-child),
+    .summary-table .summary-course-row td:not(:first-child),
+    .summary-table .total-row td:not(:first-child):not(.blank-total-spacer),
+    .summary-table.summary-grand-total-table .total-row th:not(:first-child) {
+      border-left: 1px solid black;
+      border-bottom: 1px solid black;
+    }
+
     .summary-table .col-header th,
     .summary-table .summary-course-row td:not(.spacer-cell),
     .summary-table .total-row td {
       border-bottom: 1px solid black;
     }
 
-    /* Bottom frame on the last row of each table */
-    .summary-table tbody:last-child tr:last-child td,
-    .summary-table thead tr:last-child td {
-      border-bottom: 1px solid black;
-    }
-
+    /* Summary section & row styling */
     .summary-table .year-row th {
       background-color: #0e1a80;
       color: white;
@@ -398,7 +408,6 @@
       font-size: 10px;
       padding: 3px 6px;
       text-transform: uppercase;
-      margin-top: 0;
     }
 
     .summary-table .sem-banner td.sem-cell {
@@ -409,7 +418,6 @@
       font-size: 9px;
     }
 
-    /* === CHANGED: Vertical dividers on semester banner spacer cell === */
     .summary-table .sem-banner td.spacer-cell {
       background-color: #FFC000;
       border-left: 1px solid black;
@@ -433,14 +441,12 @@
       font-size: 9px;
     }
 
-    /* === CHANGED: Vertical dividers on header spacer cell (th.spacer-cell) === */
     .summary-table .col-header th.spacer-cell {
       background-color: white;
       border-left: 1px solid black;
       border-bottom: 1px solid black;
     }
 
-    /* === CHANGED: Vertical dividers on course row spacer cell (td.spacer-cell) === */
     .summary-table .summary-course-row td.spacer-cell {
       border-left: 1px solid black;
       border-bottom: 1px solid black;
@@ -480,90 +486,12 @@
       font-size: 9px;
     }
 
+    /* ALIGNMENT HELPERS */
     .text-center { text-align: center; }
     .text-right { text-align: right; }
     .text-left { text-align: left; }
 
-    .is-pdf-exporting .biblio-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .is-pdf-exporting .print-checkbox {
-      flex: 0 0 14px;
-      width: 14px;
-    }
-
-    .is-pdf-exporting .citation-text {
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    .is-pdf-exporting .page-break-marker,
-    .is-pdf-exporting .page-break-marker::before,
-    .is-pdf-exporting .page-break-marker::after {
-      visibility: hidden !important;
-      opacity: 0 !important;
-      color: transparent !important;
-      border-color: transparent !important;
-      background: transparent !important;
-    }
-
-    .is-pdf-exporting .page-break-marker::before,
-    .is-pdf-exporting .page-break-marker::after {
-      border-top: 1.5px solid #ffffff !important;
-      border-top-color: #ffffff !important;
-      border-color: #ffffff !important;
-      background: #ffffff !important;
-    }
-    
-    /* === CONSISTENT CENTERING & SIDE SPACE DIVISION ACROSS PDF & PRINT === */
-    .is-pdf-exporting {
-      width: 7.5in !important;
-      max-width: 7.5in !important;
-      margin: 0 auto !important;
-      gap: 0 !important;
-    }
-
-    .is-pdf-exporting .page-view {
-      width: 7.5in !important;
-      max-width: 7.5in !important;
-      margin: 0 auto !important;
-      padding: 0 !important;
-      box-shadow: none !important;
-      min-height: auto !important;
-    }
-
-    .is-pdf-exporting #page-summary {
-      break-before: page;
-      page-break-before: always;
-    }
-
-    .is-pdf-exporting .summary-table {
-      width: 95% !important;
-      margin: 0 auto 10px !important;
-    }
-
-    .page-break-before {
-      break-before: page;
-      page-break-before: always;
-    }
-
-    .is-pdf-exporting .year-header,
-    .is-pdf-exporting .semester-header,
-    .is-pdf-exporting .course-header,
-    .is-pdf-exporting .years-range {
-      break-after: avoid;
-      page-break-after: avoid;
-    }
-
-    .is-pdf-exporting .biblio-entry-item,
-    .is-pdf-exporting .summary-table tr {
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-
+    /* FOOTER & PAGE RULES */
     footer {
       background: #0b125f;
       color: white;
@@ -580,18 +508,6 @@
     @page summary {
       size: letter portrait;
       margin: 0.6in 0.5in 0.6in 0.5in;
-    }
-
-    #page-summary .summary-header {
-      break-inside: avoid;
-      page-break-inside: avoid;
-      break-after: avoid;
-      page-break-after: avoid;
-    }
-
-    .section-end-spacer {
-      /* height: 18px; */
-      width: 100%;
     }
 
     @media print {
@@ -615,7 +531,8 @@
       .page-label-badge,
       .page-break-marker,
       .elevator,
-      footer {
+      footer,
+      .section-end-spacer {
         display: none !important;
       }
 
@@ -639,13 +556,7 @@
         break-after: auto;
         page-break-after: auto;
       }
-
-      .section-end-spacer {
-        display: none !important;
-      }
     }
-
-
 
 
 
@@ -715,14 +626,6 @@
               {% endif %}
             </select>
           </div>
-
-          <button type="button" class="btn-export btn-print" onclick="testVectorPdf()">
-            <i class="fas fa-file-alt"></i> Test Text PDF
-          </button>
-
-          <button type="button" class="btn-export btn-print" onclick="testBiblioVectorPdf()">
-            <i class="fas fa-book"></i> Test Biblio Text PDF
-          </button>
 
           <button type="button" class="btn-export btn-download" onclick="handleDownload()">
             <i class="fas fa-download"></i> Download
@@ -1089,15 +992,87 @@
       }
 
       return original;
-    }
+    } 
 
-    function testVectorPdf() {
-      const doc = buildVectorTextTestPdf(getSelectedPageSize());
-      if (doc) {
-        doc.save("Vector_Text_Test.pdf");
-      }
-    }
+    const MINOR_TITLE_WORDS = new Set([
+      "a", "an", "and", "as", "at", "but", "by", "for", "in", "nor",
+      "of", "on", "or", "so", "the", "to", "up", "yet", "with", 
+    ]);
 
+    const PRESERVED_TITLE_WORDS = {
+      // Colleges
+      cares: "CARES", cas: "CAS", cba: "CBA", ccs: "CCS", coe: "COE",
+      coed: "COED", chm: "CHM", cmls: "CMLS", col: "COL", con: "CON",
+      cop: "COP", cot: "COT", jhs: "JHS", shs: "SHS",
+
+      // CARES programs
+
+      // CAS programs
+
+      // CBA programs
+
+      // CCS programs
+      cs: "CS", it: "IT", dmia: "DMIA", blis: "BLIS",
+
+      // COE programs
+
+      // COED programs
+      
+      // CHM programs
+
+      // CMLS programs
+
+      // COL programs
+
+      // CON programs
+
+      // COP programs
+
+      // COT programs
+
+
+      // Computing
+      ai: "AI", ml: "ML", dl: "DL", nlp: "NLP", cv: "CV",
+      it: "IT", cs: "CS", iot: "IoT", ui: "UI", ux: "UX",
+      db: "DB", sql: "SQL", api: "API", bi: "BI", olap: "OLAP",
+      etl: "ETL", os: "OS", oop: "OOP",
+
+      // Roman numerals
+      ii: "II", iii: "III", iv: "IV", vi: "VI", 
+      vii: "VII", viii: "VIII", ix: "IX",
+    };
+
+    function toTitleCase(rawText) {
+      const text = (rawText || "").trim();
+      if (!text) return "";
+
+      let isStartOfPhrase = true;
+
+      return text
+        .toLowerCase()
+        .replace(/([a-z0-9']+)|([^a-z0-9']+)/gi, (token, word, punct) => {
+          if (punct) {
+            if (/[-:/(]/.test(punct)) {
+              isStartOfPhrase = true;
+            }
+            return punct;
+          }
+
+          if (Object.prototype.hasOwnProperty.call(PRESERVED_TITLE_WORDS, word)) {
+            isStartOfPhrase = false;
+            return PRESERVED_TITLE_WORDS[word];
+          }
+
+          const shouldCapitalize = isStartOfPhrase || !MINOR_TITLE_WORDS.has(word);
+          isStartOfPhrase = false;
+
+          if (!shouldCapitalize) {
+            return word;
+          }
+          return word.charAt(0).toUpperCase() + word.slice(1);
+        });
+    }
+    
     function normalizeCourseHeaders() {
       const codeByTitle = {};
       document.querySelectorAll(".summary-course-row").forEach(row => {
@@ -1111,17 +1086,40 @@
       document.querySelectorAll(".raw-course-label").forEach(el => {
         const rawText = (el.textContent || "").trim();
         const explicitCode = (el.dataset.courseCode || "").trim();
+        const codePrefixMatch = rawText.match(/^([A-Za-z]{2,}\s*\d+[A-Za-z0-9-]*)\s*-\s*(.+)$/);
 
-        if (explicitCode && !rawText.toUpperCase().startsWith(explicitCode.toUpperCase())) {
-          el.textContent = `${explicitCode} - ${rawText}`;
-          return;
-        }
+        const code = explicitCode || (codePrefixMatch ? codePrefixMatch[1].trim() : "");
+        const rawTitle = codePrefixMatch ? codePrefixMatch[2].trim() : rawText;
+        const formattedTitle = toTitleCase(rawTitle);
 
-        const matchedCode = codeByTitle[rawText.toLowerCase()];
-        if (matchedCode && !rawText.toUpperCase().startsWith(matchedCode.toUpperCase())) {
-          el.textContent = `${matchedCode} - ${rawText}`;
+        if (code) {
+          el.textContent = `${code.toUpperCase()} - ${formattedTitle}`;
+        } else {
+          const matchedCode = codeByTitle[rawTitle.toLowerCase()];
+          el.textContent = matchedCode
+            ? `${matchedCode.toUpperCase()} - ${formattedTitle}`
+            : formattedTitle;
         }
       });
+
+      document.querySelectorAll(".summary-course-row").forEach(row => {
+        const titleCell = row.querySelectorAll("td")[1];
+        const rawTitle = (row.dataset.courseTitle || titleCell?.textContent || "").trim();
+        if (rawTitle && titleCell) {
+          const formattedTitle = toTitleCase(rawTitle);
+          row.dataset.courseTitle = formattedTitle;
+          titleCell.textContent = formattedTitle;
+        }
+      });
+    }
+
+    function formatCourseBannerForPdf(rawBanner) {
+      const clean = (rawBanner || "").trim();
+      const match = clean.match(/^([A-Za-z]{2,}\s*\d+[A-Za-z0-9-]*)\s*-\s*(.+)$/);
+      if (match) {
+        return `${match[1].trim().toUpperCase()} - ${toTitleCase(match[2])}`;
+      }
+      return toTitleCase(clean);
     }
 
     function applyYearBreakBefore(targetYearLower = "second year") {
@@ -1410,7 +1408,15 @@
     function handleDownload() {
       const format = document.getElementById("downloadFormatSelect").value;
       if (format === "pdf") {
-        downloadDirectPDF();
+        const items = document.querySelectorAll(".biblio-entry-item");
+        if (items.length === 0) {
+          alert("No entries available to download.");
+          return;
+        }
+        const doc = bibliographyDownload(getSelectedPageSize());
+        if (doc) {
+          doc.save("Bibliography_Report.pdf");
+        }
       } else {
         triggerDataExport(format);
       }
@@ -1442,95 +1448,6 @@
       });
     }
 
-    async function appendElementPagesToPdf(pdf, el, sizeCfg, isFirstSection) {
-      // Measure safe cut points from the live DOM (CSS px from the top of el)
-      const elRect = el.getBoundingClientRect();
-      const safeCutsCss = [];
-
-      // Cutting right before any table is fine
-      el.querySelectorAll("table.summary-table").forEach(table => {
-        safeCutsCss.push(table.getBoundingClientRect().top - elRect.top);
-      });
-
-      // Cutting after a course row or Total row is fine, except after the last
-      // course row (that would leave the Total row alone on the next page)
-      el.querySelectorAll(
-        "table.summary-table:not(.summary-grand-total-table) tr.summary-course-row, " +
-        "table.summary-table:not(.summary-grand-total-table) tr.total-row"
-      ).forEach(tr => {
-        const next = tr.nextElementSibling;
-        if (tr.classList.contains("summary-course-row") &&
-            next && next.classList.contains("total-row")) return;
-        safeCutsCss.push(tr.getBoundingClientRect().bottom - elRect.top);
-      });
-
-      const canvas = await html2pdf()
-        .from(el)
-        .set({
-          html2canvas: {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: "white",
-            scrollX: 0,
-            scrollY: 0
-          }
-        })
-        .toCanvas()
-        .get("canvas");
-
-      const printableWidthIn = sizeCfg.widthIn - 1.0;
-      const printableHeightIn = sizeCfg.heightIn - 0.6 - 0.6;
-      const pxPerIn = canvas.width / printableWidthIn;
-      const pageSliceHeightPx = Math.floor(printableHeightIn * pxPerIn);
-
-      const canvasPerCss = canvas.width / elRect.width;
-      const cutsPx = safeCutsCss
-        .map(c => Math.round(c * canvasPerCss))
-        .sort((a, b) => a - b);
-
-      let yOffsetPx = 0;
-      let pageIndex = 0;
-
-      while (yOffsetPx < canvas.height) {
-        let endPx = Math.min(yOffsetPx + pageSliceHeightPx, canvas.height);
-
-        // If the page would end mid-content, end it at the last safe cut that fits
-        if (endPx < canvas.height) {
-          let best = 0;
-          for (const c of cutsPx) {
-            if (c > yOffsetPx + 40 && c <= endPx) best = c;
-          }
-          if (best) endPx = best;
-        }
-
-        const sliceH = endPx - yOffsetPx;
-        const pageCanvas = document.createElement("canvas");
-        pageCanvas.width = canvas.width;
-        pageCanvas.height = sliceH;
-
-        const ctx = pageCanvas.getContext("2d");
-        ctx.fillStyle = "white";
-        ctx.fillRect(0, 0, pageCanvas.width, pageCanvas.height);
-        ctx.drawImage(canvas, 0, yOffsetPx, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
-
-        if (!isFirstSection || pageIndex > 0) {
-          pdf.addPage([sizeCfg.widthIn, sizeCfg.heightIn], "portrait");
-        }
-
-        pdf.addImage(
-          pageCanvas.toDataURL("image/jpeg", 0.98),
-          "JPEG",
-          0.5,
-          0.6,
-          printableWidthIn,
-          sliceH / pxPerIn
-        );
-
-        yOffsetPx = endPx;
-        pageIndex += 1;
-      }
-      }
-
 
     const PDF_EXPORT_WIDTH_IN = 7.5;
 
@@ -1539,306 +1456,7 @@
       const printableHeightIn = sizeCfg.heightIn - TOP_MARGIN_IN - BOTTOM_MARGIN_IN;
       const scale = printableWidthIn / PDF_EXPORT_WIDTH_IN;
       return (printableHeightIn / scale) * CSS_PX_PER_IN;
-    }
-
-    function pushHeadersPastPdfPageBreaks(containerEl, sizeCfg) {
-      if (!containerEl) return [];
-
-      containerEl.querySelectorAll(".pdf-header-break-spacer").forEach(el => el.remove());
-
-      const printableHeightPx = getPdfPageHeightPx(sizeCfg);   // CHANGED
-      if (!printableHeightPx) return [];
-
-      const containerRect = containerEl.getBoundingClientRect();
-      if (!containerRect.height) return [];
-
-      const safetyBufferPx = 8;
-      const headerSelector = ".year-header, .semester-header, .course-header, .years-range";
-      const headerSet = new Set(containerEl.querySelectorAll(headerSelector));
-      const insertedSpacers = [];
-
-      // Helper to find the next element in document flow (even across wrapper boundaries like .course-block)
-      function getNextFlowElement(el, rootEl) {
-        if (!el) return null;
-        if (el.nextElementSibling) return el.nextElementSibling;
-        let parent = el.parentElement;
-        while (parent && parent !== rootEl) {
-          if (parent.nextElementSibling) return parent.nextElementSibling;
-          parent = parent.parentElement;
-        }
-        return null;
-      }
-
-      // Walk through elements in order so pushing a top-level header (like .year-header)
-      // shifts any nested headers (.semester-header, .course-header, .years-range) with it
-      const allElements = Array.from(containerEl.querySelectorAll("*"));
-      const processedHeaders = new Set();
-
-      allElements.forEach(el => {
-        if (!headerSet.has(el) || processedHeaders.has(el)) return;
-
-        // Collect the full contiguous chain of headers starting at `el`
-        const chain = [el];
-        let cursor = getNextFlowElement(el, containerEl);
-        while (cursor) {
-          if (headerSet.has(cursor)) {
-            chain.push(cursor);
-            processedHeaders.add(cursor);
-            cursor = getNextFlowElement(cursor, containerEl);
-          } else if (cursor.matches(".course-block")) {
-            const innerHeader = cursor.querySelector(headerSelector);
-            if (innerHeader && headerSet.has(innerHeader)) {
-              chain.push(innerHeader);
-              processedHeaders.add(innerHeader);
-              cursor = getNextFlowElement(innerHeader, containerEl);
-            } else {
-              break;
-            }
-          } else {
-            break;
-          }
-        }
-        processedHeaders.add(el);
-
-        // Include the first book entry after the header chain so a header stack isn't orphaned
-        let groupBottomEl = chain[chain.length - 1];
-        if (cursor) {
-          const firstEntry = cursor.matches(".biblio-entry-item")
-            ? cursor
-            : cursor.querySelector?.(".biblio-entry-item");
-          if (firstEntry) {
-            groupBottomEl = firstEntry;
-          }
-        }
-
-        const chainTopRel = el.getBoundingClientRect().top - containerRect.top;
-        const groupBottomRel = groupBottomEl.getBoundingClientRect().bottom - containerRect.top + safetyBufferPx;
-
-        const startPageIdx = Math.floor(chainTopRel / printableHeightPx);
-        const endPageIdx = Math.floor((groupBottomRel - 1) / printableHeightPx);
-
-        if (endPageIdx > startPageIdx) {
-          const nextPageTopRel = endPageIdx * printableHeightPx;
-          const spacerHeightPx = Math.max(0, Math.ceil(nextPageTopRel - chainTopRel));
-
-          if (spacerHeightPx > 0) {
-            const spacer = document.createElement("div");
-            spacer.className = "pdf-header-break-spacer";
-            spacer.setAttribute("aria-hidden", "true");
-            spacer.style.width = "100%";
-            spacer.style.height = `${spacerHeightPx}px`;
-            el.insertAdjacentElement("beforebegin", spacer);
-            insertedSpacers.push(spacer);
-          }
-        }
-      });
-
-      return insertedSpacers;
-    }
-
-    function pushSummaryRowsPastPdfPageBreaks(containerEl, sizeCfg) {
-      if (!containerEl) return [];
-
-      containerEl.querySelectorAll(".pdf-summary-break-spacer").forEach(el => el.remove());
-
-      const printableHeightPx = getPdfPageHeightPx(sizeCfg);
-      if (!printableHeightPx) return [];
-
-      const containerRect = containerEl.getBoundingClientRect();
-      if (!containerRect.height) return [];
-
-      const safetyBufferPx = 6;
-      const insertedSpacers = [];
-
-      const targets = Array.from(containerEl.querySelectorAll("table.summary-table"));
-
-      for (const table of targets) {
-        const rows = Array.from(table.querySelectorAll("tr"));
-
-        for (const row of rows) {
-          const rowRect = row.getBoundingClientRect();
-          if (!rowRect.height) continue;
-
-          const topRel = rowRect.top - containerRect.top;
-          const bottomRel = rowRect.bottom - containerRect.top + safetyBufferPx;
-
-          const startPageIdx = Math.floor(topRel / printableHeightPx);
-          const endPageIdx = Math.floor((bottomRel - 1) / printableHeightPx);
-
-          if (endPageIdx > startPageIdx) {
-            const nextPageTopRel = endPageIdx * printableHeightPx;
-            const spacerHeightPx = Math.max(0, Math.ceil(nextPageTopRel - topRel));
-
-            if (spacerHeightPx > 0) {
-              // CHANGED (2): everything from here to insertedSpacers.push(spacer)
-              // replaces the old <div> spacer block
-              const isFirstRowInTable = row === table.querySelector("tr");
-              let spacer;
-
-              if (isFirstRowInTable) {
-                // whole table moves down, so a div before the table is valid
-                spacer = document.createElement("div");
-                spacer.style.cssText = `width:100%;height:${spacerHeightPx}px`;
-                table.insertAdjacentElement("beforebegin", spacer);
-              } else {
-                // inside a table the spacer must be a real <tr><td>
-                const colCount = table.querySelectorAll("colgroup col").length || 5;
-                spacer = document.createElement("tr");
-                const td = document.createElement("td");
-                td.colSpan = colCount;
-                td.style.cssText =
-                  `height:${spacerHeightPx}px;padding:0;border:none;background:#fff`;
-                spacer.appendChild(td);
-                row.insertAdjacentElement("beforebegin", spacer);
-              }
-
-              spacer.className = "pdf-summary-break-spacer";
-              spacer.setAttribute("aria-hidden", "true");
-              insertedSpacers.push(spacer);
-            }
-          }
-        }
-      }
-
-      return insertedSpacers;
-    }
-
-    async function downloadDirectPDF() {
-      const items = document.querySelectorAll(".biblio-entry-item");
-      if (items.length === 0) {
-        alert("No entries available to download.");
-        return;
-      }
-
-      const sizeCfg = getSelectedPageSize();
-      const reportElement = document.getElementById("reportContainer");
-      const biblioEl = document.getElementById("page-biblio");
-      const summaryEl = document.getElementById("page-summary");
-      const badges = document.querySelectorAll(".page-label-badge");
-      const pages = document.querySelectorAll(".page-view");
-      const mainEl = document.querySelector("main");
-      const prevMainDisplay = mainEl ? mainEl.style.display : "";
-      const prevMainPadding = mainEl ? mainEl.style.padding : "";
-
-      const opt = {
-        margin: [0.6, 0.5, 0.6, 0.5],
-        filename: "Bibliography_Report_TEST.pdf",
-        image: { type: "jpeg", quality: 0.98 },
-        html2canvas: {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: "white",
-          scrollX: 0,
-          scrollY: 0
-        },
-        jsPDF: {
-          unit: "in",
-          format: [sizeCfg.widthIn, sizeCfg.heightIn],
-          orientation: "portrait"
-        },
-        pagebreak: {
-          mode: ["css", "legacy"],
-          avoid: [".biblio-entry-item", ".summary-table tr"]
-        }
-      };
-
-      if (mainEl) {
-        mainEl.style.display = "block";
-        mainEl.style.padding = "0";
-      }
-
-      reportElement.classList.add("is-pdf-exporting");
-
-      // Remove page break indicators during export so neither text nor lines render
-      reportElement.querySelectorAll(".page-break-marker").forEach(el => el.remove());
-
-      badges.forEach(b => (b.style.display = "none"));
-      pages.forEach(p => {
-        p.style.boxShadow = "none";
-        p.style.minHeight = "auto";
-        p.style.padding = "0";
-        p.style.width = "7.5in";
-        p.style.maxWidth = "7.5in";
-        p.style.margin = "0 auto";
-      });
-
-      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-
-      const headerSpacers = pushHeadersPastPdfPageBreaks(biblioEl, sizeCfg);
-      if (headerSpacers.length > 0) {
-        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      }
-
-      try {
-        const worker = html2pdf().set(opt).from(biblioEl).toPdf();
-        const pdf = await worker.get("pdf");
-
-        if (summaryEl) {
-          await appendElementPagesToPdf(pdf, summaryEl, sizeCfg, false);
-        }
-
-        pdf.save("Bibliography_Report_TEST.pdf");
-      } finally {
-        headerSpacers.forEach(spacer => spacer.remove());
-        // summarySpacers.forEach(spacer => spacer.remove());
-        if (mainEl) {
-          mainEl.style.display = prevMainDisplay;
-          mainEl.style.padding = prevMainPadding;
-        }
-        reportElement.classList.remove("is-pdf-exporting");
-        badges.forEach(b => (b.style.display = ""));
-        pages.forEach(p => {
-          p.style.boxShadow = "";
-          p.style.minHeight = `${sizeCfg.heightIn}in`;
-          p.style.padding = "";
-          p.style.width = "";
-          p.style.maxWidth = "";
-          p.style.margin = "";
-        });
-
-        requestAnimationFrame(renderPageBreakIndicators);
-      }
-    }
-
-
-    function buildVectorTextTestPdf(sizeCfg) {
-      const { jsPDF } = window.jspdf || {};
-      const PdfClass = jsPDF || window.jsPDF;
-      if (!PdfClass) {
-        alert("jsPDF constructor not found on window.");
-        return null;
-      }
-
-      const doc = new PdfClass({
-        unit: "in",
-        format: [sizeCfg.widthIn, sizeCfg.heightIn],
-        orientation: "portrait"
-      });
-
-      const leftMargin = 0.5;
-      const topMargin = 0.6;
-      const printableWidth = sizeCfg.widthIn - leftMargin * 2;
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(13);
-      doc.text("HENRY LUCE III LIBRARY", sizeCfg.widthIn / 2, topMargin + 0.15, {
-        align: "center"
-      });
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
-      doc.text("Central Philippine University — Real Vector Text Prototype", sizeCfg.widthIn / 2, topMargin + 0.35, {
-        align: "center"
-      });
-
-      // Sample wrapped text block to check line wrapping & selectability
-      const sampleText =
-        "This is selectable PDF text rendered directly with jsPDF rather than rasterized via html2canvas.";
-      const wrappedLines = doc.splitTextToSize(sampleText, printableWidth);
-      doc.text(wrappedLines, leftMargin, topMargin + 0.7);
-
-      return doc;
-    }
+    } 
 
     function parseCitationSegments(htmlOrText) {
       const container = document.createElement("div");
@@ -1920,402 +1538,8 @@
     }
 
 
-    function appendSummaryVectorPages(doc, sizeCfg, geo) {
-      const pageSummary = document.getElementById("page-summary");
-      if (!pageSummary) return;
 
-      const {
-        leftMargin,
-        topMargin,
-        maxY,
-        printableWidth,
-        centerX,
-        yearFontPt,
-        semFontPt,
-        yearH,
-        semH
-      } = geo;
-
-      // Match .summary-table { width: 95%; margin: 0 auto 10px; }
-      const tableWidth = printableWidth * 0.9;
-      const tableLeft = leftMargin + (printableWidth - tableWidth) / 2;
-
-      // Column widths matching <colgroup> (14%, 56%, 10%, 10%, 10% for main tables; 70%, 10%, 10%, 10% for grand total)
-      const colW = [
-        tableWidth * 0.14,
-        tableWidth * 0.56,
-        tableWidth * 0.10,
-        tableWidth * 0.10,
-        tableWidth * 0.10
-      ];
-      const colX = colW.reduce((acc, w, idx) => {
-        acc.push(idx === 0 ? tableLeft : acc[idx - 1] + colW[idx - 1]);
-        return acc;
-      }, []);
-
-      // const yearFontPt = 8.5;      // ~11px
-      // const semFontPt = 7.75;      // ~10px
-      // const courseFontPt = 7.75;   // ~10px
-      // const rangeFontPt = 7.0;     // ~9px
-
-      // const yearH = 0.21;
-      // const semH = 0.19;
-      // const courseH = 0.19;
-      // const rangeH = 0.16;
-
-      const summaryYearFontPt = 7.0;    // down from yearFontPt (~8.5pt)
-      const summarySemFontPt = 7.0;     // down from semFontPt (~7.75pt)
-      const rowFontPt = 6.25;           // down from 7.0pt (~9px -> ~8px)
-      const recencyFontPt = 5.75;       // down from 6.25pt
-
-      const summaryYearH = 0.20;        // room for yearFontPt (8.5pt)
-      const semBannerH = 0.18;          // room for semFontPt (7.75pt)
-      const colHeaderH = 0.155;
-      const courseRowBaseH = 0.15;
-      const courseLineH = 0.11;
-      const totalRowH = 0.16;
-      const tableBottomGap = 0.08;
-      
-      // Start the summary section on a fresh page after bibliography
-      doc.addPage([sizeCfg.widthIn, sizeCfg.heightIn], "portrait");
-      let y = topMargin;
-
-      function ensureSummarySpace(neededHeight) {
-        if (y + neededHeight > maxY) {
-          doc.addPage([sizeCfg.widthIn, sizeCfg.heightIn], "portrait");
-          y = topMargin;
-        }
-      }
-
-      function drawCellBox(x, topY, w, h, { fillRgb = null, stroke = true } = {}) {
-        if (fillRgb) {
-          doc.setFillColor(...fillRgb);
-          doc.rect(x, topY, w, h, stroke ? "FD" : "F");
-        } else if (stroke) {
-          doc.rect(x, topY, w, h, "S");
-        }
-        doc.setDrawColor(0, 0, 0);
-        doc.setLineWidth(0.007);
-      }
-
-      function drawCellText(text, x, topY, w, h, {
-        fontSize = rowFontPt,
-        bold = false,
-        align = "left",
-        textRgb = [0, 0, 0],
-        padX = 0.055
-      } = {}) {
-        const clean = (text || "").trim();
-        if (!clean) return;
-        doc.setTextColor(...textRgb);
-        doc.setFont("helvetica", bold ? "bold" : "normal");
-        doc.setFontSize(fontSize);
-
-        const textY = topY + h * 0.67;
-        if (align === "center") {
-          doc.text(clean, x + w / 2, textY, { align: "center" });
-        } else if (align === "right") {
-          doc.text(clean, x + w - padX, textY, { align: "right" });
-        } else {
-          doc.text(clean, x + padX, textY, { align: "left" });
-        }
-        doc.setTextColor(0, 0, 0);
-      }
-
-      // 1. Summary header matching .summary-header
-      const deptName = (
-        pageSummary.querySelector(".live-college-name")?.textContent ||
-        document.body.dataset.departmentName ||
-        "DEPARTMENT"
-      ).trim().toUpperCase();
-
-      doc.setTextColor(0, 0, 0);
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(10.5);
-      const deptLines = doc.splitTextToSize(deptName, printableWidth);
-      doc.text(deptLines, centerX, y + 0.13, { align: "center" });
-      y += deptLines.length * 0.175;
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(8.5);
-      doc.text("Central Philippine University", centerX, y + 0.11, { align: "center" });
-      y += 0.15;
-      doc.text("Jaro, Iloilo City, Philippines", centerX, y + 0.11, { align: "center" });
-      y += 0.50; // extra space above (SUMMARY)
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(10.5);
-      doc.text("(SUMMARY)", centerX, y + 0.11, { align: "center" });
-      y += 0.14;
-
-      const queryEl = pageSummary.querySelector(".summary-header p strong");
-      if (queryEl && queryEl.parentElement) {
-        const queryFullText = (queryEl.parentElement.textContent || "").trim();
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(8.5);
-        doc.text(queryFullText, centerX, y + 0.11, { align: "center" });
-        y += 0.17;
-      }
-
-      y += 0.08;
-
-      // 2. Render each year summary table
-      const yearTables = Array.from(
-        pageSummary.querySelectorAll("table.summary-table:not(.summary-grand-total-table)")
-      );
-
-      yearTables.forEach(table => {
-        const yearText = (table.querySelector(".year-row .raw-year-label")?.textContent || "").trim();
-        const bodies = Array.from(table.tBodies);
-
-        bodies.forEach((tbody, bodyIdx) => {
-          const semText = (tbody.querySelector(".sem-banner .raw-semester-label")?.textContent || "").trim();
-          const recencyHtml = tbody.querySelector(".sem-banner .recency-cell")?.innerHTML || "";
-          const recencyLines = recencyHtml
-            .replace(/<br\s*\/?>/gi, "\n")
-            .replace(/<[^>]+>/g, "")
-            .split("\n")
-            .map(s => s.trim())
-            .filter(Boolean);
-
-          const courseRows = Array.from(tbody.querySelectorAll("tr.summary-course-row")).map(tr => {
-            const cells = tr.querySelectorAll("td");
-            return {
-              code: (cells[0]?.textContent || "").trim(),
-              title: (cells[1]?.textContent || "").trim(),
-              tCount: (cells[3]?.textContent || "0").trim(),
-              vCount: (cells[4]?.textContent || "0").trim()
-            };
-          });
-
-          const totalRow = tbody.querySelector("tr.total-row");
-          const totalT = (totalRow?.querySelector(".sem-t-cell")?.textContent || "0").trim();
-          const totalV = (totalRow?.querySelector(".sem-v-cell")?.textContent || "0").trim();
-
-          doc.setFontSize(rowFontPt);
-          const titleMaxW = colW[1] - 0.11;
-          const preparedCourses = courseRows.map(c => {
-            const wrappedTitle = doc.splitTextToSize(c.title, titleMaxW);
-            const lineCount = Math.max(1, wrappedTitle.length);
-            const h = Math.max(courseRowBaseH, lineCount * 0.13 + 0.055);
-            return { ...c, wrappedTitle, h };
-          });
-
-          const includeYearBanner = bodyIdx === 0 && Boolean(yearText);
-          const blockHeight =
-            (includeYearBanner ? yearH : 0) +
-            semBannerH +
-            colHeaderH +
-            preparedCourses.reduce((sum, c) => sum + c.h, 0) +
-            totalRowH;
-
-          ensureSummarySpace(blockHeight + 0.04);
-
-          doc.setDrawColor(0, 0, 0);
-          doc.setLineWidth(0.007);
-
-          if (includeYearBanner) {
-            drawCellBox(tableLeft, y, tableWidth, yearH, { fillRgb: [14, 26, 128] });
-            drawCellText(yearText.toUpperCase(), tableLeft, y, tableWidth, yearH, {
-              fontSize: yearFontPt,
-              bold: true,
-              align: "center",
-              textRgb: [255, 255, 255]
-            });
-            y += yearH;
-          }
-
-          // Semester banner row: cols 0..1 (#FFC000), col 2 spacer (#FFC000), cols 3..4 recency (blue)
-          const semSpanW = colW[0] + colW[1];
-          const recencySpanW = colW[3] + colW[4];
-          drawCellBox(tableLeft, y, semSpanW, semBannerH, { fillRgb: [255, 192, 0] });
-          drawCellText(semText, tableLeft, y, semSpanW, semBannerH, {
-            fontSize: semFontPt,
-            bold: true,
-            align: "center"
-          });
-
-          drawCellBox(colX[2], y, colW[2], semBannerH, { fillRgb: [255, 192, 0] });
-
-          drawCellBox(colX[3], y, recencySpanW, semBannerH, { fillRgb: [0, 0, 255] });
-          if (recencyLines.length > 0) {
-            doc.setTextColor(255, 255, 255);
-            doc.setFont("helvetica", "bold");
-            doc.setFontSize(recencyFontPt);
-            if (recencyLines.length === 1) {
-              doc.text(recencyLines[0], colX[3] + recencySpanW / 2, y + semBannerH * 0.65, {
-                align: "center"
-              });
-            } else {
-              doc.text(recencyLines[0], colX[3] + recencySpanW / 2, y + semBannerH * 0.42, {
-                align: "center"
-              });
-              doc.text(recencyLines[1], colX[3] + recencySpanW / 2, y + semBannerH * 0.78, {
-                align: "center"
-              });
-            }
-            doc.setTextColor(0, 0, 0);
-          }
-          y += semBannerH;
-
-          // Column header row
-          drawCellBox(colX[0], y, colW[0], colHeaderH, { fillRgb: [255, 255, 255] });
-          drawCellText("Course Code", colX[0], y, colW[0], colHeaderH, {
-            fontSize: rowFontPt,
-            bold: true,
-            align: "center"
-          });
-
-          drawCellBox(colX[1], y, colW[1], colHeaderH, { fillRgb: [255, 255, 255] });
-          drawCellText("Course Title", colX[1], y, colW[1], colHeaderH, {
-            fontSize: rowFontPt,
-            bold: true,
-            align: "center"
-          });
-
-          drawCellBox(colX[2], y, colW[2], colHeaderH, { fillRgb: [255, 255, 255] });
-
-          drawCellBox(colX[3], y, colW[3], colHeaderH, { fillRgb: [255, 255, 255] });
-          drawCellText("T", colX[3], y, colW[3], colHeaderH, {
-            fontSize: rowFontPt,
-            bold: true,
-            align: "center"
-          });
-
-          drawCellBox(colX[4], y, colW[4], colHeaderH, { fillRgb: [255, 255, 255] });
-          drawCellText("V", colX[4], y, colW[4], colHeaderH, {
-            fontSize: rowFontPt,
-            bold: true,
-            align: "center"
-          });
-          y += colHeaderH;
-
-          // Course rows
-          // Course rows
-          preparedCourses.forEach(c => {
-            drawCellBox(colX[0], y, colW[0], c.h, { fillRgb: [255, 255, 255] });
-            drawCellText(c.code, colX[0], y, colW[0], c.h, {
-              fontSize: rowFontPt,
-              bold: false,
-              align: "left"
-            });
-
-            drawCellBox(colX[1], y, colW[1], c.h, { fillRgb: [255, 255, 255] });
-            doc.setTextColor(0, 0, 0);
-            doc.setFont("helvetica", "normal");
-            doc.setFontSize(rowFontPt);
-            const titleBlockH = c.wrappedTitle.length * courseLineH;
-            const firstTitleBaselineY = y + (c.h - titleBlockH) / 2 + courseLineH * 0.72;
-            c.wrappedTitle.forEach((line, lIdx) => {
-              const lineY = firstTitleBaselineY + lIdx * courseLineH;
-              doc.text(line, colX[1] + 0.055, lineY, { align: "left" });
-            });
-
-            drawCellBox(colX[2], y, colW[2], c.h, { fillRgb: [255, 255, 255] });
-
-            drawCellBox(colX[3], y, colW[3], c.h, { fillRgb: [255, 255, 255] });
-            drawCellText(c.tCount, colX[3], y, colW[3], c.h, {
-              fontSize: rowFontPt,
-              bold: false,
-              align: "center"
-            });
-
-            drawCellBox(colX[4], y, colW[4], c.h, { fillRgb: [255, 255, 255] });
-            drawCellText(c.vCount, colX[4], y, colW[4], c.h, {
-              fontSize: rowFontPt,
-              bold: false,
-              align: "center"
-            });
-
-            y += c.h;
-          });
-
-
-          // Semester Total row
-          const totalLabelSpanW = colW[0] + colW[1] + colW[2];
-          drawCellBox(tableLeft, y, totalLabelSpanW, totalRowH, { fillRgb: [255, 255, 255] });
-          drawCellText("Total", tableLeft, y, totalLabelSpanW, totalRowH, {
-            fontSize: rowFontPt,
-            bold: true,
-            align: "right",
-            padX: 0.08
-          });
-
-          drawCellBox(colX[3], y, colW[3], totalRowH, { fillRgb: [233, 236, 239] });
-          drawCellText(totalT, colX[3], y, colW[3], totalRowH, {
-            fontSize: rowFontPt,
-            bold: true,
-            align: "center"
-          });
-
-          drawCellBox(colX[4], y, colW[4], totalRowH, { fillRgb: [233, 236, 239] });
-          drawCellText(totalV, colX[4], y, colW[4], totalRowH, {
-            fontSize: rowFontPt,
-            bold: true,
-            align: "center"
-          });
-
-          y += totalRowH;
-        });
-
-        y += tableBottomGap;
-      });
-
-      // 3. Grand Total & Overall Publication Date Range table
-      const grandTable = pageSummary.querySelector("table.summary-grand-total-table");
-      if (grandTable) {
-        const grandLabelW = colW[0] + colW[1] + colW[2];
-        const grandTText = (
-          grandTable.querySelector("#grandTotalT")?.textContent || "T = 0"
-        ).trim();
-        const grandVText = (
-          grandTable.querySelector("#grandTotalV")?.textContent || "V = 0"
-        ).trim();
-        const rangeRowText = (
-          grandTable.querySelector("tbody tr:last-child td, thead tr:last-child td")?.textContent || ""
-        ).trim();
-
-        const grandBlockH = totalRowH + (rangeRowText ? totalRowH : 0);
-        ensureSummarySpace(grandBlockH + 0.08);
-        y += 0.05;
-
-        drawCellBox(tableLeft, y, grandLabelW, totalRowH, { fillRgb: [233, 236, 239] });
-        drawCellText("GRAND TOTAL", tableLeft, y, grandLabelW, totalRowH, {
-          fontSize: rowFontPt,
-          bold: true,
-          align: "right",
-          padX: 0.08
-        });
-
-        drawCellBox(colX[3], y, colW[3], totalRowH, { fillRgb: [233, 236, 239] });
-        drawCellText(grandTText, colX[3], y, colW[3], totalRowH, {
-          fontSize: rowFontPt,
-          bold: true,
-          align: "center"
-        });
-
-        drawCellBox(colX[4], y, colW[4], totalRowH, { fillRgb: [233, 236, 239] });
-        drawCellText(grandVText, colX[4], y, colW[4], totalRowH, {
-          fontSize: rowFontPt,
-          bold: true,
-          align: "center"
-        });
-        y += totalRowH;
-
-        if (rangeRowText) {
-          drawCellBox(tableLeft, y, tableWidth, totalRowH, { fillRgb: [255, 255, 255] });
-          drawCellText(rangeRowText, tableLeft, y, tableWidth, totalRowH, {
-            fontSize: rowFontPt,
-            bold: true,
-            align: "center"
-          });
-          y += totalRowH;
-        }
-      }
-    }
-
-
-    function buildBibliographyVectorPdf(sizeCfg) {
+    function bibliographyDownload(sizeCfg) {
       const { jsPDF } = window.jspdf || {};
       const PdfClass = jsPDF || window.jsPDF;
       if (!PdfClass) {
@@ -2337,18 +1561,17 @@
       const maxY = sizeCfg.heightIn - bottomMargin;
       const centerX = sizeCfg.widthIn / 2;
 
-      // CSS-matched dimensions (converted from px at ~96dpi to PDF pt/in)
-      const yearFontPt = 8.5;      // ~11px
-      const semFontPt = 7.75;      // ~10px
-      const courseFontPt = 7.75;   // ~10px
-      const rangeFontPt = 7.0;     // ~9px
+      const yearFontPt = 9.0;
+      const semFontPt = 9.0;
+      const courseFontPt = 8.5;
+      const rangeFontPt = 8.5;
 
       const yearH = 0.21;
       const semH = 0.19;
       const courseH = 0.19;
       const rangeH = 0.16;
 
-      const entryFontPt = 7.0;      // ~9px
+      const entryFontPt = 8.5;
       const entryLineH = 0.15;     // breathing room between wrapped lines
       const entryGapAfter = -0.05;  // light separation between entries
       const entryIndent = 0.045;
@@ -2519,7 +1742,7 @@
             const hEl = nodes[cursorIdx];
             headerChain.push({
               type: hEl.matches(".year-header") ? "year" : "semester",
-              text: (hEl.textContent || "").trim()
+              text: (hEl.textContent || "").trim().toUpperCase()
             });
             cursorIdx += 1;
           }
@@ -2595,7 +1818,7 @@
         }
       }
 
-      appendSummaryVectorPages(doc, sizeCfg, {
+      summaryDownload(doc, sizeCfg, {
         leftMargin,
         topMargin,
         maxY,
@@ -2610,11 +1833,389 @@
       return doc;
     }
 
+    function summaryDownload(doc, sizeCfg, geo) {
+      const pageSummary = document.getElementById("page-summary");
+      if (!pageSummary) return;
 
-    function testBiblioVectorPdf() {
-      const doc = buildBibliographyVectorPdf(getSelectedPageSize());
-      if (doc) {
-        doc.save("Bibliography_Vector_Test.pdf");
+      const {
+        leftMargin,
+        topMargin,
+        maxY,
+        printableWidth,
+        centerX,
+        yearFontPt,
+        semFontPt,
+        yearH,
+        semH
+      } = geo;
+
+      // Match .summary-table { width: 95%; margin: 0 auto 10px; }
+      const tableWidth = printableWidth * 0.9;
+      const tableLeft = leftMargin + (printableWidth - tableWidth) / 2;
+
+      // Column widths matching <colgroup> (14%, 56%, 10%, 10%, 10% for main tables; 70%, 10%, 10%, 10% for grand total)
+      const colW = [
+        tableWidth * 0.14,
+        tableWidth * 0.56,
+        tableWidth * 0.10,
+        tableWidth * 0.10,
+        tableWidth * 0.10
+      ];
+      const colX = colW.reduce((acc, w, idx) => {
+        acc.push(idx === 0 ? tableLeft : acc[idx - 1] + colW[idx - 1]);
+        return acc;
+      }, []);
+
+      const summaryYearFontPt = 9.0;
+      const summarySemFontPt = 9.0;
+      const rowFontPt = 8.5;
+      const recencyFontPt = 7;
+
+      const summaryYearH = 0.22;
+      const semBannerH = 0.22;
+      const colHeaderH = 0.18;
+      const courseRowBaseH = 0.18;
+      const courseLineH = 0.118;
+      const totalRowH = 0.18;
+      const tableBottomGap = 0.1;
+      
+      // Start the summary section on a fresh page after bibliography
+      doc.addPage([sizeCfg.widthIn, sizeCfg.heightIn], "portrait");
+      let y = topMargin;
+
+      function ensureSummarySpace(neededHeight) {
+        if (y + neededHeight > maxY) {
+          doc.addPage([sizeCfg.widthIn, sizeCfg.heightIn], "portrait");
+          y = topMargin;
+        }
+      }
+
+      function drawCellBox(x, topY, w, h, { fillRgb = null, stroke = true } = {}) {
+        if (fillRgb) {
+          doc.setFillColor(...fillRgb);
+          doc.rect(x, topY, w, h, stroke ? "FD" : "F");
+        } else if (stroke) {
+          doc.rect(x, topY, w, h, "S");
+        }
+        doc.setDrawColor(0, 0, 0);
+        doc.setLineWidth(0.007);
+      }
+
+      function drawCellText(text, x, topY, w, h, {
+        fontSize = rowFontPt,
+        bold = false,
+        align = "left",
+        textRgb = [0, 0, 0],
+        padX = 0.055
+      } = {}) {
+        const clean = (text || "").trim();
+        if (!clean) return;
+        doc.setTextColor(...textRgb);
+        doc.setFont("helvetica", bold ? "bold" : "normal");
+        doc.setFontSize(fontSize);
+
+        const textY = topY + h * 0.67;
+        if (align === "center") {
+          doc.text(clean, x + w / 2, textY, { align: "center" });
+        } else if (align === "right") {
+          doc.text(clean, x + w - padX, textY, { align: "right" });
+        } else {
+          doc.text(clean, x + padX, textY, { align: "left" });
+        }
+        doc.setTextColor(0, 0, 0);
+      }
+
+      // 1. Summary header matching .summary-header
+      const deptName = (
+        pageSummary.querySelector(".live-college-name")?.textContent ||
+        document.body.dataset.departmentName ||
+        "DEPARTMENT"
+      ).trim().toUpperCase();
+
+      doc.setTextColor(0, 0, 0);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      const deptLines = doc.splitTextToSize(deptName, printableWidth);
+      doc.text(deptLines, centerX, y + 0.13, { align: "center" });
+      y += deptLines.length * 0.175;
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(8.5);
+      doc.text("Central Philippine University", centerX, y + 0.11, { align: "center" });
+      y += 0.15;
+      doc.text("Jaro, Iloilo City, Philippines", centerX, y + 0.11, { align: "center" });
+      y += 0.50; // extra space above (SUMMARY)
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10.5);
+      doc.text("(SUMMARY)", centerX, y + 0.11, { align: "center" });
+      y += 0.14;
+
+      const queryEl = pageSummary.querySelector(".summary-header p strong");
+      if (queryEl && queryEl.parentElement) {
+        const queryFullText = (queryEl.parentElement.textContent || "").trim();
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(8.5);
+        doc.text(queryFullText, centerX, y + 0.11, { align: "center" });
+        y += 0.17;
+      }
+
+      y += 0.08;
+
+      // 2. Render each year summary table
+      const yearTables = Array.from(
+        pageSummary.querySelectorAll("table.summary-table:not(.summary-grand-total-table)")
+      );
+
+      yearTables.forEach(table => {
+        const yearText = (table.querySelector(".year-row .raw-year-label")?.textContent || "").trim();
+        const bodies = Array.from(table.tBodies);
+
+        bodies.forEach((tbody, bodyIdx) => {
+          const semText = (tbody.querySelector(".sem-banner .raw-semester-label")?.textContent || "").trim();
+          const recencyHtml = tbody.querySelector(".sem-banner .recency-cell")?.innerHTML || "";
+          const recencyLines = recencyHtml
+            .replace(/<br\s*\/?>/gi, "\n")
+            .replace(/<[^>]+>/g, "")
+            .split("\n")
+            .map(s => s.trim())
+            .filter(Boolean);
+
+          const courseRows = Array.from(tbody.querySelectorAll("tr.summary-course-row")).map(tr => {
+            const cells = tr.querySelectorAll("td");
+            return {
+              code: (cells[0]?.textContent || "").trim(),
+              title: toTitleCase(cells[1]?.textContent || ""),
+              tCount: (cells[3]?.textContent || "0").trim(),
+              vCount: (cells[4]?.textContent || "0").trim()
+            };
+          });
+
+          const totalRow = tbody.querySelector("tr.total-row");
+          const totalT = (totalRow?.querySelector(".sem-t-cell")?.textContent || "0").trim();
+          const totalV = (totalRow?.querySelector(".sem-v-cell")?.textContent || "0").trim();
+
+          doc.setFontSize(rowFontPt);
+          const titleMaxW = colW[1] - 0.11;
+          const preparedCourses = courseRows.map(c => {
+            const wrappedTitle = doc.splitTextToSize(c.title, titleMaxW);
+            const lineCount = Math.max(1, wrappedTitle.length);
+            const h = lineCount === 1
+              ? courseRowBaseH
+              : Math.max(courseRowBaseH, lineCount * courseLineH + 0.05);
+            return { ...c, wrappedTitle, h };
+          });
+
+          const includeYearBanner = bodyIdx === 0 && Boolean(yearText);
+          const blockHeight =
+            (includeYearBanner ? yearH : 0) +
+            semBannerH +
+            colHeaderH +
+            preparedCourses.reduce((sum, c) => sum + c.h, 0) +
+            totalRowH;
+
+          ensureSummarySpace(blockHeight + 0.04);
+
+          doc.setDrawColor(0, 0, 0);
+          doc.setLineWidth(0.007);
+
+          if (includeYearBanner) {
+            drawCellBox(tableLeft, y, tableWidth, yearH, { fillRgb: [14, 26, 128] });
+            drawCellText(yearText.toUpperCase(), tableLeft, y, tableWidth, yearH, {
+              fontSize: yearFontPt,
+              bold: true,
+              align: "center",
+              textRgb: [255, 255, 255]
+            });
+            y += yearH;
+          }
+
+          // Semester banner row: cols 0..1 (#FFC000), col 2 spacer (#FFC000), cols 3..4 recency (blue)
+          const semSpanW = colW[0] + colW[1];
+          const recencySpanW = colW[3] + colW[4];
+          drawCellBox(tableLeft, y, semSpanW, semBannerH, { fillRgb: [255, 192, 0] });
+          drawCellText((semText || "").toUpperCase(), tableLeft, y, semSpanW, semBannerH, {
+            fontSize: semFontPt,
+            bold: true,
+            align: "center"
+          });
+
+          drawCellBox(colX[2], y, colW[2], semBannerH, { fillRgb: [255, 192, 0] });
+
+          drawCellBox(colX[3], y, recencySpanW, semBannerH, { fillRgb: [0, 0, 255] });
+          if (recencyLines.length > 0) {
+            doc.setTextColor(255, 255, 255);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(recencyFontPt);
+            if (recencyLines.length === 1) {
+              doc.text(recencyLines[0], colX[3] + recencySpanW / 2, y + semBannerH * 0.65, {
+                align: "center"
+              });
+            } else {
+              doc.text(recencyLines[0], colX[3] + recencySpanW / 2, y + semBannerH * 0.42, {
+                align: "center"
+              });
+              doc.text(recencyLines[1], colX[3] + recencySpanW / 2, y + semBannerH * 0.78, {
+                align: "center"
+              });
+            }
+            doc.setTextColor(0, 0, 0);
+          }
+          y += semBannerH;
+
+          // Column header row
+          drawCellBox(colX[0], y, colW[0], colHeaderH, { fillRgb: [255, 255, 255] });
+          drawCellText("Course Code", colX[0], y, colW[0], colHeaderH, {
+            fontSize: rowFontPt,
+            bold: true,
+            align: "center"
+          });
+
+          drawCellBox(colX[1], y, colW[1], colHeaderH, { fillRgb: [255, 255, 255] });
+          drawCellText("Course Title", colX[1], y, colW[1], colHeaderH, {
+            fontSize: rowFontPt,
+            bold: true,
+            align: "center"
+          });
+
+          drawCellBox(colX[2], y, colW[2], colHeaderH, { fillRgb: [255, 255, 255] });
+
+          drawCellBox(colX[3], y, colW[3], colHeaderH, { fillRgb: [255, 255, 255] });
+          drawCellText("T", colX[3], y, colW[3], colHeaderH, {
+            fontSize: rowFontPt,
+            bold: true,
+            align: "center"
+          });
+
+          drawCellBox(colX[4], y, colW[4], colHeaderH, { fillRgb: [255, 255, 255] });
+          drawCellText("V", colX[4], y, colW[4], colHeaderH, {
+            fontSize: rowFontPt,
+            bold: true,
+            align: "center"
+          });
+          y += colHeaderH;
+
+          // Course rows
+          // Course rows
+          preparedCourses.forEach(c => {
+            drawCellBox(colX[0], y, colW[0], c.h, { fillRgb: [255, 255, 255] });
+            drawCellText(c.code, colX[0], y, colW[0], c.h, {
+              fontSize: rowFontPt,
+              bold: false,
+              align: "left"
+            });
+
+            drawCellBox(colX[1], y, colW[1], c.h, { fillRgb: [255, 255, 255] });
+            doc.setTextColor(0, 0, 0); 
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(rowFontPt);
+            const titleBlockH = c.wrappedTitle.length * courseLineH;
+            const firstTitleBaselineY = y + (c.h - titleBlockH) / 2 + courseLineH * 0.75;
+            c.wrappedTitle.forEach((line, lIdx) => {
+              const lineY = firstTitleBaselineY + lIdx * courseLineH;
+              doc.text(line, colX[1] + 0.055, lineY, { align: "left" });
+            });
+
+            drawCellBox(colX[2], y, colW[2], c.h, { fillRgb: [255, 255, 255] });
+
+            drawCellBox(colX[3], y, colW[3], c.h, { fillRgb: [255, 255, 255] });
+            drawCellText(c.tCount, colX[3], y, colW[3], c.h, {
+              fontSize: rowFontPt,
+              bold: false,
+              align: "center"
+            });
+
+            drawCellBox(colX[4], y, colW[4], c.h, { fillRgb: [255, 255, 255] });
+            drawCellText(c.vCount, colX[4], y, colW[4], c.h, {
+              fontSize: rowFontPt,
+              bold: false,
+              align: "center"
+            });
+
+            y += c.h;
+          });
+
+
+          // Semester Total row
+          const totalLabelSpanW = colW[0] + colW[1] + colW[2];
+          drawCellBox(tableLeft, y, totalLabelSpanW, totalRowH, { fillRgb: [255, 255, 255] });
+          drawCellText("Total", tableLeft, y, totalLabelSpanW, totalRowH, {
+            fontSize: rowFontPt,
+            bold: true,
+            align: "right",
+            padX: 0.08
+          });
+
+          drawCellBox(colX[3], y, colW[3], totalRowH, { fillRgb: [233, 236, 239] });
+          drawCellText(totalT, colX[3], y, colW[3], totalRowH, {
+            fontSize: rowFontPt,
+            bold: true,
+            align: "center"
+          });
+
+          drawCellBox(colX[4], y, colW[4], totalRowH, { fillRgb: [233, 236, 239] });
+          drawCellText(totalV, colX[4], y, colW[4], totalRowH, {
+            fontSize: rowFontPt,
+            bold: true,
+            align: "center"
+          });
+
+          y += totalRowH;
+        });
+
+        y += tableBottomGap;
+      });
+
+      // 3. Grand Total & Overall Publication Date Range table
+      const grandTable = pageSummary.querySelector("table.summary-grand-total-table");
+      if (grandTable) {
+        const grandLabelW = colW[0] + colW[1] + colW[2];
+        const grandTText = (
+          grandTable.querySelector("#grandTotalT")?.textContent || "T = 0"
+        ).trim();
+        const grandVText = (
+          grandTable.querySelector("#grandTotalV")?.textContent || "V = 0"
+        ).trim();
+        const rangeRowText = (
+          grandTable.querySelector("tbody tr:last-child td, thead tr:last-child td")?.textContent || ""
+        ).trim();
+
+        const grandBlockH = totalRowH + (rangeRowText ? totalRowH : 0);
+        ensureSummarySpace(grandBlockH + 0.08);
+        y += 0.05;
+
+        drawCellBox(tableLeft, y, grandLabelW, totalRowH, { fillRgb: [233, 236, 239] });
+        drawCellText("GRAND TOTAL", tableLeft, y, grandLabelW, totalRowH, {
+          fontSize: rowFontPt,
+          bold: true,
+          align: "right",
+          padX: 0.08
+        });
+
+        drawCellBox(colX[3], y, colW[3], totalRowH, { fillRgb: [233, 236, 239] });
+        drawCellText(grandTText, colX[3], y, colW[3], totalRowH, {
+          fontSize: rowFontPt,
+          bold: true,
+          align: "center"
+        });
+
+        drawCellBox(colX[4], y, colW[4], totalRowH, { fillRgb: [233, 236, 239] });
+        drawCellText(grandVText, colX[4], y, colW[4], totalRowH, {
+          fontSize: rowFontPt,
+          bold: true,
+          align: "center"
+        });
+        y += totalRowH;
+
+        if (rangeRowText) {
+          drawCellBox(tableLeft, y, tableWidth, totalRowH, { fillRgb: [255, 255, 255] });
+          drawCellText(rangeRowText, tableLeft, y, tableWidth, totalRowH, {
+            fontSize: rowFontPt,
+            bold: true,
+            align: "center"
+          });
+          y += totalRowH;
+        }
       }
     }
 
